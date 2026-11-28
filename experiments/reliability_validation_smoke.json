@@ -1,0 +1,70 @@
+{
+  "split": "validation",
+  "n": 3,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": -10.0,
+    "beam": 200,
+    "w_min": 0.2,
+    "ramp_gamma": 1.0,
+    "kappa": 4.0
+  },
+  "variants": {
+    "fixed": {
+      "wer": 1.3157894736842106,
+      "sub": 18,
+      "del": 1,
+      "ins": 6,
+      "mean_weight": 1.0
+    },
+    "entropy": {
+      "wer": 1.1578947368421053,
+      "sub": 16,
+      "del": 3,
+      "ins": 3,
+      "mean_weight": 0.8553
+    },
+    "smoothed": {
+      "wer": 1.105263157894737,
+      "sub": 16,
+      "del": 3,
+      "ins": 2,
+      "mean_weight": 0.8554
+    },
+    "ra-hmm": {
+      "wer": 1.263157894736842,
+      "sub": 18,
+      "del": 1,
+      "ins": 5,
+      "mean_weight": 0.9626
+    }
+  },
+  "wall_seconds": 16.3,
+  "utterances": [
+    {
+      "id": "common_voice_en_18540003",
+      "ref": "when water is scarce avoid wasting it",
+      "fixed": "half wing large does hours hole always games few together",
+      "entropy": "half awards hours hole always james cemetery",
+      "smoothed": "half awards hours hole always games cemetery",
+      "ra-hmm": "half wing large does hours hole always games few"
+    },
+    {
+      "id": "common_voice_en_18540005",
+      "ref": "you will drive with her to her door",
+      "fixed": "missed each refused higher had show half",
+      "entropy": "missed each regular flow him",
+      "smoothed": "missed each regular folk flag",
+      "ra-hmm": "missed ear each refused higher had show"
+    },
+    {
+      "id": "common_voice_en_18540006",
+      "ref": "celia shrank back shivering",
+      "fixed": "put please shall buy h she get",
+      "entropy": "put ship views shall buy h yet",
+      "smoothed": "put please shall buy h yet",
+      "ra-hmm": "put please shall buy h she get"
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "split": "validation",
+  "source": "gold",
+  "n": 150,
+  "params": {
+    "lm_weight": 0.1,
+    "null_penalty": -4.0,
+    "beam": 20,
+    "model": "data/processed/model"
+  },
+  "bleu": 7.459493498328902,
+  "chrf": 34.648354773656955,
+  "mean_target_len": 8.99,
+  "mean_ref_len": 10.3,
+  "wall_seconds": 0.3,
+  "utterances": [
+    {
+      "id": "common_voice_en_18540003",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "wenn wasser knapp ist verschwenden sie es nicht",
+      "hyp": "als wasser ist selten eine es"
+    },
+    {
+      "id": "common_voice_en_18540005",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "du fährst mit ihr bis zu ihrer tür",
+      "hyp": "sie wird drive mit ihr zu ihre tür"
+    },
+    {
+      "id": "common_voice_en_18540006",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "celia schreckte zurück und zitterte",
+      "hyp": "celia sie zurück"
+    },
+    {
+      "id": "common_voice_en_65557",
+      "client_id": "d28566a5d710dbd7e6c2ab4686ad5bd22ec86588a3abd11cefe0e93182e39a6f9da80550916fadb13e5ef051c7819e5aa5fc2e0ebbddc1b847c14926106c3fe3",
+      "ref": "haben sie einen ring",
+      "hyp": "haben sie muss ein einen"
+    },
+    {
+      "id": "common_voice_en_65559",
+      "client_id": "d28566a5d710dbd7e6c2ab4686ad5bd22ec86588a3abd11cefe0e93182e39a6f9da80550916fadb13e5ef051c7819e5aa5fc2e0ebbddc1b847c14926106c3fe3",
+      "ref": "ich habe ihn nicht einmal gefragt",
+      "hyp": "ich nicht sogar um ihn"
+    },
+    {
+      "id": "common_voice_en_19594267",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "der größte see nach fläche in der mongolei der uvs see ist in der great lakes depression",
+      "hyp": "größte see von gebiet lake ist in der großen seen an"
+    },
+    {
+      "id": "common_voice_en_19594268",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "die darauffolgende wiedervereinigung mit rom hat bis heute ununterbrochen angedauert",
+      "hyp": "die anschließenden wiedervereinigung mit rom hat dauerte fohlen bis dieser tag"
+    },
+    {
+      "id": "common_voice_en_19594269",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "die saiten könnten aus messing oder stahl sein",
+      "hyp": "die saiten können werden von brass oder stahl"
+    },
+    {
+      "id": "common_voice_en_18282099",
+      "client_id": "d2c42425af40ef3bfe57154ab318a9be475aebf2ec10be9b93eaf9be933c9768b12173f849e1f4e8493c177a440fb5778c2648c28eb5b04a00d74c0e873ca673",
+      "ref": "andrew rollte sich in der box zusammen",
+      "hyp": "andrew am auf in die schachtel"
+    },
+    {
+      "id": "common_voice_en_2518264",
+      "client_id": "d2c7177f06c59fddc3a5db99b75150f41dbc25f3869d68d9e3e669c9c62cc7664f7fd13d7d97dded902b37ea75fbadeab70a70570e20791553cac3d3fa4b9445",
+      "ref": "säure ätzt locher in wollstoff",
+      "hyp": "eines burns löcher in wollpullover einer"
+    },
+    {
+      "id": "common_voice_en_18909686",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "dies wurde später von herny seebohm beschrieben und riesen fischuhu genannt",
+      "hyp": "dies wurde später beschrieb von henry seebohm und nach fisch eule"
+    },
+    {
+      "id": "common_voice_en_18909688",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "er ist auch dazu in der lage über kurze distanzen zu schweben",
+      "hyp": "er ist auch konnte zu sich über kurze bewertet"
+    },
+    {
+      "id": "common_voice_en_18909689",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "so konnte letta seine große koalition fortsetzen",
+      "hyp": "konnte daher weiterhin seine grand koalition regierung"
+    },
+    {
+      "id": "common_voice_en_18460666",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "es nicht gekostet wegschieben",
+      "hyp": "kurz es weg"
+    },
+    {
+      "id": "common_voice_en_18460690",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "ich bin verzweifelt und damit hatte es sich",
+      "hyp": "ich und es ein ende von es"
+    },
+    {
+      "id": "common_voice_en_18460692",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "ich folge dir nicht jeeves",
+      "hyp": "ich nicht folgen sie jeeves"
+    },
+    {
+      "id": "common_voice_en_485640",
+      "client_id": "d2f6c7081c8f6a8345f554b93336177fdb404b5efd727bbe2238f8da6fbd7628ee8085f66d3c8a3d12456a251a755f38c8c59c52e7936a76c314c6f9a579ae40",
+      "ref": "ordentliche pläne scheitern ohne glück",
+      "hyp": "sauber pläne die ohne hat"
+    },
+    {
+      "id": "common_voice_en_89833",
+      "client_id": "d30bcfc276fafdc76dd26b26f7b4f50eaf1b33498ddb11b20205efa0f097de4bd8634493f27f7b20e8956e75a25407699178ae97034792a4af343fdac40e86b1",
+      "ref": "das ist ein super armband das du trägst",
+      "hyp": "das ein mann armband du in"
+    },
+    {
+      "id": "common_voice_en_19001715",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "der buddhismus in afghanistan wurde von den saffariden ghaznawiden und ghuriden erfolgreich beseitigt",
+      "hyp": "buddhismus in afghanistan war faktisch entfernt von der und"
+    },
+    {
+      "id": "common_voice_en_19001716",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "das system sieht einen frei schwebenden lauf vor",
+      "hyp": "diese system es für ein vollständig frei militärgeschichte lauf"
+    },
+    {
+      "id": "common_voice_en_19001719",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "diese bekannten murderabilia händler finden sie auf den folgenden websites",
+      "hyp": "diese den von können werden gefunden in der folgenden websites"
+    },
+    {
+      "id": "common_voice_en_9774",
+      "client_id": "d365b7080e9619c6504f84d381b898d010a71c2c8c44b4fe1ea963d4b2ef22cec2bacbeff7a1b5db943b6ff4b5335e5582a5c40136515515822806ec98f27a14",
+      "ref": "sie liest unheimlich gern weiß jedoch nicht so genau wie das lesen zu einer steigerung der kreativität beitragen kann",
+      "hyp": "sie liebt zu lesen aber ist ist wie liest ist ihre werden mehr kreatives"
+    },
+    {
+      "id": "common_voice_en_26370",
+      "client_id": "d36e108d134f0b62a5a17f66f88bee08e13d81ffcb0472ab5f57e2fc111a869bedc70e76e50071670e65d44c0195425eaebe92fc2acd6ccc3942331e109170e1",
+      "ref": "danke dass sie uns an ihrer geschichte haben teilhaben lassen alles gute für die hochzeitsreise",
+      "hyp": "dank für die geschichte und gut er auf ihre nach"
+    },
+    {
+      "id": "common_voice_en_26372",
+      "client_id": "d36e108d134f0b62a5a17f66f88bee08e13d81ffcb0472ab5f57e2fc111a869bedc70e76e50071670e65d44c0195425eaebe92fc2acd6ccc3942331e109170e1",
+      "ref": "sie kennen die uhrzeit doch warum fragen sie mich danach",
+      "hyp": "wenn sie nicht die zeit warum tun sie um mir"
+    },
+    {
+      "id": "common_voice_en_17260994",
+      "client_id": "d3897632b0410ea4e4d13356e9c9ce318e63f3a28d059a5fc090ddf875b61202a113627843bbdf05664bcd3bc1aff6be15725421ebcf7598c5eafa42fb417495",
+      "ref": "der fuchs sprang über den rand der farm dort fand er einen safari reisenden vor der eine vivaldi opera zum besten gab",
+      "hyp": "die fox über die am von der farm nur zu finden ein entdecker singt ein fiktionalisiert von"
+    },
+    {
+      "id": "common_voice_en_18881599",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "express sollte das gebiet untersuchen und fand dort nichts",
+      "hyp": "durch war geschickt zu untersuchen die gebiet fand nichts"
+    },
+    {
+      "id": "common_voice_en_18881604",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "dadurch werden die probleme gemildert die durch einen mangel an hämoglobin verursacht werden",
+      "hyp": "diese hilft zu reduzieren die probleme durch von der an von hämoglobin"
+    },
+    {
+      "id": "common_voice_en_18881605",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "diese behauptungen werden von der mainstream archäologie kategorisch zurückgewiesen",
+      "hyp": "diese sind wies von auf"
+    },
+    {
+      "id": "common_voice_en_180278",
+      "client_id": "d3a0c2522e68f308f14853109ede6761dbecd480151271cbcf0d3a6ec78e85d6ee392fcdacb7b7c64febcd6f9f82f86e7314c0c382be684d3ac6ac40bda6f04b",
+      "ref": "sie sollte eigentlich herunterkommen und sie abholen",
+      "hyp": "sie war angeblich zu kommen auf und nicht sie"
+    },
+    {
+      "id": "common_voice_en_180279",
+      "client_id": "d3a0c2522e68f308f14853109ede6761dbecd480151271cbcf0d3a6ec78e85d6ee392fcdacb7b7c64febcd6f9f82f86e7314c0c382be684d3ac6ac40bda6f04b",
+      "ref": "ich werde dort nicht als geist leben",
+      "hyp": "ich würde leben in es als ein die"
+    },
+    {
+      "id": "common_voice_en_696251",
+      "client_id": "d3a2c0a294dd0ef9374dcd69b08144fbae9a73beb2bd78caf74b999476178cb7cdf5c94068ec00e32fe5b355f5fe2ebe0099ed29885a274d87e9b8280658b456",
+      "ref": "der junge hat bemerkt dass der engländer nervös war und seine bücher vergessen hat",
+      "hyp": "der junge hatte bemerkte dass die den war zeit und verpasste seine bücher"
+    },
+    {
+      "id": "common_voice_en_19049974",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "durch eine augenverletzung fand seine karriere ein vorzeitiges ende",
+      "hyp": "seine karriere war schneiden kurze von ein auge verletzung"
+    },
+    {
+      "id": "common_voice_en_19049975",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "supermatrixes ähnlicher größe können genauso wie normale matrixes hinzugefügt und vervielfacht werden",
+      "hyp": "supermatrixen von er abmessungen kann werden hinzugefügt oder gerade als für aus beschrieben"
+    },
+    {
+      "id": "common_voice_en_19049976",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "es liegt annäherungsweise südlich von denali der höchsten erhebung in nordamerika",
+      "hyp": "es ist ungefähr süden von der höchste peak in north amerika"
+    },
+    {
+      "id": "common_voice_en_19765134",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "kleinstädte in vietnam unterstehen der regionalen regierung",
+      "hyp": "für städte in im sind den unter der als regierung"
+    },
+    {
+      "id": "common_voice_en_19765136",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "fünf jahre später nahm er ihn nach dresden mit",
+      "hyp": "fünf jahre später er nahm ihn zu dresden"
+    },
+    {
+      "id": "common_voice_en_19765138",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "der croma ist standardmäßig mit anti blockier system abs und elektronischer bremskraftverteilung ebd ausgestattet",
+      "hyp": "als standard die ist das mit anti sperre erfolgte system und bekannter verteilung"
+    },
+    {
+      "id": "common_voice_en_19688061",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "carter hat zwei kinder die tochter taleya und den sohn tamere",
+      "hyp": "es hat zwei kinder seine tochter und seine sohn"
+    },
+    {
+      "id": "common_voice_en_19688062",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "wenn der gehalt an gelöstem sauerstoff zu hypoxischen bedingungen übergeht ersticken fische und andere meerestiere",
+      "hyp": "als aufgelöst sauerstoff ebenen niedergang zu ebenen fisch und andere marine tieren"
+    },
+    {
+      "id": "common_voice_en_19688064",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "adams hatte ein leben mit vielen tiefen",
+      "hyp": "adams hatte ein zu leben"
+    },
+    {
+      "id": "common_voice_en_19690060",
+      "client_id": "d3f165f7971428ac8bd03fffb474ba0917d7fb140a0ebed5eecac79a008a7cfccb1f0f41ccb096de810354b13f0e40642dad5524cf0d9dd65c158ea3717c93b4",
+      "ref": "er hat die dudley middle comprehensive school besucht",
+      "hyp": "er besuchte gehört mitte dies school"
+    },
+    {
+      "id": "common_voice_en_19690063",
+      "client_id": "d3f165f7971428ac8bd03fffb474ba0917d7fb140a0ebed5eecac79a008a7cfccb1f0f41ccb096de810354b13f0e40642dad5524cf0d9dd65c158ea3717c93b4",
+      "ref": "der ursprüngliche name der schule lautet school of commerce and domestic science handels und hauswirtschaftsschule",
+      "hyp": "ursprünglich nach der school von commerce und inlandstourismus science"
+    },
+    {
+      "id": "common_voice_en_19690064",
+      "client_id": "d3f165f7971428ac8bd03fffb474ba0917d7fb140a0ebed5eecac79a008a7cfccb1f0f41ccb096de810354b13f0e40642dad5524cf0d9dd65c158ea3717c93b4",
+      "ref": "bei dem unfall bei dem er am steuer saß befand sich auch anna seine tochter im auto sie hat den unfall überlebt",
+      "hyp": "er war mit mit seine tochter anna die überlebt der absturz"
+    },
+    {
+      "id": "common_voice_en_18260377",
+      "client_id": "d3f79346618e0fdadf0e79084a8bf87053706dc93b237cdc78fd60034c14a0dda3d3bcc1efe3b80a4e5650b6ea5fd9a8c66c0fa1b80c649ce2e735d9ffa1b553",
+      "ref": "jeder möchte gemocht werden das liegt in der natur des menschen",
+      "hyp": "alle hat ein das zu werden gesehen es optimal natürliche"
+    },
+    {
+      "id": "common_voice_en_18260378",
+      "client_id": "d3f79346618e0fdadf0e79084a8bf87053706dc93b237cdc78fd60034c14a0dda3d3bcc1efe3b80a4e5650b6ea5fd9a8c66c0fa1b80c649ce2e735d9ffa1b553",
+      "ref": "jeder sollte zugang zu medizinischer grundversorgung haben",
+      "hyp": "alle sollte haben zugang zu grundlegende gesundheit es"
+    },
+    {
+      "id": "common_voice_en_18260379",
+      "client_id": "d3f79346618e0fdadf0e79084a8bf87053706dc93b237cdc78fd60034c14a0dda3d3bcc1efe3b80a4e5650b6ea5fd9a8c66c0fa1b80c649ce2e735d9ffa1b553",
+      "ref": "während wir älter werden sind wir in unserem leben gefangen",
+      "hyp": "wir sind erwischt auf in unsere lebt während wachsenden ältere"
+    },
+    {
+      "id": "common_voice_en_100764",
+      "client_id": "d3fb40db2fac4e2dbef45a800feaf2a6f89522ac08c249b608c1747383d4466fc5856502c9700c2c181a7c101bac109814f183a8cb7a34ed085efa785c2c8cde",
+      "ref": "sie sollten das in einem wahrnehmungsexperiment untersuchen",
+      "hyp": "sie sollte um es in ein diesen experiment"
+    },
+    {
+      "id": "common_voice_en_100765",
+      "client_id": "d3fb40db2fac4e2dbef45a800feaf2a6f89522ac08c249b608c1747383d4466fc5856502c9700c2c181a7c101bac109814f183a8cb7a34ed085efa785c2c8cde",
+      "ref": "sie haben mich vom ersten moment an abgelehnt",
+      "hyp": "sie mir von der erste moment sie sah mich"
+    },
+    {
+      "id": "common_voice_en_626029",
+      "client_id": "d4249bf141750bbbffae2f356b319f8bf5a4d9013fccd0738ac0f6bdf1d3bb09e9807db50af5c4eb12731ecb6237ea74a2b47a26d0d12680ebf5b87ec1d6b7aa",
+      "ref": "hanf ist ein gras das in teilen der tropen vorgefunden wird",
+      "hyp": "ist ein gras gefunden in teile von der in"
+    },
+    {
+      "id": "common_voice_en_19703984",
+      "client_id": "d435783c7063f94a7712bb1030417e351718a6af9135d355ed32636a6136bf2f078ad347bfc11b88ff72e89531b49b85e3f202a91b238f67ca672ecfb765e0ba",
+      "ref": "sowohl federation als auch neo zeon forces sehen dabei zu als die axis beim wiedereintritt von der bahn abkommen",
+      "hyp": "beide federation und neo streitkräfte sehen auf als eine von von"
+    },
+    {
+      "id": "common_voice_en_19703985",
+      "client_id": "d435783c7063f94a7712bb1030417e351718a6af9135d355ed32636a6136bf2f078ad347bfc11b88ff72e89531b49b85e3f202a91b238f67ca672ecfb765e0ba",
+      "ref": "das mutterhaus in loretto befindet sich in nerinx marion county kentucky",
+      "hyp": "die ist sich in erscheint county kentucky"
+    },
+    {
+      "id": "common_voice_en_19703987",
+      "client_id": "d435783c7063f94a7712bb1030417e351718a6af9135d355ed32636a6136bf2f078ad347bfc11b88ff72e89531b49b85e3f202a91b238f67ca672ecfb765e0ba",
+      "ref": "der umfang von matildas militärischer ausbildung wird diskutiert",
+      "hyp": "die ende von bildung in militärischen angelegenheiten ist"
+    },
+    {
+      "id": "common_voice_en_19676540",
+      "client_id": "d448f463b20b618317698e25eb1d7ad4aaf2bb0785b92b8c4d2a63e0d2813951fca5d093d1dc6febdf215d1cb639fbcb648752155cdb3ceab694328a5f06b845",
+      "ref": "zu lernzwecken wurden stifte nach und nach durch schreibtafeln ersetzt",
+      "hyp": "für lernen zwecke die wurde nach durch von ein schreiben aus"
+    },
+    {
+      "id": "common_voice_en_19676541",
+      "client_id": "d448f463b20b618317698e25eb1d7ad4aaf2bb0785b92b8c4d2a63e0d2813951fca5d093d1dc6febdf215d1cb639fbcb648752155cdb3ceab694328a5f06b845",
+      "ref": "die extrem hügelige landschaft zeichnet sich durch eine art erhabenheit aus und bietet einen atemberaubenden ausblick",
+      "hyp": "extrem gelände ein sinn von so und im ansichten"
+    },
+    {
+      "id": "common_voice_en_19676542",
+      "client_id": "d448f463b20b618317698e25eb1d7ad4aaf2bb0785b92b8c4d2a63e0d2813951fca5d093d1dc6febdf215d1cb639fbcb648752155cdb3ceab694328a5f06b845",
+      "ref": "die beiden tierbilder wurden zu einem bild kombiniert",
+      "hyp": "die kombination von beide tier bilder in eine figur hat entwickelt"
+    },
+    {
+      "id": "common_voice_en_19678470",
+      "client_id": "d44af52f800f3044acadabb9ae28e41c0bbfdb9a2e8cd61d914923478a3aa4d7ac9afbd880a38d3ff9c45f3c8f4219aecaa6b26157ea7d4b4e4889a75b028eee",
+      "ref": "sie und gatti casazza haben sich im darauffolgenden jahr getrennt und sich dann scheiden lassen",
+      "hyp": "sie und durch die folgenden jahr und dann sich"
+    },
+    {
+      "id": "common_voice_en_19678471",
+      "client_id": "d44af52f800f3044acadabb9ae28e41c0bbfdb9a2e8cd61d914923478a3aa4d7ac9afbd880a38d3ff9c45f3c8f4219aecaa6b26157ea7d4b4e4889a75b028eee",
+      "ref": "es zeigt allerdings niemand interesse",
+      "hyp": "niemand ist sich jedoch"
+    },
+    {
+      "id": "common_voice_en_19678476",
+      "client_id": "d44af52f800f3044acadabb9ae28e41c0bbfdb9a2e8cd61d914923478a3aa4d7ac9afbd880a38d3ff9c45f3c8f4219aecaa6b26157ea7d4b4e4889a75b028eee",
+      "ref": "er hat keine sinnvollen aussagen gemacht es war nur kauderwelsch",
+      "hyp": "er machte keine sinn und es war einfach"
+    },
+    {
+      "id": "common_voice_en_17730605",
+      "client_id": "d44c51029a999373a849c41a0eeb231f40b274708d6c83da29c43a345d0e61d1fe6ad174db2bf5a8b88086b7a7ab3f291395981280c1f89209aa04a36c9bd501",
+      "ref": "wer im glashaus sitzt sollte nicht mit steinen werfen",
+      "hyp": "mir zu die einen an der kessel schwarzen"
+    },
+    {
+      "id": "common_voice_en_19768089",
+      "client_id": "d46c149e7cfeac3ad18a78302ba4da4bd7625dbe882eb08f39e67173aefdcd462e787b515bb2bb6aa8dd732111efebf0cdaaa9875057e61ed3bfecb3efc647b4",
+      "ref": "der rahmen kippt den motor leicht nach hinten",
+      "hyp": "der rahmen der motor etwas"
+    },
+    {
+      "id": "common_voice_en_19768197",
+      "client_id": "d46c149e7cfeac3ad18a78302ba4da4bd7625dbe882eb08f39e67173aefdcd462e787b515bb2bb6aa8dd732111efebf0cdaaa9875057e61ed3bfecb3efc647b4",
+      "ref": "bevor er hauptberuflich politiker wurde war er landwirt",
+      "hyp": "bevor er ging in professionelle politik er war ein bauer"
+    },
+    {
+      "id": "common_voice_en_19768200",
+      "client_id": "d46c149e7cfeac3ad18a78302ba4da4bd7625dbe882eb08f39e67173aefdcd462e787b515bb2bb6aa8dd732111efebf0cdaaa9875057e61ed3bfecb3efc647b4",
+      "ref": "er hat auch als karikaturist und comiczeichner gearbeitet",
+      "hyp": "er auch arbeitete als ein und comic streifen künstler"
+    },
+    {
+      "id": "common_voice_en_19699188",
+      "client_id": "d46cd4ff590374b13c63b2c091740a9e7bf59dcc68a63f9421e59c3b982c1c1fcb733db55b503aae7e3adc4b061f4c6d577341f88dd77aebb61b40c9bf2b2bcb",
+      "ref": "das schiff war zwei von vier lebensjahren aufgelegt",
+      "hyp": "die schiff war bekam auf für zwei von seine vier jahre von service leben"
+    },
+    {
+      "id": "common_voice_en_19699189",
+      "client_id": "d46cd4ff590374b13c63b2c091740a9e7bf59dcc68a63f9421e59c3b982c1c1fcb733db55b503aae7e3adc4b061f4c6d577341f88dd77aebb61b40c9bf2b2bcb",
+      "ref": "boucher hat sich von künstlern wie peter pauls rubens und antoine watteau inspirieren lassen",
+      "hyp": "schrieb nahm die von künstler wie als peter paul und antoine"
+    },
+    {
+      "id": "common_voice_en_19699190",
+      "client_id": "d46cd4ff590374b13c63b2c091740a9e7bf59dcc68a63f9421e59c3b982c1c1fcb733db55b503aae7e3adc4b061f4c6d577341f88dd77aebb61b40c9bf2b2bcb",
+      "ref": "zwei tracks wurden als auszüge auf einer single herausgebracht",
+      "hyp": "zwei titel schneiden von der album kam aus auf ein zeitgenössischen single"
+    },
+    {
+      "id": "common_voice_en_512711",
+      "client_id": "d4739bec353aada380122ddf9184b613f30676c5476cafca23c814b863a66e21bfd87b32f0e42f89badac7a9b70fdb8bbde515b5df394a1ca38f5439891c87cc",
+      "ref": "gruppe von menschen von sanftem licht einer öllaterne angestrahlt",
+      "hyp": "gruppe von menschen von weiche öl licht"
+    },
+    {
+      "id": "common_voice_en_512712",
+      "client_id": "d4739bec353aada380122ddf9184b613f30676c5476cafca23c814b863a66e21bfd87b32f0e42f89badac7a9b70fdb8bbde515b5df394a1ca38f5439891c87cc",
+      "ref": "frau mit hellem haar und mann mit einem lächeln die nebeneinander sitzen",
+      "hyp": "frau und mann und sitzt nächsten zu jeder andere"
+    },
+    {
+      "id": "common_voice_en_512713",
+      "client_id": "d4739bec353aada380122ddf9184b613f30676c5476cafca23c814b863a66e21bfd87b32f0e42f89badac7a9b70fdb8bbde515b5df394a1ca38f5439891c87cc",
+      "ref": "ein mann fährt die straße entlang und passiert blumenkübel er hält dabei ein zweites fahrrad",
+      "hyp": "ein mann fährt auf der straße vergangenheit einige blumen in werden während hält ein zweiten fahrrad"
+    },
+    {
+      "id": "common_voice_en_19678686",
+      "client_id": "d4a730a9442eff3f48a6e43c82d7b58725e927a0151591e437067fe3ab3ed6f9804a1b94067cbc2545aca9dc24450f911a9abbe689a2345c22d154f4a3b7acff",
+      "ref": "computertische werden normalerweise in der massenproduktion gefertigt und müssen teilweise in selbstmontage montiert werden",
+      "hyp": "computer sind normalerweise von produziert und für einige selbst der"
+    },
+    {
+      "id": "common_voice_en_19678689",
+      "client_id": "d4a730a9442eff3f48a6e43c82d7b58725e927a0151591e437067fe3ab3ed6f9804a1b94067cbc2545aca9dc24450f911a9abbe689a2345c22d154f4a3b7acff",
+      "ref": "aufgrund der geringen auflage gilt es jetzt als sammlerstück",
+      "hyp": "aufgrund von seine nur veröffentlichung es ist jetzt als ein dosen gegenstand"
+    },
+    {
+      "id": "common_voice_en_19678692",
+      "client_id": "d4a730a9442eff3f48a6e43c82d7b58725e927a0151591e437067fe3ab3ed6f9804a1b94067cbc2545aca9dc24450f911a9abbe689a2345c22d154f4a3b7acff",
+      "ref": "die songs von thrussel haben regelmäßig themen zum gegenstand in denen er sich gegen konsum und überwachung durch den staat ausspricht",
+      "hyp": "lieder häufig enthalten themen von anti und anti großen"
+    },
+    {
+      "id": "common_voice_en_648128",
+      "client_id": "d4b040c81521400227c6ac123fc9df71712d5495f8faecafc99601db32cf58bb36a49af7f6ad96ffded216fa46d1e22278046153f758f2488ccf76ef0d753a44",
+      "ref": "ein mann und ein kind auf einem campingplatz die ein frühstück zubereiten",
+      "hyp": "ein mann und ein kind kochen frühstück in ein ausgehängt"
+    },
+    {
+      "id": "common_voice_en_648129",
+      "client_id": "d4b040c81521400227c6ac123fc9df71712d5495f8faecafc99601db32cf58bb36a49af7f6ad96ffded216fa46d1e22278046153f758f2488ccf76ef0d753a44",
+      "ref": "militärangehörige bereiten sich auf ihren dienst vor",
+      "hyp": "militärischen männer sind die bereit für ihre pflichten"
+    },
+    {
+      "id": "common_voice_en_648130",
+      "client_id": "d4b040c81521400227c6ac123fc9df71712d5495f8faecafc99601db32cf58bb36a49af7f6ad96ffded216fa46d1e22278046153f758f2488ccf76ef0d753a44",
+      "ref": "ein baseballspieler der ein blaues t shirt trägt läuft auf eine base zu",
+      "hyp": "ein baseball spieler in einem blauen hemd ist läuft zum ein basis"
+    },
+    {
+      "id": "common_voice_en_34182",
+      "client_id": "d4b93e68d2db1ea1362a42466010f97656fe696f4895253ac2e4eba248445253d1c6c9599066e67f31acf66b578695b3920a53380d8e265bd78f26c41da66b38",
+      "ref": "ihr büro hat mich angerufen um ihn zurückzuhalten",
+      "hyp": "ihre büro mir zu halten ihn"
+    },
+    {
+      "id": "common_voice_en_34184",
+      "client_id": "d4b93e68d2db1ea1362a42466010f97656fe696f4895253ac2e4eba248445253d1c6c9599066e67f31acf66b578695b3920a53380d8e265bd78f26c41da66b38",
+      "ref": "dieser satz macht überhaupt keinen sinn",
+      "hyp": "dieser satz macht nicht machen keine sinn"
+    },
+    {
+      "id": "common_voice_en_92676",
+      "client_id": "d4b9c6b6fd6df337df7c56efb173edfbf0796d7bdd4b09b494d098547db149b6644993442e2efe2332afc1387cb49d950ad58e03988bed2ffe2bbe55903b6691",
+      "ref": "eine gruppe von leuten läuft durch eine karnevalsgruppe",
+      "hyp": "eine gruppe von menschen gehen durch ein jahrmarkt"
+    },
+    {
+      "id": "common_voice_en_92677",
+      "client_id": "d4b9c6b6fd6df337df7c56efb173edfbf0796d7bdd4b09b494d098547db149b6644993442e2efe2332afc1387cb49d950ad58e03988bed2ffe2bbe55903b6691",
+      "ref": "ein älteres paar das singt und gitarre spielt",
+      "hyp": "eine ältere paar singt und spielt die gitarre"
+    },
+    {
+      "id": "common_voice_en_92678",
+      "client_id": "d4b9c6b6fd6df337df7c56efb173edfbf0796d7bdd4b09b494d098547db149b6644993442e2efe2332afc1387cb49d950ad58e03988bed2ffe2bbe55903b6691",
+      "ref": "zwei männer in roten hosen vollführen akrobatische kunststücke mit einer leiter",
+      "hyp": "zwei männer in roten hose tun mit eine leiter"
+    },
+    {
+      "id": "common_voice_en_570502",
+      "client_id": "d4c0097dea0d14b95802d0f3b6d96bd1c0c782ef2bdaeb3c08575027a14ece9ecd72dc853a49c3471102f964ea9e74bb15a0f0343826cec28dde13585996d5c4",
+      "ref": "künstliche neuronale netzwerke können etwas ganz ähnliches ausführen",
+      "hyp": "künstliche neuronale netzwerke können tun etwas sehr ähnlich"
+    },
+    {
+      "id": "common_voice_en_141246",
+      "client_id": "d4c01be5a0209e4d3bd3a6f35de88ae1fafaaa0d8dc0e2ed1cc44ec572ecc9e4cfed73e91a609f35d3c7595640862add5123f38c6ba74bccf4c498301e9e0f26",
+      "ref": "schalte die laterne aus die uns licht spendet",
+      "hyp": "wiederum aus der die gibt uns licht"
+    },
+    {
+      "id": "common_voice_en_141247",
+      "client_id": "d4c01be5a0209e4d3bd3a6f35de88ae1fafaaa0d8dc0e2ed1cc44ec572ecc9e4cfed73e91a609f35d3c7595640862add5123f38c6ba74bccf4c498301e9e0f26",
+      "ref": "brian reist heute ab",
+      "hyp": "brian ist und heute"
+    },
+    {
+      "id": "common_voice_en_19047441",
+      "client_id": "d4f2e396eed6c4925e4feba43616b1f1c203d444370253b877bea9c5095b2111fa027007a32cbb97000f3cc66ed7f40b718bdff1e841433dce237c17a2bfeaa9",
+      "ref": "die bewohner haben im namen des dauphin eine silbermine betrieben",
+      "hyp": "seine auf betrieben ein silber mine auf namen von der sich"
+    },
+    {
+      "id": "common_voice_en_19047442",
+      "client_id": "d4f2e396eed6c4925e4feba43616b1f1c203d444370253b877bea9c5095b2111fa027007a32cbb97000f3cc66ed7f40b718bdff1e841433dce237c17a2bfeaa9",
+      "ref": "die statue wurde durch den millenium lottery fund teilfinanziert",
+      "hyp": "die statue war teil finanziert von der lang experte fund"
+    },
+    {
+      "id": "common_voice_en_19047443",
+      "client_id": "d4f2e396eed6c4925e4feba43616b1f1c203d444370253b877bea9c5095b2111fa027007a32cbb97000f3cc66ed7f40b718bdff1e841433dce237c17a2bfeaa9",
+      "ref": "das henderson house in elmhurst illinois usa hat einen ähnlichen grundriss",
+      "hyp": "henderson haus in illinois ist auch ähnliche in plan"
+    },
+    {
+      "id": "common_voice_en_567705",
+      "client_id": "d50d7ad67cc75d5778a7797d69c5b7bf2abae19d65902579055d5fdc1c700540aeef0ef0d4dad18e085337d643ccf0bae9ae2d37457fe591c7bce474a289b4a7",
+      "ref": "hängen sie an beide zweige lametta",
+      "hyp": "bitte lametta von beide niederlassungen"
+    },
+    {
+      "id": "common_voice_en_17283658",
+      "client_id": "d51abbd3ece7c9deaebb4b4ce76bbd39a5b62f6f55348ebb23bbfb208f6d4d180810e055366f401e3cf6b24bfdb994489ef7d9bc3558073bf16f63d530d281a1",
+      "ref": "unter den linden",
+      "hyp": "unter der des"
+    },
+    {
+      "id": "common_voice_en_17283659",
+      "client_id": "d51abbd3ece7c9deaebb4b4ce76bbd39a5b62f6f55348ebb23bbfb208f6d4d180810e055366f401e3cf6b24bfdb994489ef7d9bc3558073bf16f63d530d281a1",
+      "ref": "das höchste gebäude der welt ist 829 8 m hoch",
+      "hyp": "die höchste gebäude in der welt ist acht hundert zwanzig neun punkt acht großen"
+    },
+    {
+      "id": "common_voice_en_18707930",
+      "client_id": "d51ee6de9067f276141835d5ffe3fd7df5197bae915ee247b6d2d26e26a3e46cb7ac0dfff541a71f148437543a88ee0e4634c2fe1764cdc991c284f9d4217729",
+      "ref": "die stadt liegt in harris county in südost texas",
+      "hyp": "die stadt ist sich in harris county und ist sich in südöstlich texas"
+    },
+    {
+      "id": "common_voice_en_18707931",
+      "client_id": "d51ee6de9067f276141835d5ffe3fd7df5197bae915ee247b6d2d26e26a3e46cb7ac0dfff541a71f148437543a88ee0e4634c2fe1764cdc991c284f9d4217729",
+      "ref": "das steht im gegensatz zum potential des pacemakers oder dem strom der die rhythmische modulierung der impulsfrequenz antreibt",
+      "hyp": "diese mit zu oder derzeitige die fährt eine von schießstand mit"
+    },
+    {
+      "id": "common_voice_en_18707933",
+      "client_id": "d51ee6de9067f276141835d5ffe3fd7df5197bae915ee247b6d2d26e26a3e46cb7ac0dfff541a71f148437543a88ee0e4634c2fe1764cdc991c284f9d4217729",
+      "ref": "die stadt wird durch eine stadtverwaltung regiert",
+      "hyp": "die stadt hat ein stadtrat manager form von regierung"
+    },
+    {
+      "id": "common_voice_en_18524588",
+      "client_id": "d534178d16422bafda56e843dd6e369bb958892085a5c809fa27a31aa882bdb4a8f15f08d3b5ce7a71d3d5fdaca7d29c7396d52f43066fc0df4277d3a72ced55",
+      "ref": "genehmigen sie den ausdruck meiner vorzüglichen hochachtung",
+      "hyp": "muss ich du meine meisten sich"
+    },
+    {
+      "id": "common_voice_en_18524590",
+      "client_id": "d534178d16422bafda56e843dd6e369bb958892085a5c809fa27a31aa882bdb4a8f15f08d3b5ce7a71d3d5fdaca7d29c7396d52f43066fc0df4277d3a72ced55",
+      "ref": "anhand der laufzeit kann man ablesen dass dieser computer nie neu gestartet wurde",
+      "hyp": "auf diese computer hat nie wurde zum"
+    },
+    {
+      "id": "common_voice_en_18524592",
+      "client_id": "d534178d16422bafda56e843dd6e369bb958892085a5c809fa27a31aa882bdb4a8f15f08d3b5ce7a71d3d5fdaca7d29c7396d52f43066fc0df4277d3a72ced55",
+      "ref": "celia stand dort war offenbar nicht betroffen und konnte den vorkommnissen nicht folgen",
+      "hyp": "celia stand anscheinend anscheinend verlor zu alle dass war werde auf"
+    },
+    {
+      "id": "common_voice_en_19254317",
+      "client_id": "d534bc483ec39064e6121be416b388ccb2d532cde0c05500bdc729da7a1b06bfc0ad1722f57e087c35f228fc956e6298b97cead167c33914cef082eb9af728a2",
+      "ref": "der unterricht wird extra abends abgehalten damit die studenten von high schools daran teilnehmen können",
+      "hyp": "klassen sind sie in der abende für die billigflagge von studenten von high schulen"
+    },
+    {
+      "id": "common_voice_en_19254318",
+      "client_id": "d534bc483ec39064e6121be416b388ccb2d532cde0c05500bdc729da7a1b06bfc0ad1722f57e087c35f228fc956e6298b97cead167c33914cef082eb9af728a2",
+      "ref": "dieses fett ist halacha und wird auch chelev oder talg genannt",
+      "hyp": "dies ist als"
+    },
+    {
+      "id": "common_voice_en_19254320",
+      "client_id": "d534bc483ec39064e6121be416b388ccb2d532cde0c05500bdc729da7a1b06bfc0ad1722f57e087c35f228fc956e6298b97cead167c33914cef082eb9af728a2",
+      "ref": "die patienten und das krankenhauspersonal haben sie für den preis nominiert",
+      "hyp": "patienten und krankenhaus mitarbeiter nominiert ihre für die auszeichnung"
+    },
+    {
+      "id": "common_voice_en_542826",
+      "client_id": "d53aaea751dcffd20a5a01521b5431433e0f2a6806eead8d9f0a05970e5e976d365b30d7f074a7c83c49481273faa8257605395a1a4632178e4919ed617d6336",
+      "ref": "jeder teilbereich des bildschirms gehört zu einer bestimmten reihe und spalte",
+      "hyp": "jeden standort ist in ein insbesondere linie und gruppe"
+    },
+    {
+      "id": "common_voice_en_542828",
+      "client_id": "d53aaea751dcffd20a5a01521b5431433e0f2a6806eead8d9f0a05970e5e976d365b30d7f074a7c83c49481273faa8257605395a1a4632178e4919ed617d6336",
+      "ref": "die internationale raumstation ist ein großartiges projekt",
+      "hyp": "die internationale space bahnhof ist ein projekt"
+    },
+    {
+      "id": "common_voice_en_171741",
+      "client_id": "d53c0ae6b3defa5b9bb663819d32158c2b2fba72381d4c187960dc01780e06f98a5fa4c70f5aec4099a4671152621ca2e661142127fd853a8b544e4208e6a9c8",
+      "ref": "das ist keith miller",
+      "hyp": "dies ist keith miller"
+    },
+    {
+      "id": "common_voice_en_171742",
+      "client_id": "d53c0ae6b3defa5b9bb663819d32158c2b2fba72381d4c187960dc01780e06f98a5fa4c70f5aec4099a4671152621ca2e661142127fd853a8b544e4208e6a9c8",
+      "ref": "wer ist dieses mädchen das sie heiraten wird",
+      "hyp": "ist dieser sie wird heiraten"
+    },
+    {
+      "id": "common_voice_en_11566",
+      "client_id": "d5501e7789feb6e303f458a87715a3fcb9a0bfc78f4dbc402a49828bf3a9a12cdf4f5725e6bebb4c3edb06007cc23f97afcf124d28e18cb0b14e86a80e39cbe2",
+      "ref": "ich empfehle ihnen es vorher auszuprobieren und zu schauen ob es für sie in frage kommt",
+      "hyp": "ich tun empfehle sie versuchen es erste zu sehen wenn es werke für sie"
+    },
+    {
+      "id": "common_voice_en_18339859",
+      "client_id": "d554c2fcba18fbb2380140dd9b59bf9d283a7a5d3eda1f63666e777cb9ada911e4ad418b657a30efebc8d8e3301bb9534cf1e2b1e2b62f5662a0e66512639527",
+      "ref": "gefällt ihnen das neue layout der webseite",
+      "hyp": "tun sie wie die new website waren"
+    },
+    {
+      "id": "common_voice_en_18339860",
+      "client_id": "d554c2fcba18fbb2380140dd9b59bf9d283a7a5d3eda1f63666e777cb9ada911e4ad418b657a30efebc8d8e3301bb9534cf1e2b1e2b62f5662a0e66512639527",
+      "ref": "ich sage ihnen ich finde diese ganze abenteuerkinderei und den quatsch einfach abstoßend",
+      "hyp": "ich sagen sie ich bin mit dieser abenteuer und bei"
+    },
+    {
+      "id": "common_voice_en_18339861",
+      "client_id": "d554c2fcba18fbb2380140dd9b59bf9d283a7a5d3eda1f63666e777cb9ada911e4ad418b657a30efebc8d8e3301bb9534cf1e2b1e2b62f5662a0e66512639527",
+      "ref": "zu diesem zeitpunkt war charley ebenso aufgebracht wie die griechen",
+      "hyp": "von dieser zeit raus war als sahen als die griechische"
+    },
+    {
+      "id": "common_voice_en_19564800",
+      "client_id": "d5586df7d75b754b00c5ea83056920c383a20437ccb2a08053bf4a09698fa05c4260f990ff326c7d7d10dcdb5fbfbfe63f28f425cc18d9df92bcf2a3682ddc52",
+      "ref": "in weiten gebieten des lowcounty dominiert der tourismus die wirtschaft",
+      "hyp": "tourismus die wirtschaft in viel von der"
+    },
+    {
+      "id": "common_voice_en_19564801",
+      "client_id": "d5586df7d75b754b00c5ea83056920c383a20437ccb2a08053bf4a09698fa05c4260f990ff326c7d7d10dcdb5fbfbfe63f28f425cc18d9df92bcf2a3682ddc52",
+      "ref": "früher hat er privaten klavierunterricht bei kaisa arjava genommen",
+      "hyp": "früher er hatte studierte privat klavier mit"
+    },
+    {
+      "id": "common_voice_en_19564803",
+      "client_id": "d5586df7d75b754b00c5ea83056920c383a20437ccb2a08053bf4a09698fa05c4260f990ff326c7d7d10dcdb5fbfbfe63f28f425cc18d9df92bcf2a3682ddc52",
+      "ref": "anschließend werden der riff und der techno tanzrhythmus des songs eingeführt",
+      "hyp": "der text und tanzen in sind dann stellte"
+    },
+    {
+      "id": "common_voice_en_532681",
+      "client_id": "d5bf891db1ddb3b35605ad41f6b3f1bd25697b9d90506d9eb934a27c210ce4e86d26f732bf61b68ab540f8dbcdd1b1234fb9ae4c2cb4363f2d962a1707bb00b2",
+      "ref": "das gibt dir einen überblick über die spielzeit",
+      "hyp": "gibt sie eine idee von der saison"
+    },
+    {
+      "id": "common_voice_en_540346",
+      "client_id": "d5e71e278f9a21755621a8daa2d4352a5e479ef6ab272719bbbe5544038f4f35163e51898d6b1786b53363196e7f55aa4a30c61b66a15c66635009839eafa382",
+      "ref": "einst standen wir neben dem strand",
+      "hyp": "einmal wir stand neben der ufer"
+    },
+    {
+      "id": "common_voice_en_209901",
+      "client_id": "d62c928dba6bbef9b0b3a526b0708013d27412bcd8f6cd277a07f56324462a4e6c696343d348db129a62495666bfbea8cbba9bce1db73e6242a48f5d7de589b5",
+      "ref": "ein wrestler der gegnerischen seite sprang von den oberen seilen auf einen anderen wrestler",
+      "hyp": "ein gegenüber aus ist springt von der top auf ein aus"
+    },
+    {
+      "id": "common_voice_en_209902",
+      "client_id": "d62c928dba6bbef9b0b3a526b0708013d27412bcd8f6cd277a07f56324462a4e6c696343d348db129a62495666bfbea8cbba9bce1db73e6242a48f5d7de589b5",
+      "ref": "eine frau mit einem rosa schal spricht am telefon vor einem rosafarbenen geschäft",
+      "hyp": "eine frau mit einem rosa schal gespräche auf die mit in vor von ein rosa geschäft"
+    },
+    {
+      "id": "common_voice_en_209903",
+      "client_id": "d62c928dba6bbef9b0b3a526b0708013d27412bcd8f6cd277a07f56324462a4e6c696343d348db129a62495666bfbea8cbba9bce1db73e6242a48f5d7de589b5",
+      "ref": "ein weißer mann umarmt einen afro amerikanischen mann und spricht diesem möglicherweise das beileid aus",
+      "hyp": "ein weißen mann das ein schwarzen mann möglicherweise das"
+    },
+    {
+      "id": "common_voice_en_179921",
+      "client_id": "d63cc3050a32a4229fd476ae24b02e0c8e5c06957eb3af5f7e63ce2fc1d795d029bb954305d95a7728ebdb3510ae56d3586efaa5eba279a57cd6d31ab1851459",
+      "ref": "der chef sagte arrogant sie können mir nichts anbieten was mir schon gehört",
+      "hyp": "sie nicht bieten mir etwas dass ist bereits mine die chief sagte"
+    },
+    {
+      "id": "common_voice_en_562722",
+      "client_id": "d649718df2bb6f6302eaab683a1088b15e21f3fd9fa65c1101f79abc70f56e0ce27e26aedee32b47bcb818158bdde3c3580c6fd81d5318b55b7d51a41266d29b",
+      "ref": "sie können ihre eigenen aufnahmen prüfen oder auch noch einmal neu aufnehmen bevor sie sie abschicken",
+      "hyp": "sie kann sie und neu für ihre eigenen aufnahmen bevor sie"
+    },
+    {
+      "id": "common_voice_en_18812073",
+      "client_id": "d6519f4aad2a9ba141eab3def33857091cde0944abd02b81a2f3a3bf046795b6be5916a68b4d6d6a5b1a008c0df328d8eb87bfc8c97a5f0a8d1b318e099e9c9e",
+      "ref": "das japanische gesetz schreibt keine stellen für leitende mitarbeiter aus",
+      "hyp": "japanischen gesetz macht nicht keine namens offizier positionen"
+    },
+    {
+      "id": "common_voice_en_18812074",
+      "client_id": "d6519f4aad2a9ba141eab3def33857091cde0944abd02b81a2f3a3bf046795b6be5916a68b4d6d6a5b1a008c0df328d8eb87bfc8c97a5f0a8d1b318e099e9c9e",
+      "ref": "die schule hat preise für eine hohe anwesenheitsrate der schüler erhalten",
+      "hyp": "die school hatte erhielt auszeichnungen für die high student es der"
+    },
+    {
+      "id": "common_voice_en_18812075",
+      "client_id": "d6519f4aad2a9ba141eab3def33857091cde0944abd02b81a2f3a3bf046795b6be5916a68b4d6d6a5b1a008c0df328d8eb87bfc8c97a5f0a8d1b318e099e9c9e",
+      "ref": "während das album besprochen wurde erschien turner für die idee offen noch weitere alben auf einer einzelfallbasis zu veröffentlichen",
+      "hyp": "über die album turner trat open zu der mehr alben auf ein fall von fall grundlage"
+    },
+    {
+      "id": "common_voice_en_484320",
+      "client_id": "d684f19be8f5425716aa7b56a22949b4a3a72bc78c6f2a74864ea67e0e73ceba5ab29a1ed08364b5c7e53feca386f4f7e50f6dacdd032c394a5b3d47c172c721",
+      "ref": "meine schwestern geben mir nicht alle informationen die ich brauche um dorthin zu gelangen",
+      "hyp": "meine schwestern nicht er mir alles ich brauche zu nicht zu nicht es"
+    },
+    {
+      "id": "common_voice_en_488507",
+      "client_id": "d69237cb259f03326f0ef366d541bd1a60a6e785bdda69e222f233dbe08394a9b9dbce1251ba79966a46379faeda7e7eaabd013cac235cb297c1b3c374d67d46",
+      "ref": "er ist kein versager",
+      "hyp": "er nicht ein misserfolg"
+    },
+    {
+      "id": "common_voice_en_488508",
+      "client_id": "d69237cb259f03326f0ef366d541bd1a60a6e785bdda69e222f233dbe08394a9b9dbce1251ba79966a46379faeda7e7eaabd013cac235cb297c1b3c374d67d46",
+      "ref": "das hat nichts geändert",
+      "hyp": "es nicht ändern nichts"
+    },
+    {
+      "id": "common_voice_en_488509",
+      "client_id": "d69237cb259f03326f0ef366d541bd1a60a6e785bdda69e222f233dbe08394a9b9dbce1251ba79966a46379faeda7e7eaabd013cac235cb297c1b3c374d67d46",
+      "ref": "du bist ein held das ist so sicher wie das amen in der kirche",
+      "hyp": "machen du ein hero sicher als du wurde"
+    },
+    {
+      "id": "common_voice_en_691043",
+      "client_id": "d698c10939fba2232452f9049347a426f9c4c1f567c38eac2be8264dd8365e785e9b081ef02e9207ac17958799ee48a8e21b2467b735de0e342fa40ace819cd9",
+      "ref": "ein mann der jacke hut und jeans trägt und sich auf einem markt befindet",
+      "hyp": "ein mann in eine jacke hut und jeans in ein markt"
+    },
+    {
+      "id": "common_voice_en_691044",
+      "client_id": "d698c10939fba2232452f9049347a426f9c4c1f567c38eac2be8264dd8365e785e9b081ef02e9207ac17958799ee48a8e21b2467b735de0e342fa40ace819cd9",
+      "ref": "ein mann mit brille und bart rasiert seinen bart mit einem rasierer",
+      "hyp": "ein mann mit brille und ein bart seine bart mit ein"
+    },
+    {
+      "id": "common_voice_en_691045",
+      "client_id": "d698c10939fba2232452f9049347a426f9c4c1f567c38eac2be8264dd8365e785e9b081ef02e9207ac17958799ee48a8e21b2467b735de0e342fa40ace819cd9",
+      "ref": "ein in schwarz gekleidetes kind rutscht eine aufblasbare rutsche herunter",
+      "hyp": "ein kid in schwarzen werde auf ein laufschiene"
+    },
+    {
+      "id": "common_voice_en_388301",
+      "client_id": "d6c39d86aff483f98094003e8f62bcec855e636997e042de6cbc0029bbeec62f268cccb1377e516a0c621e5af6f18c71fdf247cdb4286b24171bea2de43dc86a",
+      "ref": "viele menschen glauben dass computer nie gefühle haben werden",
+      "hyp": "viele menschen dass computer wird nie haben gefühle"
+    },
+    {
+      "id": "common_voice_en_19680258",
+      "client_id": "d6c543af579ad0e26e9b7612fa2301b7da8e99fd09a21fa8ca86c34361a5c91531697d55f04f2f8eb6dc7c016b6e6497739cdf1ebfdc54c720901015042dd4d3",
+      "ref": "karukutty liegt am nördlichen rand des bezirks ernakulam das an thrissur angrenzt",
+      "hyp": "ist sich auf die nördlichen am von der bezirk waren"
+    },
+    {
+      "id": "common_voice_en_19680261",
+      "client_id": "d6c543af579ad0e26e9b7612fa2301b7da8e99fd09a21fa8ca86c34361a5c91531697d55f04f2f8eb6dc7c016b6e6497739cdf1ebfdc54c720901015042dd4d3",
+      "ref": "er behielt die position für die nächsten fünf jahre",
+      "hyp": "er blieb in die position für die nächsten fünf jahre"
+    },
+    {
+      "id": "common_voice_en_19680262",
+      "client_id": "d6c543af579ad0e26e9b7612fa2301b7da8e99fd09a21fa8ca86c34361a5c91531697d55f04f2f8eb6dc7c016b6e6497739cdf1ebfdc54c720901015042dd4d3",
+      "ref": "carp wird als postadresse für den größten teil des früheren huntley township ontario usa verwendet",
+      "hyp": "ist verwendet als ein mail adresse für meisten von der ehemaligen township"
+    },
+    {
+      "id": "common_voice_en_17256825",
+      "client_id": "d6cbc7b39b28ef2e2d9aad71969219858810b6dd2f94f3f2698b5eb12e4b1aa6870013777ab418b07af36ccbbcf5604e44458c85021bdb72b800caa0d8ffd9e0",
+      "ref": "unmoralische geschäfte treiben und nur einen bruchteil als almosen geben",
+      "hyp": "zu haben ein und gib weg die füße in zu gott"
+    },
+    {
+      "id": "common_voice_en_99196",
+      "client_id": "d6cfb4c957625368b473759589f1afca6634c5e02a6e5a9cd70d0dc693dbd5bf0bb077a3e74700a1f54630827a81c283296f3d9b59fa7950c0971a565bc0301e",
+      "ref": "warum verstehst du dich nicht mit ihr",
+      "hyp": "warum kann sie nicht entlang mit ihr"
+    },
+    {
+      "id": "common_voice_en_536408",
+      "client_id": "d6d7e7a91fd70b1c400be0261047ef801fc1c5ffea73567ea5709512cedf78665d9f8c3f5fedceee92c4ffb9792563e10e034ae16f9113a513a003faf9145ed3",
+      "ref": "der ort ist so voller kakerlaken",
+      "hyp": "der ort ist so voller von"
+    },
+    {
+      "id": "common_voice_en_16048299",
+      "client_id": "d6dddb142c6867b7fd814c1907e7166959746f14a6044cb7db1d9404e7eff30f8dacc5555cd0d437b2c1899b1308bf775571588619c9bc35471a187f4503fc35",
+      "ref": "schneiden sie das band ab von dem der karton eng zusammengeschnürt wird",
+      "hyp": "bei der des dass die schachtel dicht"
+    },
+    {
+      "id": "common_voice_en_7769050",
+      "client_id": "d6fef8e1d5a11a4aefe59f06f6403e32961656eb64ca34e0ef9e50f292cf027d0314f081d2973c492e71f78f4d932450bc00044b49077726af15eff904a0196b",
+      "ref": "immer in eile immer hinterher die letzten werden die ersten sein",
+      "hyp": "immer in ein besser immer hinter"
+    },
+    {
+      "id": "common_voice_en_18826748",
+      "client_id": "d70a6f8cdddb0898c86108eea8eb49ec12a8ad7365f7f0b5d52bac95d82929ac0f35843231fbb31075a5a1f9cfccfea02d70bc7ee9555f585f074204f1c2e2bd",
+      "ref": "dies wurde der geschlechterordnung der indo europäischen sprachen gegenübergestellt",
+      "hyp": "dies hat wurde mit der geschlecht system von der indo europäischen sprachen"
+    },
+    {
+      "id": "common_voice_en_18826749",
+      "client_id": "d70a6f8cdddb0898c86108eea8eb49ec12a8ad7365f7f0b5d52bac95d82929ac0f35843231fbb31075a5a1f9cfccfea02d70bc7ee9555f585f074204f1c2e2bd",
+      "ref": "dies umfasst eine million in den usa verkaufte exemplare",
+      "hyp": "diese gehören eine millionen wurde in die vereinigten staaten"
+    },
+    {
+      "id": "common_voice_en_18826752",
+      "client_id": "d70a6f8cdddb0898c86108eea8eb49ec12a8ad7365f7f0b5d52bac95d82929ac0f35843231fbb31075a5a1f9cfccfea02d70bc7ee9555f585f074204f1c2e2bd",
+      "ref": "bei dem meeting haben sie beschlossen nicht öffentlich auf die kritik von mahathir zu antworten",
+      "hyp": "in der treffen sie zu nicht zu in antwort zu kritiken"
+    },
+    {
+      "id": "common_voice_en_7729486",
+      "client_id": "d752378db49705cb2a4c830c307a1405eddcc586d0f549a667d20db585a70c10cc46b88e44e149933fc034f1c7aed1343292433c1f9aae341a33de6002a94c86",
+      "ref": "es war nicht so schlecht",
+      "hyp": "es war nicht zu schlechte"
+    },
+    {
+      "id": "common_voice_en_55059",
+      "client_id": "d75327052acf86f48c2cf8a3b65ead1ac4f4a4d3d36d42af55ad698123b0e2b7ea73e509f1a7046d200142e68f117b8481d101e7689f8a6b3db3d685677c0092",
+      "ref": "als sie es schrieb standen alle herum",
+      "hyp": "sie wurden alle steht um als sie schrieb es"
+    },
+    {
+      "id": "common_voice_en_55060",
+      "client_id": "d75327052acf86f48c2cf8a3b65ead1ac4f4a4d3d36d42af55ad698123b0e2b7ea73e509f1a7046d200142e68f117b8481d101e7689f8a6b3db3d685677c0092",
+      "ref": "der trick beim einrichten besteht darin mit der schnittstelle vorn in der virtuellen box zu konfigurieren",
+      "hyp": "die trick zu mit dieser auf ist zu port in virtuellen schachtel"
+    },
+    {
+      "id": "common_voice_en_16164",
+      "client_id": "d7623e84a2058ae716abf8a3ff5416cd7af26ff8ea2c09df1d77400993109cea815ab9c462f6849af29bbed7db487beb8db9fba50a8caf689c51ebd24b43918f",
+      "ref": "mir geht es jetzt viel besser sie können bald zu ihren schafen zurückkehren",
+      "hyp": "ich es viel besser und bald du werden konnte zu gegenzug zu ihre schaf"
+    },
+    {
+      "id": "common_voice_en_105829",
+      "client_id": "d7951694e5703139370df910da5e9717fbb59cdd6071953c99296178d7151b7c3eaa35015eab7a9b44ecedb3eb2f999929c757a86ddda4515586e408c0c164fe",
+      "ref": "ein kind auf einer schaukel",
+      "hyp": "ein kind auf ein schaukel"
+    },
+    {
+      "id": "common_voice_en_105830",
+      "client_id": "d7951694e5703139370df910da5e9717fbb59cdd6071953c99296178d7151b7c3eaa35015eab7a9b44ecedb3eb2f999929c757a86ddda4515586e408c0c164fe",
+      "ref": "ein kleiner hund läuft in einem feld und hat ein spielzeug in seiner schnauze",
+      "hyp": "eine kleine hund läuft in ein feld mit ein und in seine mund"
+    },
+    {
+      "id": "common_voice_en_105831",
+      "client_id": "d7951694e5703139370df910da5e9717fbb59cdd6071953c99296178d7151b7c3eaa35015eab7a9b44ecedb3eb2f999929c757a86ddda4515586e408c0c164fe",
+      "ref": "ein zertrümmerter krankenwagen wird von einem großen lkw abgeschleppt",
+      "hyp": "vorfahrt ist zu nach von ein großen lastwagen"
+    },
+    {
+      "id": "common_voice_en_19542138",
+      "client_id": "d7e077ce44dd2930630766510f802679c359d754c17127214e6b117c6d6ab628c2bb3db61cfccde7ddbd36ab993c5b1cfff8d67a70d31c14d8d8ba4edc3fcf20",
+      "ref": "die meisten karten haben eine länge von einem bis zu fünf abschnitten",
+      "hyp": "meisten karten sind zwischen eine und fünf in länge"
+    },
+    {
+      "id": "common_voice_en_19542140",
+      "client_id": "d7e077ce44dd2930630766510f802679c359d754c17127214e6b117c6d6ab628c2bb3db61cfccde7ddbd36ab993c5b1cfff8d67a70d31c14d8d8ba4edc3fcf20",
+      "ref": "nach ihrer rückkehr nach nauru begann sie als lehrerin zu arbeiten",
+      "hyp": "nach er zu er begann arbeiten als ein lehrer"
+    },
+    {
+      "id": "common_voice_en_19542141",
+      "client_id": "d7e077ce44dd2930630766510f802679c359d754c17127214e6b117c6d6ab628c2bb3db61cfccde7ddbd36ab993c5b1cfff8d67a70d31c14d8d8ba4edc3fcf20",
+      "ref": "das british museum in london verfügt über eine sammlung seiner frühen zeichnungen",
+      "hyp": "der britischen museum in london hat eine gruppe von seine frühen zeichnungen"
+    },
+    {
+      "id": "common_voice_en_20041804",
+      "client_id": "d7f14bb0a59759bdc467c603eda9325af9be709eaf5e176d3a9ffc9703c892ee54bcaed51e605ef04b6eb75a32c27ec32e1a6a36616ddc9782ee0a9ada7a9dd3",
+      "ref": "roberto war der moderator der als erster pay the rent das tv preisspiel mit hohen gewinnen moderiert hat",
+      "hyp": "war der moderator der die fernsehen high im spiel bezahlen die aufgetreten"
+    },
+    {
+      "id": "common_voice_en_20041805",
+      "client_id": "d7f14bb0a59759bdc467c603eda9325af9be709eaf5e176d3a9ffc9703c892ee54bcaed51e605ef04b6eb75a32c27ec32e1a6a36616ddc9782ee0a9ada7a9dd3",
+      "ref": "er kann rückwärts oder schräg fliegen",
+      "hyp": "er kann musste rückwärts oder in ein winkel"
+    },
+    {
+      "id": "common_voice_en_20041808",
+      "client_id": "d7f14bb0a59759bdc467c603eda9325af9be709eaf5e176d3a9ffc9703c892ee54bcaed51e605ef04b6eb75a32c27ec32e1a6a36616ddc9782ee0a9ada7a9dd3",
+      "ref": "zu den zukünftigen entwicklungen zählen ein kutschenhaus und ein stellwerk",
+      "hyp": "zukunft entwicklungen sind zu gehören ein karren das und aus"
+    }
+  ]
+}

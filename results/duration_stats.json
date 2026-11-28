@@ -1,0 +1,45 @@
+{
+  "total_utterances": 320475,
+  "total_hours": 480.93,
+  "splits": {
+    "train": {
+      "utterances": 289413,
+      "hours": 430.13,
+      "mean_s": 5.35,
+      "median_s": 5.226,
+      "p05_s": 2.91,
+      "p95_s": 8.286,
+      "p99_s": 9.582,
+      "min_s": 1.004,
+      "max_s": 24.676,
+      "total_under_1s": 0,
+      "total_under_2s": 967
+    },
+    "validation": {
+      "utterances": 15531,
+      "hours": 26.13,
+      "mean_s": 6.056,
+      "median_s": 5.982,
+      "p05_s": 3.342,
+      "p95_s": 9.148,
+      "p99_s": 10.182,
+      "min_s": 1.54,
+      "max_s": 30.268,
+      "total_under_1s": 0,
+      "total_under_2s": 25
+    },
+    "test": {
+      "utterances": 15531,
+      "hours": 24.68,
+      "mean_s": 5.72,
+      "median_s": 5.43,
+      "p05_s": 2.788,
+      "p95_s": 9.27,
+      "p99_s": 11.308,
+      "min_s": 1.11,
+      "max_s": 142.54,
+      "total_under_1s": 0,
+      "total_under_2s": 90
+    }
+  }
+}

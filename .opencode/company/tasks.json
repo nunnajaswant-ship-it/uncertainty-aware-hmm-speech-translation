@@ -1,0 +1,122 @@
+{
+  "project": "uncertainty-aware HMM en-de speech translation",
+  "wave": 1,
+  "note": "One writer per file set. Interfaces fixed in docs/CONTRACTS.md. Do not edit files outside your SCOPE.",
+  "tasks": [
+    {
+      "id": "T1-hmm-core",
+      "owner": "subagent",
+      "depends_on": [],
+      "files": ["src/gmm.py", "src/hmm.py", "tests/test_gmm.py", "tests/test_hmm.py"],
+      "acceptance": [
+        "pytest tests/test_gmm.py tests/test_hmm.py passes",
+        "forward and backward agree to 1e-6 relative on random data",
+        "Viterbi score <= forward likelihood",
+        "EM log-likelihood non-decreasing over 10 iterations",
+        "posterior rows sum to 1 within 1e-9"
+      ],
+      "status": "dispatched"
+    },
+    {
+      "id": "T2-text-stack",
+      "owner": "subagent",
+      "depends_on": [],
+      "files": ["src/textnorm.py", "src/lexicon.py", "tests/test_textnorm.py", "tests/test_lexicon.py"],
+      "acceptance": [
+        "pytest passes",
+        "British spellings map to US forms",
+        "lexicon builds from CMUdict with reported OOV rate",
+        "unknown words map to a deterministic phone sequence"
+      ],
+      "status": "dispatched"
+    },
+    {
+      "id": "T3-lm-eval",
+      "owner": "subagent",
+      "depends_on": [],
+      "files": ["src/lm.py", "src/eval.py", "tests/test_lm.py", "tests/test_eval.py"],
+      "acceptance": [
+        "pytest passes",
+        "bigram LM probabilities normalise over vocab within 1e-6",
+        "WER identical == 0, one substitution == 1/len",
+        "BLEU of identical sentences == 100",
+        "bootstrap returns a CI containing the point estimate"
+      ],
+      "status": "dispatched"
+    },
+    {
+      "id": "T4-align",
+      "owner": "subagent",
+      "depends_on": [],
+      "files": ["src/align.py", "tests/test_align.py"],
+      "acceptance": [
+        "pytest passes",
+        "IBM1 and HMM training increase corpus log-likelihood over 5 iterations",
+        "Viterbi alignment returns one source index per target word",
+        "synthetic identical-word pairs align to the diagonal"
+      ],
+      "status": "dispatched"
+    },
+    {
+      "id": "T5-features",
+      "owner": "subagent",
+      "depends_on": [],
+      "files": ["src/features.py", "tests/test_features.py"],
+      "acceptance": [
+        "pytest passes",
+        "MFCC shape is (frames, 39) with 100 frames per second",
+        "CMVN yields per-dimension mean ~0 and std ~1",
+        "real CoVoST clip decodes and produces finite features"
+      ],
+      "status": "dispatched"
+    },
+    {
+      "id": "T6-decoder",
+      "owner": "athena",
+      "depends_on": ["T1-hmm-core", "T2-text-stack", "T3-lm-eval"],
+      "files": ["src/decode.py", "tests/test_decode.py"],
+      "acceptance": ["decodes a synthetic 3-word grammar correctly", "beam width changes cost monotonically"],
+      "status": "blocked"
+    },
+    {
+      "id": "T7-train-acoustic",
+      "owner": "athena",
+      "depends_on": ["T1-hmm-core", "T2-text-stack", "T5-features"],
+      "files": ["scripts/build_features.py", "scripts/train_acoustic.py"],
+      "acceptance": ["model saves/loads", "forced-alignment likelihood improves"],
+      "status": "blocked"
+    },
+    {
+      "id": "T8-reliability",
+      "owner": "subagent",
+      "depends_on": ["T1-hmm-core", "T6-decoder"],
+      "files": ["src/reliability.py", "tests/test_reliability.py"],
+      "acceptance": ["EM monotone", "w_t in [0,1]", "degenerate case detected"],
+      "status": "blocked"
+    },
+    {
+      "id": "T9-translate",
+      "owner": "subagent",
+      "depends_on": ["T4-align", "T3-lm-eval"],
+      "files": ["src/translate.py", "tests/test_translate.py"],
+      "acceptance": ["decodes a toy table to the expected German", "LM weight changes output"],
+      "status": "blocked"
+    },
+    {
+      "id": "T10-experiments",
+      "owner": "athena",
+      "depends_on": ["T6-decoder", "T7-train-acoustic", "T8-reliability", "T9-translate"],
+      "files": ["scripts/run_all.py", "scripts/make_tables.py", "experiments/"],
+      "acceptance": ["every table row traces to an experiments/*.json file"],
+      "status": "blocked"
+    },
+    {
+      "id": "T11-paper",
+      "owner": "athena",
+      "depends_on": ["T10-experiments"],
+      "files": ["docs/paper/"],
+      "acceptance": ["no number in the paper absent from generated tables", "audit passes"],
+      "status": "blocked"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "split": "train",
+  "tag": "trainsanity",
+  "n": 20,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": 0.0,
+    "beam": 200,
+    "model": "data/processed/model"
+  },
+  "wer": 1.5822784810126582,
+  "sub": 222,
+  "del": 1,
+  "ins": 152,
+  "n_ref": 237,
+  "oov_token_rate": 0.0084,
+  "wall_seconds": 7.7,
+  "utterances": [
+    {
+      "id": "common_voice_en_19664034",
+      "client_id": "4f29be8fe932d773576dd3df5e111929f4e222422322450983695eaa8625a12659cd3e999a061a29ebe71783833bebdc2d0ec6b97e9a648bf6d28979065f85ad",
+      "ref": "these data components in turn serve as the building blocks of data exchanges",
+      "hyp": "age he's f up on i r chin occur s self fosse up oh lane off oak so head oude co choose"
+    },
+    {
+      "id": "common_voice_en_19664035",
+      "client_id": "4f29be8fe932d773576dd3df5e111929f4e222422322450983695eaa8625a12659cd3e999a061a29ebe71783833bebdc2d0ec6b97e9a648bf6d28979065f85ad",
+      "ref": "the church is unrelated to the jewish political movement of zionism",
+      "hyp": "e that church son west none choose ultra eagle new factors i it's up"
+    },
+    {
+      "id": "common_voice_en_19664037",
+      "client_id": "4f29be8fe932d773576dd3df5e111929f4e222422322450983695eaa8625a12659cd3e999a061a29ebe71783833bebdc2d0ec6b97e9a648bf6d28979065f85ad",
+      "ref": "the following represents architectures which have been utilized at one point or another",
+      "hyp": "fellow lane master says i catch old choice you follow sum won point so were of"
+    },
+    {
+      "id": "common_voice_en_19664038",
+      "client_id": "4f29be8fe932d773576dd3df5e111929f4e222422322450983695eaa8625a12659cd3e999a061a29ebe71783833bebdc2d0ec6b97e9a648bf6d28979065f85ad",
+      "ref": "additionally the pulse output can be directed through one of three resonator banks",
+      "hyp": "i've day show lake paul south i've firm too i school when happy maas at back all"
+    },
+    {
+      "id": "common_voice_en_19664040",
+      "client_id": "4f29be8fe932d773576dd3df5e111929f4e222422322450983695eaa8625a12659cd3e999a061a29ebe71783833bebdc2d0ec6b97e9a648bf6d28979065f85ad",
+      "ref": "the two are robbed by a pickpocket who is losing in gambling",
+      "hyp": "that's choose wild oh via add pop date choose in own new am on"
+    },
+    {
+      "id": "common_voice_en_19742944",
+      "client_id": "4f3b69348cb65923dff20efe0eaef4fbc8797f9c2240447ae48764e36fab63867dbf6947bfb8ff623cab4f1d1e185ac79ce3975f98a0f57f90b9ce9bdbbe95fd",
+      "ref": "its county seat is phenix city",
+      "hyp": "is huza s choose same down a see nuanced h being book earth b mum war roof pool e b he"
+    },
+    {
+      "id": "common_voice_en_19742945",
+      "client_id": "4f3b69348cb65923dff20efe0eaef4fbc8797f9c2240447ae48764e36fab63867dbf6947bfb8ff623cab4f1d1e185ac79ce3975f98a0f57f90b9ce9bdbbe95fd",
+      "ref": "consequently the diocese accumulated millions of dollars in debt",
+      "hyp": "though on so a let re new fosse age zee catch e you much among is in toll s in per x a have"
+    },
+    {
+      "id": "common_voice_en_19742948",
+      "client_id": "4f3b69348cb65923dff20efe0eaef4fbc8797f9c2240447ae48764e36fab63867dbf6947bfb8ff623cab4f1d1e185ac79ce3975f98a0f57f90b9ce9bdbbe95fd",
+      "ref": "the song kodachrome is named after the kodak film of the same name",
+      "hyp": "it's game care catch raine b these my age judge in them that so miss stage nen day him e i"
+    },
+    {
+      "id": "common_voice_en_19742950",
+      "client_id": "4f3b69348cb65923dff20efe0eaef4fbc8797f9c2240447ae48764e36fab63867dbf6947bfb8ff623cab4f1d1e185ac79ce3975f98a0f57f90b9ce9bdbbe95fd",
+      "ref": "these mappings are not based on or supported by any medical or scientific evidence",
+      "hyp": "they she an pain mop buy s of laws ore chief buy any bad e a oh all sum church per f third case half"
+    },
+    {
+      "id": "common_voice_en_19742952",
+      "client_id": "4f3b69348cb65923dff20efe0eaef4fbc8797f9c2240447ae48764e36fab63867dbf6947bfb8ff623cab4f1d1e185ac79ce3975f98a0f57f90b9ce9bdbbe95fd",
+      "ref": "in its brown form it is sometimes called brown hematite or brown iron ore",
+      "hyp": "in year so rau f all main catch same son saw all up shared e fence a i h hawk room luna law i"
+    },
+    {
+      "id": "common_voice_en_589230",
+      "client_id": "4f9d2db67e38d0513bf84559689e88b6e790b7ed82d930a1dbdbbb5e71daa934f37f1a0c266673f8ea65df8c94f849f0709b7478bf1e41b4d02b3d0dcad76e95",
+      "ref": "what did you think of that trip",
+      "hyp": "full phone he authored in you new a machbet b in"
+    },
+    {
+      "id": "common_voice_en_589234",
+      "client_id": "4f9d2db67e38d0513bf84559689e88b6e790b7ed82d930a1dbdbbb5e71daa934f37f1a0c266673f8ea65df8c94f849f0709b7478bf1e41b4d02b3d0dcad76e95",
+      "ref": "two men spoke in arabic while having a drink at the bar",
+      "hyp": "hat chair met if the been near hair an long dancing an the like"
+    },
+    {
+      "id": "common_voice_en_19645594",
+      "client_id": "4fac337cb23213004468a2effd39bedce922eae83ab93e7f4d33daa1ee4109c129f48c5cadea87e120e0f938a4a74be1855a1c36512d5f23ae5b187962d38e97",
+      "ref": "initially the class was planned with the invincible s as the benchmark",
+      "hyp": "in issue gave up cheers does third night main is small oh as mid bench shark it"
+    },
+    {
+      "id": "common_voice_en_19645595",
+      "client_id": "4fac337cb23213004468a2effd39bedce922eae83ab93e7f4d33daa1ee4109c129f48c5cadea87e120e0f938a4a74be1855a1c36512d5f23ae5b187962d38e97",
+      "ref": "there are also several extrajudicial administrative courts",
+      "hyp": "their is honor land show i'm jewish old king men such e if boy ore war joke i"
+    },
+    {
+      "id": "common_voice_en_19645596",
+      "client_id": "4fac337cb23213004468a2effd39bedce922eae83ab93e7f4d33daa1ee4109c129f48c5cadea87e120e0f938a4a74be1855a1c36512d5f23ae5b187962d38e97",
+      "ref": "it is a platform with a twin stairway facing northwest onto the plaza",
+      "hyp": "oh who in is platform acclaim s air may fame same per how like where's form chin butter as add"
+    },
+    {
+      "id": "common_voice_en_19645597",
+      "client_id": "4fac337cb23213004468a2effd39bedce922eae83ab93e7f4d33daa1ee4109c129f48c5cadea87e120e0f938a4a74be1855a1c36512d5f23ae5b187962d38e97",
+      "ref": "only one referendum has been held at the national level in guyana",
+      "hyp": "e pool i hall name i nature re in an as b now oh my up a nen show shared all vary an you"
+    },
+    {
+      "id": "common_voice_en_19645598",
+      "client_id": "4fac337cb23213004468a2effd39bedce922eae83ab93e7f4d33daa1ee4109c129f48c5cadea87e120e0f938a4a74be1855a1c36512d5f23ae5b187962d38e97",
+      "ref": "the luks family eventually moved to pottsville in southern pennsylvania near the coal fields",
+      "hyp": "e their f nen have h game tree too patched voice in step s serve lane you did you claude you oh miss"
+    },
+    {
+      "id": "common_voice_en_19632902",
+      "client_id": "4fc58cdeaabfa22c297a599bddcd9eb7328bdc0944096ed74795eaba596b07ab6d9466fed6d803d81350b20221b87df92b04bf18cdac91dbdb33d7c1a7d01057",
+      "ref": "unfortunately the age and state of the remains complicates the process of examining them",
+      "hyp": "therefore show re mean h go sail an raised operates process author head i of e"
+    },
+    {
+      "id": "common_voice_en_19632903",
+      "client_id": "4fc58cdeaabfa22c297a599bddcd9eb7328bdc0944096ed74795eaba596b07ab6d9466fed6d803d81350b20221b87df92b04bf18cdac91dbdb33d7c1a7d01057",
+      "ref": "they follow him to the castle where holtz and steinmuhl interrogate talbot and edelmann",
+      "hyp": "high high they e i lead chief s all e war halls is i air called chair re i our ore boy wear care old high high"
+    },
+    {
+      "id": "common_voice_en_19632905",
+      "client_id": "4fc58cdeaabfa22c297a599bddcd9eb7328bdc0944096ed74795eaba596b07ab6d9466fed6d803d81350b20221b87df92b04bf18cdac91dbdb33d7c1a7d01057",
+      "ref": "it eventually reached europe before becoming infused in mainstream pop and dance music worldwide",
+      "hyp": "if s she h you're off all among is used may so sankei pop think s used all wide you"
+    }
+  ]
+}

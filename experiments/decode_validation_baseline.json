@@ -1,0 +1,261 @@
+{
+  "split": "validation",
+  "tag": "baseline",
+  "n": 40,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": 0.0,
+    "beam": 200,
+    "model": "data/processed/model"
+  },
+  "wer": 1.5824468085106382,
+  "sub": 355,
+  "del": 3,
+  "ins": 237,
+  "n_ref": 376,
+  "oov_token_rate": 0.367,
+  "wall_seconds": 13.3,
+  "utterances": [
+    {
+      "id": "common_voice_en_18540003",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "when water is scarce avoid wasting it",
+      "hyp": "am in food won where's fosse pop saw way too was seen it's roof fire"
+    },
+    {
+      "id": "common_voice_en_18540005",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "you will drive with her to her door",
+      "hyp": "dies b you each friends how catch half paul fall have"
+    },
+    {
+      "id": "common_voice_en_18540006",
+      "client_id": "d277a1f3904ae00b09b73122b87674e7c2c78e08120721f37b5577013ead08d1ea0c053ca5b5c2fb948df2c81f27179aef2c741057a17249205d251a8fe0e658",
+      "ref": "celia shrank back shivering",
+      "hyp": "e pop key season am each age early cup"
+    },
+    {
+      "id": "common_voice_en_65557",
+      "client_id": "d28566a5d710dbd7e6c2ab4686ad5bd22ec86588a3abd11cefe0e93182e39a6f9da80550916fadb13e5ef051c7819e5aa5fc2e0ebbddc1b847c14926106c3fe3",
+      "ref": "have you got a ring",
+      "hyp": "off air wear need"
+    },
+    {
+      "id": "common_voice_en_65559",
+      "client_id": "d28566a5d710dbd7e6c2ab4686ad5bd22ec86588a3abd11cefe0e93182e39a6f9da80550916fadb13e5ef051c7819e5aa5fc2e0ebbddc1b847c14926106c3fe3",
+      "ref": "i didn't even ask him",
+      "hyp": "i day any maas com"
+    },
+    {
+      "id": "common_voice_en_19594267",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "mongolia's largest lake by area uvs lake is in the great lakes depression",
+      "hyp": "i home wall on shared choose work way red e you way key these new paid play space she"
+    },
+    {
+      "id": "common_voice_en_19594268",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "the ensuing reunification with rome has lasted unbroken until this day",
+      "hyp": "they h route key shore grow my fosse was too own broke on coal zee"
+    },
+    {
+      "id": "common_voice_en_19594269",
+      "client_id": "d2ae103662c8be16e3be9253aaf7dfdc3cba686e3d7ef36543b8180fe9c7d31fe35cbe8f788f15ed9cffb89b1b6ba4af5d71f25e7051fd4d681b174a820f4415",
+      "ref": "the strings may be of brass or steel",
+      "hyp": "these crew may you was were on search see oh fly"
+    },
+    {
+      "id": "common_voice_en_18282099",
+      "client_id": "d2c42425af40ef3bfe57154ab318a9be475aebf2ec10be9b93eaf9be933c9768b12173f849e1f4e8493c177a440fb5778c2648c28eb5b04a00d74c0e873ca673",
+      "ref": "andrew curled up in the box",
+      "hyp": "add s joke per e don't seen none all oh things f key"
+    },
+    {
+      "id": "common_voice_en_2518264",
+      "client_id": "d2c7177f06c59fddc3a5db99b75150f41dbc25f3869d68d9e3e669c9c62cc7664f7fd13d7d97dded902b37ea75fbadeab70a70570e20791553cac3d3fa4b9445",
+      "ref": "acid burns holes in wool cloth",
+      "hyp": "house miss zee head all zee in all book saw oh i e"
+    },
+    {
+      "id": "common_voice_en_18909686",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "this was later described by henry seebohm and named blakiston's fish owl",
+      "hyp": "i this saw on later does per i key fight each any base see e all then name though as west up if shop off he the"
+    },
+    {
+      "id": "common_voice_en_18909688",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "he is also able to levitate himself over short distances",
+      "hyp": "e you oh also in age and make day high in says all were shore is s earth how"
+    },
+    {
+      "id": "common_voice_en_18909689",
+      "client_id": "d2cb7030c33e9685795fbc6c45e66f80fa1f2147d7a18d93e5cc3012901eb08a4045e6bb6bbc21c2abc61a7161face72fe1dd8a523e1559afd1eccc8f4871ad6",
+      "ref": "letta could thus continue his grand coalition government",
+      "hyp": "they x debt san young is brennan all shown e ball law"
+    },
+    {
+      "id": "common_voice_en_18460666",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "push it away untasted",
+      "hyp": "walk phone way can base if"
+    },
+    {
+      "id": "common_voice_en_18460690",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "i'm hopeless and there's an end of it",
+      "hyp": "if three age the air the oude men folk when their john angie mid hawk"
+    },
+    {
+      "id": "common_voice_en_18460692",
+      "client_id": "d2df1988d7d45261792bcd4cd2682426fc364d184d244d43353ca80b6b0b57dbbe31ddebc890315da9e4b739b4a838d75962bc6b1380c633ed0aff25cdab3890",
+      "ref": "i don't follow you jeeves",
+      "hyp": "who red now my our new new mean a oak wide she"
+    },
+    {
+      "id": "common_voice_en_485640",
+      "client_id": "d2f6c7081c8f6a8345f554b93336177fdb404b5efd727bbe2238f8da6fbd7628ee8085f66d3c8a3d12456a251a755f38c8c59c52e7936a76c314c6f9a579ae40",
+      "ref": "neat plans fail without luck",
+      "hyp": "these fence speech lane i oude you b year a"
+    },
+    {
+      "id": "common_voice_en_89833",
+      "client_id": "d30bcfc276fafdc76dd26b26f7b4f50eaf1b33498ddb11b20205efa0f097de4bd8634493f27f7b20e8956e75a25407699178ae97034792a4af343fdac40e86b1",
+      "ref": "that's a swell bracelet you're wearing",
+      "hyp": "back said so earth you was send mid our when the the e mum e"
+    },
+    {
+      "id": "common_voice_en_19001715",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "buddhism in afghanistan was effectively removed by the saffarids ghaznavids and ghurids",
+      "hyp": "i we'll young no lies on law oh see in shared chin end i grew law won was on so pine used as line his i the nieuwe teachers"
+    },
+    {
+      "id": "common_voice_en_19001716",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "this system allows for a completely free floating barrel",
+      "hyp": "those sitting arrows four claim white girl you all chin phone well b"
+    },
+    {
+      "id": "common_voice_en_19001719",
+      "client_id": "d31d180afa147c13f21710e3bc7cf9ae8b4792f6c476c80373d82b3e364c7adb616e430bd95ac2f1aafc35dcab69248a4a207203255a49a6ce762ab92caf24e3",
+      "ref": "these prominent dealers of murderabilia may be found at the following websites",
+      "hyp": "those is my nen cup these year so feed your problem way need long occurs of fall think size"
+    },
+    {
+      "id": "common_voice_en_9774",
+      "client_id": "d365b7080e9619c6504f84d381b898d010a71c2c8c44b4fe1ea963d4b2ef22cec2bacbeff7a1b5db943b6ff4b5335e5582a5c40136515515822806ec98f27a14",
+      "ref": "she loves to read but is unsure how reading is helping her become more creative",
+      "hyp": "each shoots show re e bat laws on shirt r bones now prr kirk cup law paid too if"
+    },
+    {
+      "id": "common_voice_en_26370",
+      "client_id": "d36e108d134f0b62a5a17f66f88bee08e13d81ffcb0472ab5f57e2fc111a869bedc70e76e50071670e65d44c0195425eaebe92fc2acd6ccc3942331e109170e1",
+      "ref": "thanks for the story and good luck on your honeymoon",
+      "hyp": "s pass ore ramp clarke own you king own"
+    },
+    {
+      "id": "common_voice_en_26372",
+      "client_id": "d36e108d134f0b62a5a17f66f88bee08e13d81ffcb0472ab5f57e2fc111a869bedc70e76e50071670e65d44c0195425eaebe92fc2acd6ccc3942331e109170e1",
+      "ref": "if you know the time why do you ask me",
+      "hyp": "here no let r am way you as tail"
+    },
+    {
+      "id": "common_voice_en_17260994",
+      "client_id": "d3897632b0410ea4e4d13356e9c9ce318e63f3a28d059a5fc090ddf875b61202a113627843bbdf05664bcd3bc1aff6be15725421ebcf7598c5eafa42fb417495",
+      "ref": "the fox pounced across the edge of the farm only to find a safari explorer singing an opera by vivaldi",
+      "hyp": "half the park's houses course see f pope army all made pine fosse buy x force named i mop rau via cup folk e"
+    },
+    {
+      "id": "common_voice_en_18881599",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "express was sent to investigate the area finding nothing",
+      "hyp": "in coat port four were send much zee jewish nen seat e vary group i i named us raine e the"
+    },
+    {
+      "id": "common_voice_en_18881604",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "this helps to reduce the problems caused by the lack of hemoglobin",
+      "hyp": "search out short you she cup role mop out i i as oh was kirk seen big none e"
+    },
+    {
+      "id": "common_voice_en_18881605",
+      "client_id": "d391a500d571aa0594d2a5d7e9021cf151ed608fd0b4e54262a6810ffc143ed35e76bc7648b4e475044bbc521d4665781e0055e712c1f984cf58ab09b6122ae5",
+      "ref": "these contentions are categorically rejected by mainstream archeology",
+      "hyp": "these hair tell chin so kirk end ore clear each x end i i'm h name catch go on chief e i"
+    },
+    {
+      "id": "common_voice_en_180278",
+      "client_id": "d3a0c2522e68f308f14853109ede6761dbecd480151271cbcf0d3a6ec78e85d6ee392fcdacb7b7c64febcd6f9f82f86e7314c0c382be684d3ac6ac40bda6f04b",
+      "ref": "she was supposed to come down and get you",
+      "hyp": "each you maas son open man big nen young"
+    },
+    {
+      "id": "common_voice_en_180279",
+      "client_id": "d3a0c2522e68f308f14853109ede6761dbecd480151271cbcf0d3a6ec78e85d6ee392fcdacb7b7c64febcd6f9f82f86e7314c0c382be684d3ac6ac40bda6f04b",
+      "ref": "i wouldn't live in it as a ghost",
+      "hyp": "oh am when luna age occurs dug lost"
+    },
+    {
+      "id": "common_voice_en_696251",
+      "client_id": "d3a2c0a294dd0ef9374dcd69b08144fbae9a73beb2bd78caf74b999476178cb7cdf5c94068ec00e32fe5b355f5fe2ebe0099ed29885a274d87e9b8280658b456",
+      "ref": "the boy had noticed that the englishman was irritable and missed his books",
+      "hyp": "paul i an overture pain she an lower route law had may his choose go"
+    },
+    {
+      "id": "common_voice_en_19049974",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "his career was cut short by an eye injury",
+      "hyp": "is a add was house showed buy end height hill e she no"
+    },
+    {
+      "id": "common_voice_en_19049975",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "supermatrices of compatible dimensions can be added or multiplied just as for ordinary matrices",
+      "hyp": "over man jesus up own third way men shows any add car open i f as passed former let e is choose us"
+    },
+    {
+      "id": "common_voice_en_19049976",
+      "client_id": "d3c0c42adbe6f42fdf9c8368764466355aa2cb54bbb3cd0e62eec8f2503a8bc2964f077466e5bfaef88e647535c7de0e09aed619d97c6089bae24864a69a3fa0",
+      "ref": "it is approximately south of denali the highest peak in north america",
+      "hyp": "heads up oh out sells out through old manner re e man has b in mop theme re five"
+    },
+    {
+      "id": "common_voice_en_19765134",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "provincial cities in vietnam are placed under the province's government",
+      "hyp": "through page show saint me end run r peak ties san earned games is around age"
+    },
+    {
+      "id": "common_voice_en_19765136",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "five years later he took him to dresden",
+      "hyp": "my i an year lake raine church case in jackson me a"
+    },
+    {
+      "id": "common_voice_en_19765138",
+      "client_id": "d3c17e07948b577fc32f05192fbd9a45fbd9bde2e85d8afecb7cdf337303958ec1375bc1033e15dd551774f4f86d237dedfd122a74fe5c2017772cd52c978d42",
+      "ref": "as standard the croma is equipped with anti lock braking system and electronic brakeforce distribution",
+      "hyp": "pass an air add coal i does pain full when ban see law operates same f oude far i'm go they saw all post you she"
+    },
+    {
+      "id": "common_voice_en_19688061",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "carter has two children taleya his daughter and tamere his son",
+      "hyp": "e prime runs each let chin all run fly actor son earned in turn e ring is peace"
+    },
+    {
+      "id": "common_voice_en_19688062",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "when dissolved oxygen levels decline to hypoxic levels fish and other marine animals suffocate",
+      "hyp": "they news out that such made was kept up add key we'll add closed she her she an air e in team oh oh staff pitching key e"
+    },
+    {
+      "id": "common_voice_en_19688064",
+      "client_id": "d3c70f1eb1354c8280913643d0a02a038d42c6fb394ba8f686a5f8ffc466dc421c232c9dfc2578d3fbaea0bde9deb5c891422ae3f46df381f9a7ae38b8e919e9",
+      "ref": "adams had a troubled life",
+      "hyp": "if a f yemen complete large five e"
+    }
+  ]
+}

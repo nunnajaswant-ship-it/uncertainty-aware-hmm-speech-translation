@@ -1,0 +1,381 @@
+{
+  "split": "validation",
+  "tag": "covered",
+  "n": 60,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": -6.0,
+    "beam": 200,
+    "model": "data/processed/model"
+  },
+  "wer": 1.1017369727047146,
+  "sub": 329,
+  "del": 31,
+  "ins": 84,
+  "n_ref": 403,
+  "oov_token_rate": 0.0,
+  "wall_seconds": 69.8,
+  "utterances": [
+    {
+      "id": "common_voice_en_65557",
+      "client_id": "d28566a5d710dbd7e6c2ab4686ad5bd22ec86588a3abd11cefe0e93182e39a6f9da80550916fadb13e5ef051c7819e5aa5fc2e0ebbddc1b847c14926106c3fe3",
+      "ref": "have you got a ring",
+      "hyp": "happy thought game"
+    },
+    {
+      "id": "common_voice_en_19678471",
+      "client_id": "d44af52f800f3044acadabb9ae28e41c0bbfdb9a2e8cd61d914923478a3aa4d7ac9afbd880a38d3ff9c45f3c8f4219aecaa6b26157ea7d4b4e4889a75b028eee",
+      "ref": "nobody is interested however",
+      "hyp": "though a my using jewish state highway am out"
+    },
+    {
+      "id": "common_voice_en_19699188",
+      "client_id": "d46cd4ff590374b13c63b2c091740a9e7bf59dcc68a63f9421e59c3b982c1c1fcb733db55b503aae7e3adc4b061f4c6d577341f88dd77aebb61b40c9bf2b2bcb",
+      "ref": "the ship was laid up for two of its four years of service life",
+      "hyp": "issue call wake both her judge own too four yet asia sir show worked"
+    },
+    {
+      "id": "common_voice_en_92677",
+      "client_id": "d4b9c6b6fd6df337df7c56efb173edfbf0796d7bdd4b09b494d098547db149b6644993442e2efe2332afc1387cb49d950ad58e03988bed2ffe2bbe55903b6691",
+      "ref": "an older couple singing and playing the guitar",
+      "hyp": "an wall close mean of gay"
+    },
+    {
+      "id": "common_voice_en_18707933",
+      "client_id": "d51ee6de9067f276141835d5ffe3fd7df5197bae915ee247b6d2d26e26a3e46cb7ac0dfff541a71f148437543a88ee0e4634c2fe1764cdc991c284f9d4217729",
+      "ref": "the city has a council manager form of government",
+      "hyp": "this city as shirt eyes mike set song all born his"
+    },
+    {
+      "id": "common_voice_en_532681",
+      "client_id": "d5bf891db1ddb3b35605ad41f6b3f1bd25697b9d90506d9eb934a27c210ce4e86d26f732bf61b68ab540f8dbcdd1b1234fb9ae4c2cb4363f2d962a1707bb00b2",
+      "ref": "gives you an idea of the season",
+      "hyp": "wish air i age body come"
+    },
+    {
+      "id": "common_voice_en_488507",
+      "client_id": "d69237cb259f03326f0ef366d541bd1a60a6e785bdda69e222f233dbe08394a9b9dbce1251ba79966a46379faeda7e7eaabd013cac235cb297c1b3c374d67d46",
+      "ref": "he's not a failure",
+      "hyp": "he's ice figure"
+    },
+    {
+      "id": "common_voice_en_488508",
+      "client_id": "d69237cb259f03326f0ef366d541bd1a60a6e785bdda69e222f233dbe08394a9b9dbce1251ba79966a46379faeda7e7eaabd013cac235cb297c1b3c374d67d46",
+      "ref": "it didn't change anything",
+      "hyp": "the them change left the"
+    },
+    {
+      "id": "common_voice_en_19680261",
+      "client_id": "d6c543af579ad0e26e9b7612fa2301b7da8e99fd09a21fa8ca86c34361a5c91531697d55f04f2f8eb6dc7c016b6e6497739cdf1ebfdc54c720901015042dd4d3",
+      "ref": "he remained in the position for the next five years",
+      "hyp": "you men view b wish soon war match paid years saw it"
+    },
+    {
+      "id": "common_voice_en_99196",
+      "client_id": "d6cfb4c957625368b473759589f1afca6634c5e02a6e5a9cd70d0dc693dbd5bf0bb077a3e74700a1f54630827a81c283296f3d9b59fa7950c0971a565bc0301e",
+      "ref": "why can't you get along with her",
+      "hyp": "week edge young men authority"
+    },
+    {
+      "id": "common_voice_en_7729486",
+      "client_id": "d752378db49705cb2a4c830c307a1405eddcc586d0f549a667d20db585a70c10cc46b88e44e149933fc034f1c7aed1343292433c1f9aae341a33de6002a94c86",
+      "ref": "it was not too bad",
+      "hyp": "here woman too might"
+    },
+    {
+      "id": "common_voice_en_156944",
+      "client_id": "d8d02913ae78d3ef1a4b6bfe6b519181ad55a5559e8f487600479b0679d8ca93a7ae31b908b9b335e7a0d9b267b62a5fa1c96d206b9d8dcf6805a4a13b19a0d4",
+      "ref": "boys and girls and music",
+      "hyp": "the wise them growth annually"
+    },
+    {
+      "id": "common_voice_en_100539",
+      "client_id": "d94f70ea7107f90e253d8ce9ca0a92532a13b148d0f1d2814549767514c272828410d756237fc1ee058753c732a992e9c23d1f87b9fd73ab848360a1197ef7b7",
+      "ref": "and so will you",
+      "hyp": "as so wear you wood"
+    },
+    {
+      "id": "common_voice_en_57543",
+      "client_id": "da056758f8f7fc6b143d3f32a931677e9a48e3ff682980e2c750abc19b598852c568c10f6314066d429a128cd620d6ca7205f3f8044c8a2766beefd5bfc33d56",
+      "ref": "a man wearing a black shirt is playing a guitar",
+      "hyp": "the am mount wear not chess choose race hour his"
+    },
+    {
+      "id": "common_voice_en_208484",
+      "client_id": "da4328f9e501eed46797283ae5d05afb32602ca0f89460d58134215e50ebabb1a3ea8e7f06f71b49fcfc112b552289f46f7c86791696274e907d3a53056b471c",
+      "ref": "the man you had the fight with",
+      "hyp": "a may yes the fight wife"
+    },
+    {
+      "id": "common_voice_en_633389",
+      "client_id": "db108722510bca1e80c41ff68606e0328ee8bd850125a48e4bfe29f729be45d8c2639423d85908e752b1812c58ccf4a8018f41e4dc20df17620c6007fd698522",
+      "ref": "right back at you",
+      "hyp": "fine act e you"
+    },
+    {
+      "id": "common_voice_en_35389",
+      "client_id": "db6bcedfb6decd46796def178ec51210ad9b6a9a4407a73ce775283b2956ce260c629e0db0bb6f23f99b2c65df12068504948c06f8f22460b8e75d3cd4fb3273",
+      "ref": "so they think she left it with you",
+      "hyp": "step over show i pool william"
+    },
+    {
+      "id": "common_voice_en_55465",
+      "client_id": "dc6d4c3e1b9586e1195c2386b9484d71a79be6e43b5bfb1eb99fd8c7b450902a6ddc90a3906d6796174732c2d26c8678fbe3d6f75ab1102a5bc67df0967c41e3",
+      "ref": "and will we go places",
+      "hyp": "sugar we per choir seems all"
+    },
+    {
+      "id": "common_voice_en_11727949",
+      "client_id": "de65c7572778c8c1a0233953c42e06e668c936ba7f5c37a27b4f44410c371326ad1d0c627e91b836a82de24580871e1435dc4e3b56ae7128f21ad445d3040a29",
+      "ref": "to lead a cat and dog life",
+      "hyp": "am hit higher you were at summer hour we were her"
+    },
+    {
+      "id": "common_voice_en_169567",
+      "client_id": "de6cab878960d9a484e3603dd9f0625f8298bcd2376a457a919005b00ab597419e67fc2d0a099e73c97311b1c69f01fc0a7961f2b3e5032135017d4aad2aa78c",
+      "ref": "young male outside cleaning windows",
+      "hyp": "you're may out i king next"
+    },
+    {
+      "id": "common_voice_en_598012",
+      "client_id": "def2972f2aa6322efcc91436691c1f974889ffb9036cadfb9ea4e8b0fcf2e5bdb27017017bc73b1bb2f0104af5c5161135fc52b43aef39c0ad3210328452032c",
+      "ref": "they should leave immediately",
+      "hyp": "fellow went they each home ferry g g does"
+    },
+    {
+      "id": "common_voice_en_656671",
+      "client_id": "dfab44989e28968777417488581ab1232c51c5d0103e1cb982843a4ce42d281e5fa2aced51a61345d1cafb3e47b4130cd4c3a88d2720ecd26c21bac535062adb",
+      "ref": "send those other people in",
+      "hyp": "serves soccer voice me"
+    },
+    {
+      "id": "common_voice_en_19972885",
+      "client_id": "e0398212410fd35c23c2fac3c99d7e3765d601b3efe2e5958c8ae3d79197476abb4c6824e0ef273303d2a852da7c59bcba04a0127128b71090eca024d186019c",
+      "ref": "the genus is native to china",
+      "hyp": "week jazz is say h high not"
+    },
+    {
+      "id": "common_voice_en_549240",
+      "client_id": "e07134c32f5f362c3c1ef41a29f449c257dca83f072ebd36583e6e7fda823658bf268adc5e1a9859aac8028d411c7c93eec475af6689fb98a830adc3a5acdbc1",
+      "ref": "his internet connection was too slow",
+      "hyp": "the you featured can choose wall whose oh oh"
+    },
+    {
+      "id": "common_voice_en_18757803",
+      "client_id": "e1b0920239f42f4a749e8787f3b043a8569926fa00e85b1a7d9ed0ed794ee63900dbd4e5637c2ce0fde38238b81c328c3d31742a19157c1a0b631e6c2ffa8670",
+      "ref": "i didn't think of any of that",
+      "hyp": "five ever age now many oh bad"
+    },
+    {
+      "id": "common_voice_en_18757804",
+      "client_id": "e1b0920239f42f4a749e8787f3b043a8569926fa00e85b1a7d9ed0ed794ee63900dbd4e5637c2ce0fde38238b81c328c3d31742a19157c1a0b631e6c2ffa8670",
+      "ref": "he was a senior fellow at the time of his death in london",
+      "hyp": "who age was save rock back frame now david an ill man"
+    },
+    {
+      "id": "common_voice_en_541391",
+      "client_id": "e206483c5caeabf225506fa62823188c9dc545b4d1f62f006ddcf97e9d8af34318ad4310e7f7746fd2ba6b5c2f6883758d68bcb3d007a29e27962f821c695ac9",
+      "ref": "you said they were rich",
+      "hyp": "at was than wall rich h"
+    },
+    {
+      "id": "common_voice_en_505400",
+      "client_id": "e26aa11711621561ae96c6f4971b98f839a70971d08920ac3da23313f2e04f38d84ed636ee0cadf62a88c5a52c719537ba266dd5f17dc55b51ac45d1bdf16011",
+      "ref": "if only we could see it",
+      "hyp": "is four grew ear cost"
+    },
+    {
+      "id": "common_voice_en_505401",
+      "client_id": "e26aa11711621561ae96c6f4971b98f839a70971d08920ac3da23313f2e04f38d84ed636ee0cadf62a88c5a52c719537ba266dd5f17dc55b51ac45d1bdf16011",
+      "ref": "what are you doing around here",
+      "hyp": "it her were words"
+    },
+    {
+      "id": "common_voice_en_19768028",
+      "client_id": "e28f1b2627fd79b92dd2fa8bef4565866db625b8a86503c55f140a25cd1ec7a49b559f833cfee7f5a513a4fc11bd91426f14025812a7f4bc71d44865f7c3132f",
+      "ref": "he was arrested again",
+      "hyp": "he was shark say care then"
+    },
+    {
+      "id": "common_voice_en_596443",
+      "client_id": "e2ad8cd04350082f01aa4025adb32f6d6553fec36ca07598f8291651f8a286878a0e9e2b95361c6f032d3867a2113e3593901336593c84a603455b49d4224425",
+      "ref": "i don't know what it is",
+      "hyp": "it the am law gay raised foot the it"
+    },
+    {
+      "id": "common_voice_en_17284565",
+      "client_id": "e2cb859a4cee7fae83d8200c1de4d17417f3094d664a0e03d8e2a0fcb79d850d69df9f63fe5edb523c9dd49ba6a3f9b94104c7dbb49b4c659666671be6df087e",
+      "ref": "by area quebec is the largest province of canada",
+      "hyp": "i e aircraft god it is wide choose park is support"
+    },
+    {
+      "id": "common_voice_en_32938",
+      "client_id": "e2d6cddfa53a43dec1e046767250080165909fee089af172e55a86247ac875b063310b59b7b7699737cf1a4845cef1f0336b80f6388bf4480d9cc2c9e22812c4",
+      "ref": "while english is the standard language spoken in his country the united states of america has no official language",
+      "hyp": "oil why you is set she am was so bay is sunday e they mike states firm make as though law she man which"
+    },
+    {
+      "id": "common_voice_en_19630009",
+      "client_id": "e2df94a4c645bcba4cdab621e1c61ca130671c9b45bc2fc84f4ab2f38de32a802f52e47d3d6ea9de8c957396e41e9ad1eb0a5a90c6d5370a75a0e6bc00b91846",
+      "ref": "his father died when he was just six months old",
+      "hyp": "each with his far body wide you was jazz c source all mother"
+    },
+    {
+      "id": "common_voice_en_533627",
+      "client_id": "e47afb6649ca1744b807ee410cc49e5677388dd11bbb5ea19e7f058ed112f2b7ebc4f03ef655c587adc59c3121d3c7da20fc8a409df20b91ac44cb531e921286",
+      "ref": "you know where i can get it",
+      "hyp": "per huge why move edge fight"
+    },
+    {
+      "id": "common_voice_en_118326",
+      "client_id": "e4ae0a5eae1ebcf8ae82a7c6e61dc179730e05507c2c863b78cbb0ef7836c12be4d82e50c879b8b449dcbfd390d010a546c1788b0b7f7b168e7040bae13532a2",
+      "ref": "i'll always let you down",
+      "hyp": "i hour law we which yellow me"
+    },
+    {
+      "id": "common_voice_en_485594",
+      "client_id": "e547deddf5f7d042fbd0f83d95765157cebc6a6bd7ca96d70e822004ed0c71afa7f033631b633b2cb4900d59f65b1d4fdab7e44dac8ad7886a9dee839b509cbb",
+      "ref": "the girls are going to the movie theater",
+      "hyp": "her the high therefore per boy good the way duke duke high"
+    },
+    {
+      "id": "common_voice_en_17412502",
+      "client_id": "e5f8ef3f03c2ebcebc296699cf1999583e6abf5f175616bdf79c00ac4e6c69e55087b718431c5128ccfea4dceb5b306a208af0ac17b3dc6982c226869c55f07f",
+      "ref": "see nothing say nothing know nothing",
+      "hyp": "thus on have say as leave e know received"
+    },
+    {
+      "id": "common_voice_en_195655",
+      "client_id": "e6e2b342e0274d600fabeb4f62be29767a3b746364dd4a8f2f07cf766fe110bc601cc83aff459db879f558059e2fb840ce002a499f554d5336dc808506cb27c1",
+      "ref": "i'm going home and see my wife and family",
+      "hyp": "am non news she wish comic"
+    },
+    {
+      "id": "common_voice_en_17683081",
+      "client_id": "e76872ec83cc523403a981af4199ee0b10f578bc64fe507e18ff4464fff3d895123dbf777cd9bc3da24c3694a9b5f68a99d0326cee5aeb5d32df44d89056aea0",
+      "ref": "how do you know it",
+      "hyp": "honor g thought"
+    },
+    {
+      "id": "common_voice_en_19625403",
+      "client_id": "e77858698b459045e4f773084cdefc16f3b22ee4b311f5e1a4aee7fa3c4e98a14761fa43182d9785b823cead0ee0b9481ba717f3cf9aacc517b4420f320d5e18",
+      "ref": "it is now a house museum",
+      "hyp": "fame is ran hour house were used you met pick"
+    },
+    {
+      "id": "common_voice_en_645509",
+      "client_id": "e78f5def02122dacc90088590a0e4bad53f6149f6622a48bb96ded766965337ff64acd2403b2883a76a562d2b1a4e2bdc334062c25a90d1fa920b2d5a093bc99",
+      "ref": "that's rather big talk",
+      "hyp": "got that's buy air me dry oh third you"
+    },
+    {
+      "id": "common_voice_en_18669620",
+      "client_id": "e8a4fac53f51c2323f5cfc36153b326492aabef69b46d57656cab6cdfac459e4dccbad4dbad615d35e964c1b531c879d94def1ce608341058c05918d6c10858b",
+      "ref": "however they are not required to tell the truth",
+      "hyp": "fly ever they empire buy you chess issue the"
+    },
+    {
+      "id": "common_voice_en_505262",
+      "client_id": "e9dc920b2d71d37cf1926c731a21ce611bb4f8f9728f575bc128c52982487d1d7b2a053677687e7e0f74201ff63b73c514953c57fcdec27061848a7bbb70ddb9",
+      "ref": "everything has an end",
+      "hyp": "hit the cat going is a month you"
+    },
+    {
+      "id": "common_voice_en_478160",
+      "client_id": "ea9caa18511cd233b062efd27689f4d198f66efd7344492e9445763b45117088c5279e4c8c1c1eee4e5e3415c8ef3bc38110261f2695d5ce4e20bb0f7909e67d",
+      "ref": "she gave them each a half to make them work together",
+      "hyp": "at g day film each how off though make come war too"
+    },
+    {
+      "id": "common_voice_en_16529",
+      "client_id": "eafce02c170400bb9d6f9bbfaba9dd76db779639cb75229bb313b52a8ebe9fe165f3b0407b27347c9052440bace744bf4bd2741efba95bd2dd97fd58b4d4579d",
+      "ref": "these families have children",
+      "hyp": "they time base culture you"
+    },
+    {
+      "id": "common_voice_en_15733525",
+      "client_id": "ebe454c119e62a1f7ac95b5cc2fdc3f1ddacbe581fef9f7a18252530c9c5d0cf776c5b4911312a62e0c95b2423c4d26a82e6eeccb6490ba54ac787835e8b693c",
+      "ref": "it is going to be better than before",
+      "hyp": "i fifty is girl you me earned it"
+    },
+    {
+      "id": "common_voice_en_15733526",
+      "client_id": "ebe454c119e62a1f7ac95b5cc2fdc3f1ddacbe581fef9f7a18252530c9c5d0cf776c5b4911312a62e0c95b2423c4d26a82e6eeccb6490ba54ac787835e8b693c",
+      "ref": "here is the letter",
+      "hyp": "i features a girl"
+    },
+    {
+      "id": "common_voice_en_20929",
+      "client_id": "ebf23be354408c340285f073832dbff032da086787f6b50c16e3ce097cb41f89a96b130ddd1a8425b6b6bfc6340b139d9c5a90dc2fbf958ccdaf31ca6d2b8d9d",
+      "ref": "of course i do",
+      "hyp": "a off council i eight whether"
+    },
+    {
+      "id": "common_voice_en_19810580",
+      "client_id": "ec2b6fb7e1b672aeb8cbbb25a62609a4726a9617f125151d88c993127575492a4d49475ab45618eb3e6a55d5be26c2cf1a95f6dfba06efdcfabfa6af9f115843",
+      "ref": "i wish you good night",
+      "hyp": "east sign which day wise foot"
+    },
+    {
+      "id": "common_voice_en_181334",
+      "client_id": "ec4608fb6b08db9ada82df8ae6d5537f8c937267cce5a13a0010d0bc87a4094f7dd2cae7a7447809c32d50befb6a0d49e1ddcb11d6039fe7514b4f995fab5df8",
+      "ref": "what do you make of him",
+      "hyp": "both e may of am"
+    },
+    {
+      "id": "common_voice_en_19200349",
+      "client_id": "ecacf0a310704132491ec764f99fea8fc27a37e14b784ff322971c135e7f7eb7537f9039ebadd6afb994d98b14aabae762ab8445fe708e5709d5dd33c69c646c",
+      "ref": "southern teams used to play in the football combination",
+      "hyp": "co air name she food way rooms fall open buy young"
+    },
+    {
+      "id": "common_voice_en_198275",
+      "client_id": "ecb147954be2e66f844fc84e9d8a336e29d18d1864853c1d5bb0eaefc9a4e0e9e4d02fab5788a9314afcf2a37dd412f738cff47d9f44296faac4715ea2ac6817",
+      "ref": "i don't care what you say",
+      "hyp": "i grown their walk you saint"
+    },
+    {
+      "id": "common_voice_en_10831474",
+      "client_id": "ecf0c5f99c2d549c51be14f9cf494fa9a789fd3724261ec0bc263034c14fb8ae56dae2ee4f27e7014bdba2f9663bc5e98181b390e284a28d57d1d3cc3f57d27a",
+      "ref": "there is nothing wrong with it",
+      "hyp": "has doctor an way saint"
+    },
+    {
+      "id": "common_voice_en_197374",
+      "client_id": "ed1349aeabe15edb7698191174f8a9da416c56affae3ce872e1f4118b2e7f0d7518fc14915b7fb372f3059f3cba1d344d6e5a6b5f9d9d2e823c484cf19910cdb",
+      "ref": "the same is true for animals",
+      "hyp": "the seems kong firm oh"
+    },
+    {
+      "id": "common_voice_en_17995136",
+      "client_id": "ed41fb75d92ecf13ccff580cebef3589858a23dd910097dc8d56b2eed4587d8cdd20bb5a8fc493d762038531bddbd2a3f03d818c2b22f5e06cc10ae6b9f14539",
+      "ref": "display a list of escape characters",
+      "hyp": "if at he's games over zero chair church seat had"
+    },
+    {
+      "id": "common_voice_en_619944",
+      "client_id": "ed592ccb3e017291eac37fd31296f1f1d1b1cb5d872c9d3f87f2083049a91bb3a7e46bbe399b97ad7fd8fc076f71ec8836b8505ebff0a0080bb308c7d6d3907c",
+      "ref": "what is it about",
+      "hyp": "he was soon how"
+    },
+    {
+      "id": "common_voice_en_653824",
+      "client_id": "ed668a142f28d3327caa0219ec83ed15887504c3a335844f661d7aa526485d7e159ba69daa878ca5c414e91edd0399efeb342d6c86445a34b0655e3c63486880",
+      "ref": "but where are the houses",
+      "hyp": "i at were run hours is"
+    },
+    {
+      "id": "common_voice_en_696265",
+      "client_id": "ed84d5ed3c733325e9d3540d2031f58b1ef6b1dd7bca06ff18e218305515b2b335fdb82f321293f6ee777aea04aaadf384023d03349efa9d8a1600130738e1a7",
+      "ref": "why don't you want me to see him",
+      "hyp": "he it eyes you were may c young"
+    },
+    {
+      "id": "common_voice_en_545389",
+      "client_id": "edbc5bb08243c3686fb33ee8bad268dc6af3e1597b3700bb9b08752940b302f28fd9f78a4abc357242e9181deb3be153ad3ada6f8c10c1be7b23eb41e8d66072",
+      "ref": "find my only wish in some form of creative work",
+      "hyp": "high age my go few wish games sum normal free young war that"
+    }
+  ]
+}

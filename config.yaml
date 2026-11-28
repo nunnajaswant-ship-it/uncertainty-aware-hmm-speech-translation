@@ -1,0 +1,70 @@
+# Experiment configuration. Every number here is a decision; scripts must read them from here
+# rather than hard-coding, and every run must log the config it used.
+
+seed: 13
+
+data:
+  sample_rate: 16000
+  train_shards: 8
+
+subset:
+  # Fixed development subset. Tuning happens here; the test split is touched once.
+  train_utts: 24000
+  dev_utts: 2000
+  test_utts: 3000
+  align_pairs: 60000
+
+features:
+  n_mfcc: 13
+  n_mels: 26
+  win_ms: 25.0
+  hop_ms: 10.0
+  fmin: 20.0
+  fmax: 7600.0
+  cmvn: true
+
+acoustic:
+  states_per_phone: 3
+  n_mixtures: 8
+  em_iterations: 6
+  var_floor: 0.001
+  init_frames: 40000        # frames used for the flat-start statistics
+  self_loop: 0.7            # initial self-transition probability
+
+lexicon:
+  vocab_size: 2000          # closed vocabulary for decoding (most frequent train words)
+  add_silence: true
+
+decode:
+  beam: 200.0               # log-domain beam width
+  alpha: 1.0                # acoustic scale (baseline)
+  beta: 0.6                 # language-model weight
+  gamma: 0.0                # word insertion penalty
+  max_words: 30
+
+lm:
+  order: 2
+  discount: 0.75
+
+alignment:
+  p0: 0.2
+  em_iterations: 5
+  ibm1_iterations: 5
+  order: hmm
+
+translate:
+  vocab_size: 3000
+  beam: 20
+  lm_weight: 0.6
+  max_len: 40
+
+reliability:
+  kappa_init: 4.0
+  p_unreliable_init: 0.15
+  self_loop_reliable: 0.95
+  self_loop_unreliable: 0.8
+  em_iterations: 5
+
+eval:
+  bootstrap: 1000
+  seed: 13

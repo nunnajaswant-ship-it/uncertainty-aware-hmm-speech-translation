@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uncertainty-Aware HMM English-to-German Speech Translation - Phase 1 Review</title>
+<style>
+  :root{
+    --ink:#0e1319; --ink2:#243040; --muted:#5d6b7a; --faint:#8b98a6;
+    --line:#e2e7ee; --line2:#eef1f5;
+    --blue:#1d4ed8; --blue-l:#eef4ff; --blue-d:#163ba8;
+    --red:#b3261e; --red-l:#fdf0ef;
+    --amber:#a45c07; --amber-l:#fdf6ea;
+    --green:#15803d; --green-l:#eef8f1;
+    --violet:#6d28d9; --violet-l:#f5f0fe;
+    --slate:#48566a; --slate-l:#f1f4f8;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;background:#fff}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  strong{font-weight:700}
+  code{font-family:var(--mono);font-size:.86em;background:#eef1f5;padding:1px 4px;border-radius:3px;color:#123}
+
+  .deck{position:relative;height:100vh;width:100vw;overflow:hidden;background:#fff}
+  .slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease;overflow:hidden;background:#fff}
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .slide .in{width:100%;height:100%;padding:clamp(16px,2.6vh,32px) clamp(22px,3.4vw,54px) clamp(12px,1.9vh,22px);display:flex;flex-direction:column;transform-origin:top center}
+
+  .kick{font-family:var(--mono);font-size:11.4px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:4px}
+  h1{font-size:clamp(30px,4.2vw,52px);line-height:1.05;letter-spacing:-.032em;margin:4px 0 10px;max-width:26ch}
+  h2{font-size:clamp(21px,2.3vw,31px);line-height:1.12;letter-spacing:-.022em;margin:0 0 3px}
+  .sub{font-size:clamp(13px,1.05vw,15.4px);color:var(--muted);max-width:120ch;margin:0;line-height:1.42}
+  .hd{flex:0 0 auto;margin-bottom:clamp(7px,1vh,12px)}
+
+  .body{flex:1 0 auto;display:flex;flex-direction:column;gap:clamp(6px,.85vh,10px);margin-bottom:clamp(6px,.9vh,10px)}
+  .grow{flex:1 1 auto}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.85vw,10px)}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.85vw,10px)}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media(max-width:900px){ .g3,.g4{grid-template-columns:1fr 1fr} .g2{grid-template-columns:1fr} }
+
+  .pb{--ac:var(--blue);--tint:var(--blue-l);background:#fff;border:1px solid var(--line);border-radius:9px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+  .pb .ph{display:flex;gap:6px;align-items:center;padding:5px 9px;background:var(--tint);border-bottom:1px solid var(--line2);flex:0 0 auto}
+  .pb .ph .n{font-family:var(--mono);font-size:10px;font-weight:800;color:#fff;background:var(--ac);padding:2px 5px;border-radius:3px;letter-spacing:.04em;white-space:nowrap}
+  .pb .ph .t{font-size:14px;font-weight:800;letter-spacing:-.012em;line-height:1.16;color:var(--ink)}
+  .pb .pc{padding:7px 10px 6px;flex:1 1 auto;display:flex;flex-direction:column}
+  .pb ul{margin:0;padding-left:14px}
+  .pb li{font-size:13.4px;line-height:1.36;margin:0 0 4px;color:var(--ink2)}
+  .pb li:last-child{margin-bottom:0}
+  .pb li b{color:var(--ink);font-weight:700}
+  .pb .why{margin-top:auto;padding:6px 10px 7px;background:#fafbfc;border-top:1px solid var(--line2);font-size:12.2px;line-height:1.34;color:var(--ink2)}
+  .pb .why b{display:block;font-size:9.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);margin-bottom:2px;font-weight:800}
+  .pb .meta{flex:0 0 auto;padding:3px 10px 4px;font-family:var(--mono);font-size:10px;color:var(--faint);border-top:1px dashed var(--line2)}
+
+  .c-blue{--ac:var(--blue);--tint:var(--blue-l)}
+  .c-red{--ac:var(--red);--tint:var(--red-l)}
+  .c-amber{--ac:var(--amber);--tint:var(--amber-l)}
+  .c-green{--ac:var(--green);--tint:var(--green-l)}
+  .c-violet{--ac:var(--violet);--tint:var(--violet-l)}
+  .c-slate{--ac:var(--slate);--tint:var(--slate-l)}
+
+  .tk{flex:0 0 auto;display:flex;gap:8px;align-items:flex-start;border-top:1.5px solid var(--ink);padding-top:5px;margin-top:auto}
+  .tk .lb{font-family:var(--mono);font-size:9.4px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;background:var(--blue-l);color:var(--blue-d);padding:2px 5px;border-radius:3px;white-space:nowrap;flex:0 0 auto;margin-top:2px}
+  .tk .tx{font-size:13px;line-height:1.4;color:var(--ink2)}
+  .tk .tx b{color:var(--ink)}
+
+  .eq{background:#f5f8fc;border:1px solid #dde6f2;border-left:3px solid var(--blue);border-radius:6px;padding:7px 11px;font-family:var(--mono);font-size:clamp(10.6px,.88vw,12.4px);line-height:1.6;color:#16202e;white-space:pre-wrap;overflow-x:auto}
+  .eq .c{color:#7b8a99}
+  .eq b{color:var(--blue);font-weight:700}
+  .eq .hi{color:var(--amber);font-weight:700}
+  .eq .n{color:var(--green);font-weight:700}
+
+  .callout{border-radius:7px;padding:7px 11px;font-size:clamp(11.8px,.92vw,13.4px);line-height:1.4;background:var(--blue-l);border-left:3px solid var(--blue);color:#14306e}
+  .callout.r{background:var(--red-l);border-left-color:var(--red);color:#6b1512}
+  .callout.a{background:var(--amber-l);border-left-color:var(--amber);color:#5a3304}
+  .callout.g{background:var(--green-l);border-left-color:var(--green);color:#0d4a24}
+  .callout.v{background:var(--violet-l);border-left-color:var(--violet);color:#3b1580}
+  .callout .lb{display:block;font-size:9.4px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;margin-bottom:2px;opacity:.85}
+
+  table{width:100%;border-collapse:collapse;font-size:clamp(11px,.86vw,12.6px);background:#fff}
+  th{text-align:left;font-size:9.2px;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;color:var(--muted);border-bottom:1px solid var(--line);font-weight:800;background:#fafbfc}
+  td{padding:4px 7px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .q1{color:var(--green);font-weight:800}
+  .q2{color:var(--amber);font-weight:800}
+
+  .stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .stat .v{font-size:clamp(15px,1.6vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.06;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:9.4px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:2px;line-height:1.28}
+  .stat.r .v{color:var(--red)} .stat.g .v{color:var(--green)} .stat.b .v{color:var(--blue)}
+
+  /* pipeline strip */
+  .pipe{display:flex;align-items:stretch;gap:0;margin:2px 0 6px}
+  .pipe .s{flex:1 1 0;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:7px;padding:5px 7px;background:#fff;min-width:0}
+  .pipe .s.ph1{border-top-color:var(--slate)}
+  .pipe .s.ph2{border-top-color:var(--violet)}
+  .pipe .s.ph3{border-top-color:var(--green)}
+  .pipe .s .k{font-family:var(--mono);font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:800}
+  .pipe .s .t{font-size:11.8px;font-weight:800;line-height:1.2;margin:1px 0 1px}
+  .pipe .s .d{font-size:10.4px;color:var(--muted);line-height:1.25}
+  .pipe .ar{flex:0 0 auto;display:flex;align-items:center;padding:0 3px;color:var(--faint);font-size:13px;font-weight:800}
+
+  .stmt{background:linear-gradient(180deg,#f3f7ff,#ffffff);border:1px solid #d6e2f8;border-left:4px solid var(--blue);border-radius:8px;padding:9px 13px;font-size:clamp(11.8px,.94vw,13.6px);line-height:1.46;color:#16233a}
+  .stmt b{display:block;font-size:9.4px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;font-weight:800}
+  .stmt em{color:#0f2a63;font-style:normal;font-weight:600}
+
+  .nov{list-style:none;padding:0;margin:0;counter-reset:n}
+  .nov li{counter-increment:n;position:relative;padding-left:24px;margin-bottom:5px;font-size:clamp(11.4px,.9vw,12.8px);line-height:1.36;color:var(--ink2)}
+  .nov li:last-child{margin-bottom:0}
+  .nov li:before{content:counter(n);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+  .nov li b{color:var(--ink)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:4px}
+  .chip{font-size:10.4px;line-height:1.2;padding:3px 6px;border-radius:10px;background:var(--red-l);color:#7d1a15;border:1px solid #f3c9c6;white-space:nowrap}
+  .chip.g{background:var(--green-l);color:#0d4a24;border-color:#c8e6d3}
+
+  .title .in{justify-content:center}
+  .title .lede{font-size:clamp(13.6px,1.28vw,16.6px);color:var(--ink2);max-width:92ch;line-height:1.52;margin:0}
+  .title .rule{height:3px;width:74px;background:var(--blue);border-radius:2px;margin:0 0 13px}
+  .title .args{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+  .title .args .a{border-left:2px solid var(--line);padding-left:9px}
+  .title .args .a:first-child{border-left-color:var(--blue)}
+  .title .args .a .t{font-size:12.2px;font-weight:800;margin-bottom:2px}
+  .title .args .a .d{font-size:11.2px;color:var(--muted);line-height:1.34}
+
+  .src{font-size:10.2px;color:var(--faint);line-height:1.32;margin-top:1px}
+  .src b{color:var(--slate);font-weight:700}
+
+  /* ---------- workflow flowchart ---------- */
+  .flow{display:flex;flex-direction:column;gap:0;margin:3px 0 0}
+  .flow .st{display:flex;gap:5px;align-items:flex-start;border:1px solid #dbe2ea;border-radius:5px;
+            background:#fff;padding:2.4px 6px;font-size:10.6px;line-height:1.18;color:var(--ink2)}
+  .flow .st .i{font-family:var(--mono);font-size:8.4px;font-weight:800;color:#fff;background:#8b98a6;
+               border-radius:3px;padding:0 3px;flex:0 0 auto;margin-top:1px}
+  .flow .st b{color:var(--ink);font-weight:800}
+  .flow .ar{text-align:center;color:#b9c3cf;font-size:9px;line-height:1;margin:0}
+
+  #bar{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:60;transition:width .25s ease}
+  .hud{position:fixed;right:13px;bottom:11px;z-index:60;display:flex;align-items:center;gap:5px;padding:4px 6px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 8px rgba(14,19,25,.05)}
+  .hud button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);width:26px;height:26px;border-radius:5px;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .hud button:hover{background:var(--blue-l);border-color:#c6d6f7;color:var(--blue-d)}
+  .hud button:disabled{opacity:.3;cursor:default}
+  .hud .cnt{font-family:var(--mono);font-size:10px;color:var(--muted);min-width:44px;text-align:center}
+  .rail{position:fixed;left:11px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:5px}
+  .rail i{width:5px;height:5px;border-radius:50%;background:#d5dde7;cursor:pointer;transition:all .2s ease;display:block}
+  .rail i.on{background:var(--blue);transform:scale(1.45)}
+  @media(max-width:760px){ .rail{display:none} }
+
+  @page { size: A4 landscape; margin: 6mm; }
+
+  @media print{
+    html,body{overflow:visible;height:auto}
+    .deck{height:auto;zoom:0.76}
+    .slide{position:static;opacity:1;visibility:visible;transform:none;height:auto;min-height:100%;
+           page-break-after:always;overflow:visible;page-break-inside:avoid}
+    .slide .in{transform:none !important;height:auto;min-height:0;overflow:visible;padding:7mm 10mm}
+    .hud,#bar,.rail{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="rail" id="rail"></div>
+<div class="deck" id="deck">
+
+<!-- ================= COVER ================= -->
+<section class="slide title active">
+<div class="in">
+  <div class="kick">Phase 1 review &middot; probabilistic reasoning &middot; CoVoST 2 en_de</div>
+  <div class="rule"></div>
+  <h1>Uncertainty-Aware HMM English-to-German Speech Translation</h1>
+  <p class="lede">Two hidden Markov models turn English speech into German text. This review fixes the data, selects the four papers that own each stage, and states the one problem the literature leaves open: making frame reliability a <b>state of the model</b> rather than a number computed beside it.</p>
+
+  <div class="g4" style="margin-top:13px">
+    <div class="stat b"><div class="v">320,492</div><div class="l">utterances in the corpus</div></div>
+    <div class="stat"><div class="v">480.9 h</div><div class="l">exact audio, 16 kHz after resampling</div></div>
+    <div class="stat g"><div class="v">3 &times; Q1</div><div class="l">of four selected papers</div></div>
+    <div class="stat r"><div class="v">1</div><div class="l">gap that no journal paper fills</div></div>
+  </div>
+
+  <div class="args">
+    <div class="a"><div class="t">The data is measured, not quoted</div><div class="d">Speaker-disjoint splits, 48 kHz MP3 decoded and resampled, lexicon and silence profile quantified.</div></div>
+    <div class="a"><div class="t">One paper per job</div><div class="d">Engine, decision rule, uncertainty mechanism, alignment model - and nothing left without a foundation.</div></div>
+    <div class="a"><div class="t">The obvious idea is taken</div><div class="d">Entropy-driven frame weighting is published since 2002. Our claim had to shrink to survive.</div></div>
+  </div>
+
+  <div class="tk"><span class="lb">The one idea</span><span class="tx">Add a <b>second hidden state per frame - is this audio trustworthy?</b> - with its own persistence over time, learned by EM. The acoustic weight then becomes a posterior the model computes, not a dial we tune.</span></div>
+</div>
+</section>
+
+<!-- ================= 01 PROBLEM FROM THE DATABASE ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">01 &middot; the problem, as the database defines it</div>
+    <h2>Speech in, German out - and the three facts that decide the design</h2>
+    <p class="sub">Probability enters twice, in two different models that share only their algorithms. Phase 1 is arithmetic; Phases 2 and 3 are inference. Everything below was measured on the downloaded corpus.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="pipe">
+      <div class="s ph1"><div class="k">Phase 1 - no probability</div><div class="t">Audio &rarr; MFCC</div><div class="d">48 kHz MP3 resampled to 16 kHz; 25 ms windows every 10 ms; 39 numbers per frame</div></div>
+      <div class="ar">&rarr;</div>
+      <div class="s ph2"><div class="k">Phase 2 - paper 1, 2A, 2B</div><div class="t">MFCC &rarr; English words</div><div class="d">GMM-HMM states, lexicon, n-gram LM, beam search, acoustic weight</div></div>
+      <div class="ar">&rarr;</div>
+      <div class="s ph3"><div class="k">Phase 3 - paper 3</div><div class="t">English &rarr; German</div><div class="d">HMM word alignment, lexical probabilities, German LM, decoder</div></div>
+    </div>
+
+    <div class="g2 grow" style="grid-template-columns:1.08fr 1fr">
+      <div class="pb c-blue" style="flex:1 1 auto">
+        <div class="ph"><span class="n">DATA</span><span class="t">What is actually on disk</span></div>
+        <div class="pc" style="padding-bottom:3px">
+          <table>
+            <tr><th>Split</th><th>Utterances</th><th>Audio</th><th>Speakers</th><th>Mean</th><th>Per-speaker</th></tr>
+            <tr><td>train</td><td class="n">289,430</td><td class="n">430.1 h</td><td class="n">10,049</td><td class="n">5.35 s</td><td class="n">28.8</td></tr>
+            <tr><td>validation</td><td class="n">15,531</td><td class="n">26.1 h</td><td class="n">4,373</td><td class="n">6.06 s</td><td class="n">3.6</td></tr>
+            <tr><td>test</td><td class="n">15,531</td><td class="n">24.7 h</td><td class="n">9,472</td><td class="n">5.72 s</td><td class="n">1.6</td></tr>
+          </table>
+          <ul style="margin-top:6px">
+            <li><b>Speaker-disjoint:</b> 0 shared speakers and 0 shared clip ids across all split pairs; 52 % of test speakers appear once, so this is speaker-independent by construction.</li>
+            <li><b>One train speaker holds 6,577 utterances</b> (2.3 % of train) - every confidence interval must cluster by speaker.</li>
+            <li><b>Audio:</b> 64 kbps mono MP3 at 48 kHz; ~30 % of frames non-speech; no clipping; test is 2.6 dB quieter and 12 % slower than train.</li>
+            <li><b>Lexicon:</b> 3.2 % of running English tokens are missing from CMUdict, mostly British spellings (colour, honour) and new terms (playlist, bitcoin).</li>
+          </ul>
+        </div>
+        <div class="meta">scripts/analyze_dataset.py &middot; compute_durations.py &middot; analyze_audio_profile.py</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="pb c-red" style="flex:0 0 auto"><div class="ph"><span class="n">FACT 1</span><span class="t">One acoustic scale serves every frame</span></div>
+          <div class="pc"><ul>
+            <li>The decoder maximises <code>&alpha;&middot;log p(X|W) + log P(W)</code> with one constant <b>&alpha;</b> for the whole utterance.</li>
+            <li>A clean frame and an inaudible frame get <b>identical</b> weight, because the code holds one number.</li>
+          </ul></div></div>
+        <div class="pb c-red" style="flex:0 0 auto"><div class="ph"><span class="n">FACT 2</span><span class="t">Errors compound through the cascade</span></div>
+          <div class="pc"><ul>
+            <li>Gold transcripts translate at <b>29.0 BLEU</b>; the full cascade reaches <b>18.3 BLEU</b> (en&rarr;de).</li>
+            <li>So recognition must be measured, and separated from translation, before any translation claim.</li>
+          </ul></div></div>
+        <div class="pb c-amber" style="flex:1 1 auto"><div class="ph"><span class="n">FACT 3</span><span class="t">Unreliability is correlated, not frame-local</span></div>
+          <div class="pc"><ul>
+            <li>Silence runs, clipped onsets, breaths and distant speech last tens of frames, not one.</li>
+            <li>Any per-frame statistic - entropy included - <b>cannot say "this whole segment is untrustworthy"</b>.</li>
+          </ul></div>
+          <div class="why"><b>Why it matters</b>These three facts are the requirement list for the modification; the literature review checks which are already solved.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="src"><b>Sources:</b> dataset numbers measured in this project (24/24 integrity checks); baseline BLEU from Wang, Wu &amp; Pino, Interspeech 2021 (conference paper, used for baseline numbers only).</div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">The corpus is large, clean and speaker-disjoint - and it <b>cannot be handled by tuning one global constant</b>, because reliability is local and correlated in time.</span></div>
+</div>
+</section>
+
+<!-- ================= 02 FOUR PAPERS ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">02 &middot; the selected papers</div>
+    <h2>Four papers, three Q1, one per job in the pipeline</h2>
+    <p class="sub">Slot 2 carries two options for the same question - how should the decoder treat evidence it cannot trust? Metric and control come from 2A; the published mechanism and the number to beat come from 2B. All fields fetched from Crossref, not typed from memory.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow">
+      <div class="pb c-blue" style="flex:1 1 auto">
+        <div class="ph"><span class="n">PAPER 1</span><span class="t">The HMM and its three exact recursions</span></div>
+        <div class="pc" style="padding-bottom:2px">
+          <table>
+            <tr><td><b>Author</b></td><td>Rabiner, L. R.</td><td><b>Vol</b></td><td class="n">77</td></tr>
+            <tr><td><b>Title</b></td><td>A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition</td><td><b>Issue</b></td><td class="n">2</td></tr>
+            <tr><td><b>Journal</b></td><td>Proceedings of the IEEE</td><td><b>Pages</b></td><td class="n">257-286</td></tr>
+            <tr><td><b>Year</b></td><td>1989</td><td><b>DOI</b></td><td>10.1109/5.18626</td></tr>
+          </table>
+        </div>
+        <div class="meta"><span class="q1">Q1</span> &middot; SJR 5.561 &middot; Phase 2 engine</div>
+      </div>
+
+      <div class="pb c-violet" style="flex:1 1 auto">
+        <div class="ph"><span class="n">PAPER 2A</span><span class="t">The decision rule: acoustics versus language</span></div>
+        <div class="pc" style="padding-bottom:2px">
+          <table>
+            <tr><td><b>Author</b></td><td>Ney, H.; Ortmanns, S.</td><td><b>Vol</b></td><td class="n">16</td></tr>
+            <tr><td><b>Title</b></td><td>Dynamic programming search for continuous speech recognition</td><td><b>Issue</b></td><td class="n">5</td></tr>
+            <tr><td><b>Journal</b></td><td>IEEE Signal Processing Magazine</td><td><b>Pages</b></td><td class="n">64-83</td></tr>
+            <tr><td><b>Year</b></td><td>1999</td><td><b>DOI</b></td><td>10.1109/79.790984</td></tr>
+          </table>
+        </div>
+        <div class="meta"><span class="q1">Q1</span> &middot; SJR 2.096 &middot; Phase 2 search &middot; strict-Q1 fallback</div>
+      </div>
+
+      <div class="pb c-amber" style="flex:1 1 auto">
+        <div class="ph"><span class="n">PAPER 2B</span><span class="t">Per-frame uncertainty weighting - and its limit</span></div>
+        <div class="pc" style="padding-bottom:2px">
+          <table>
+            <tr><td><b>Author</b></td><td>Novoa, J.; Fredes, J.; Poblete, V.; Yoma, N. B.</td><td><b>Vol</b></td><td class="n">47</td></tr>
+            <tr><td><b>Title</b></td><td>Uncertainty weighting and propagation in DNN-HMM-based speech recognition</td><td><b>Issue</b></td><td class="n">-</td></tr>
+            <tr><td><b>Journal</b></td><td>Computer Speech &amp; Language</td><td><b>Pages</b></td><td class="n">30-46</td></tr>
+            <tr><td><b>Year</b></td><td>2018</td><td><b>DOI</b></td><td>10.1016/j.csl.2017.06.005</td></tr>
+          </table>
+        </div>
+        <div class="meta"><span class="q2">Q2</span> &middot; SJR 0.702 &middot; benchmark journal &middot; Phase 2 mechanism</div>
+      </div>
+
+      <div class="pb c-green" style="flex:1 1 auto">
+        <div class="ph"><span class="n">PAPER 3</span><span class="t">The second HMM: hidden word alignments</span></div>
+        <div class="pc" style="padding-bottom:2px">
+          <table>
+            <tr><td><b>Author</b></td><td>Och, F. J.; Ney, H.</td><td><b>Vol</b></td><td class="n">29</td></tr>
+            <tr><td><b>Title</b></td><td>A Systematic Comparison of Various Statistical Alignment Models</td><td><b>Issue</b></td><td class="n">1</td></tr>
+            <tr><td><b>Journal</b></td><td>Computational Linguistics</td><td><b>Pages</b></td><td class="n">19-51</td></tr>
+            <tr><td><b>Year</b></td><td>2003</td><td><b>DOI</b></td><td>10.1162/089120103321337421</td></tr>
+          </table>
+        </div>
+        <div class="meta"><span class="q1">Q1</span> &middot; SJR 1.837 &middot; Phase 3 model</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="src">Tiers are derived quartiles: SJR rank inside the Elsevier macro-area, official SCImago panel 2025. The published 334-subcategory quartile could not be machine-verified (the site blocks automated access), so the method is stated rather than the claim hidden.</div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">Three Q1 papers and one Q2 benchmark paper, each owning exactly one job - <b>and the Q2 is the closest prior art, so including it is what keeps the novelty claim honest.</b></span></div>
+</div>
+</section>
+
+<!-- ================= 03 JUSTIFICATION ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">03 &middot; justification</div>
+    <h2>Why these four - each one necessary, none replaceable</h2>
+    <p class="sub">Three filters applied in order: probabilistic core, ownership of exactly one pipeline stage, and implementability with a result we can compare against. The last column of the matrix says what each paper does <em>not</em> give us - which is precisely why the next one is needed.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="chips" style="flex:0 0 auto">
+      <span class="chip g"><b>filter 1</b> &middot; probabilistic core, HMM where possible</span>
+      <span class="chip g"><b>filter 2</b> &middot; owns exactly one stage of the pipeline</span>
+      <span class="chip g"><b>filter 3</b> &middot; implementable, with a result we can compare against</span>
+    </div>
+
+    <div class="pb c-blue" style="flex:1 1 auto">
+      <div class="ph"><span class="n">MATRIX</span><span class="t">What each paper contributes that no other paper in the selection can</span></div>
+      <div class="pc" style="padding-bottom:3px">
+        <table>
+          <tr>
+            <th style="width:13%">Paper</th>
+            <th style="width:15%">Job it owns</th>
+            <th style="width:24%">Probabilistic content</th>
+            <th style="width:26%">Why it cannot be dropped</th>
+            <th>What it does not give us</th>
+          </tr>
+          <tr>
+            <td><b>P1</b> Rabiner 1989</td>
+            <td>Phase 2: states, emissions, inference</td>
+            <td>HMM (A, B, &pi;); forward-backward; Viterbi; Baum-Welch</td>
+            <td>Every other paper assumes these recursions exist. Without them, 2A has no state space to search and 2B has nothing to weight.</td>
+            <td>No lexicon, no language model, no notion of uncertainty</td>
+          </tr>
+          <tr>
+            <td><b>P2A</b> Ney &amp; Ortmanns 1999</td>
+            <td>Phase 2: the objective and the search</td>
+            <td>One Viterbi objective - acoustic + LM + word penalty - with recombination and pruning</td>
+            <td>Defines the exact quantity we modify: the acoustic weight inside the search, and the protocol for tuning it on development data only.</td>
+            <td>No uncertainty; one global &alpha;; framework paper, so no metric</td>
+          </tr>
+          <tr>
+            <td><b>P2B</b> Novoa et al. 2018</td>
+            <td>Phase 2: making that weight per-frame</td>
+            <td>Uncertainty variance weighting each frame's acoustic score</td>
+            <td>The only journal paper that already implements our mechanism. It supplies the baseline and the number we must beat, not merely match.</td>
+            <td>Weight computed outside and tuned; no temporal state; tested on noisy audio, not clean</td>
+          </tr>
+          <tr>
+            <td><b>P3</b> Och &amp; Ney 2003</td>
+            <td>Phase 3: the alignment model</td>
+            <td>HMM over alignments; EM; Viterbi; AER and symmetrisation</td>
+            <td>Defines the second hidden-variable model. Without it there is no translation model at all - the pipeline would stop at English text.</td>
+            <td>No decoder and no German output; no gold alignments for our corpus</td>
+          </tr>
+        </table>
+      </div>
+      <div class="meta">dependency order, not preference order: P1 is assumed by 2A, 2A is needed to measure 2B, and P3 runs on the text that P1 to 2B produce</div>
+    </div>
+
+    <div class="g2" style="flex:0 0 auto">
+      <div class="callout a"><span class="lb">Why 2B stays despite being Q2</span>Computer Speech &amp; Language is a benchmark venue in speech technology, and 2B is the only journal paper that already implements our mechanism. Dropping it would remove the baseline and the number. If strict Q1 is required, the substitute is 2A alone - at the cost of a measured result.</div>
+      <div class="callout r"><span class="lb">What would change this selection</span>Only two things: a paper that owns two of these jobs at once, or a strict-Q1 rule. And if a garbage-state or variance-mixture HMM turns out to infer reliability by EM, 2B changes role from baseline to prior art - so that search runs before any claim is written.</div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">All four are load-bearing: <b>remove P1 and there is no state space, remove 2A and there is no objective to modify, remove 2B and there is no baseline, remove P3 and there is no translation model.</b></span></div>
+</div>
+</section>
+
+<!-- ================= 04 PAPER 1 METHOD ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">04 &middot; method of paper 1</div>
+    <h2>Three questions about a hidden process, three exact answers</h2>
+    <p class="sub">Rabiner defines the HMM by (A, B, &pi;) and shows that the three questions anyone asks of it are solvable on a trellis. Phase 2 is these three answers wired to a lexicon and a language model.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1.12fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-blue" style="flex:0 0 auto"><div class="ph"><span class="n">Q1</span><span class="t">How likely is this audio under the model?</span></div>
+          <div class="pc"><div class="eq">&alpha;<sub>1</sub>(i) = &pi;<sub>i</sub> b<sub>i</sub>(x<sub>1</sub>)
+&alpha;<sub>t</sub>(j) = [ &Sigma;<sub>i</sub> &alpha;<sub>t-1</sub>(i) a<sub>ij</sub> ] b<sub>j</sub>(x<sub>t</sub>)      <span class="c">forward</span>
+P(X|&lambda;) = &Sigma;<sub>i</sub> &alpha;<sub>T</sub>(i)
+<span class="c">N&sup2;T instead of N^T paths</span></div></div></div>
+
+        <div class="pb c-blue" style="flex:0 0 auto"><div class="ph"><span class="n">Q2</span><span class="t">Which hidden path explains it best?</span></div>
+          <div class="pc"><div class="eq">&delta;<sub>t</sub>(j) = max<sub>i</sub>[ &delta;<sub>t-1</sub>(i) a<sub>ij</sub> ] b<sub>j</sub>(x<sub>t</sub>)    <span class="c">Viterbi</span>
+&psi;<sub>t</sub>(j) = argmax<sub>i</sub>[ &delta;<sub>t-1</sub>(i) a<sub>ij</sub> ]  <span class="c">back-pointer</span>
+<span class="c">P(S*) &le; P(X): best path never exceeds the total</span></div></div></div>
+
+        <div class="pb c-blue" style="flex:0 0 auto"><div class="ph"><span class="n">Q3</span><span class="t">What parameters explain the data best?</span></div>
+          <div class="pc"><div class="eq">&gamma;<sub>t</sub>(i) = &alpha;<sub>t</sub>(i)&beta;<sub>t</sub>(i) / P(X)        <span class="c">E-step: posteriors</span>
+a&#770;<sub>ij</sub> = &Sigma;<sub>t</sub> &xi;<sub>t</sub>(i,j) / &Sigma;<sub>t</sub> &gamma;<sub>t</sub>(i)      <span class="c">M-step: re-estimate</span>
+<span class="c">Baum-Welch: likelihood never decreases</span></div></div></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-green" style="flex:1 1 auto"><div class="ph"><span class="n">MAPPING</span><span class="t">Paper 1 to our pipeline</span></div>
+          <div class="pc"><ul>
+            <li><b>Hidden state:</b> context-dependent English phone in a left-to-right word model.</li>
+            <li><b>Emission:</b> Gaussian mixture over 39-dim MFCC + deltas (GMM-HMM).</li>
+            <li><b>Decoding:</b> Viterbi over lexicon tree + bigram LM - Q2 enlarged.</li>
+            <li><b>Training:</b> Baum-Welch on transcripts, then embedded re-estimation.</li>
+            <li><b>The knob we modify:</b> the weight on <code>log b<sub>j</sub>(x<sub>t</sub>)</code> when combined with the LM.</li>
+          </ul></div>
+          <div class="why"><b>Why this is the engine</b>2A and 2B presuppose these recursions; without them the modification has nothing to attach to.</div>
+        </div>
+        <div class="callout"><span class="lb">Deliberate scope</span>Gaussian mixtures, not neural posteriors: the contribution concerns inference, so the emission model is held fixed and old <b>on purpose</b> - cleaner experiment, CPU-feasible.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">All three questions reduce to work on a trellis - which is why the HMM is the right engine, and why <b>the only place a modification can live is the weighting inside Q2.</b></span></div>
+</div>
+</section>
+
+<!-- ================= 05 PAPER 1 RESULTS ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">05 &middot; results of paper 1, and what we reproduce</div>
+    <h2>A tutorial's result is an algorithm that can be verified, not a score</h2>
+    <p class="sub">Rabiner contributes exactness plus a demonstration. We therefore reproduce it as a correctness contract with pass criteria that either hold or fail - and we quote no accuracy figure from it.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1.15fr 1fr">
+      <div class="pb c-blue" style="flex:1 1 auto">
+        <div class="ph"><span class="n">CONTRACT</span><span class="t">Six invariants, run as unit tests</span></div>
+        <div class="pc" style="padding-bottom:3px">
+          <table>
+            <tr><th>Check</th><th>Pass criterion</th></tr>
+            <tr><td><b>Posterior consistency</b></td><td>&gamma;<sub>t</sub>(i) sums to 1 over states, every frame</td></tr>
+            <tr><td><b>Forward / backward</b></td><td>-log P(X) agrees within 1e-6 relative</td></tr>
+            <tr><td><b>Viterbi bound</b></td><td>best path probability &le; total probability</td></tr>
+            <tr><td><b>EM monotonicity</b></td><td>log-likelihood non-decreasing every iteration</td></tr>
+            <tr><td><b>Recognition sanity</b></td><td>decoded phone accuracy far above uniform baseline</td></tr>
+            <tr><td><b>Scale invariance</b></td><td>argmax path unchanged when &alpha; = 1</td></tr>
+          </table>
+          <ul style="margin-top:6px">
+            <li>"We implemented Rabiner" becomes a <b>test result</b>, not a claim.</li>
+            <li>The last row fixes what must stay invariant when the weight changes - the hook for our modification.</li>
+          </ul>
+        </div>
+        <div class="meta">tests/test_hmm_recursions.py (Phase 2)</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-green" style="flex:1 1 auto"><div class="ph"><span class="n">PROJECTION</span><span class="t">What "projecting the result" means</span></div>
+          <div class="pc"><ul>
+            <li>Run the three recursions on <b>CoVoST 2 audio</b>, not on the paper's digits.</li>
+            <li>Report phone error rate, WER and decode time at three beam widths.</li>
+            <li>This baseline is the denominator for every later claim.</li>
+          </ul></div>
+          <div class="why"><b>Why it matters</b>A verified engine with a measured WER is the only thing that lets us say later whether the modification helped.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">For paper 1, reproducing the results means <b>six invariants that either hold or fail</b>, plus a measured baseline every comparison is defined against.</span></div>
+</div>
+</section>
+
+<!-- ================= 06 PAPER 2 METHOD ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">06 &middot; method of papers 2A and 2B: one equation, two halves</div>
+    <h2>The decoder's score, and the weight inside it</h2>
+    <p class="sub">Left: the objective and the search that optimises it. Right: the same objective with one factor made frame-dependent. The two flow charts are the working procedures of the two papers, step by step.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1fr 1fr">
+      <div class="pb c-violet" style="flex:1 1 auto">
+        <div class="ph"><span class="n">2A</span><span class="t">The objective, and the search that optimises it</span></div>
+        <div class="pc">
+          <div class="eq">W&#770; = argmax<sub>W</sub> [ <span class="hi">&alpha;</span> log p(X|W) + &beta; log P(W) + &gamma;|W| ]
+
+<span class="c">&alpha;  trust the ears     &beta;  trust the language     &gamma;  cost per word</span></div>
+          <div class="flow">
+            <div class="st"><span class="i">1</span><div><b>Build the network.</b> Sound models stacked into a lexical tree; LM weights attached at word ends.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">2</span><div><b>Extend.</b> At every 10 ms frame each surviving hypothesis advances one state.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">3</span><div><b>Recombine.</b> Hypotheses with the same state and word history merge, keeping the better score.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">4</span><div><b>Prune.</b> Keep only hypotheses within the beam of the best; the rest cannot come back.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">5</span><div><b>Back-trace.</b> Follow the back-pointers to the best word sequence.</div></div>
+          </div>
+        </div>
+        <div class="why"><b>Tuning</b>All three constants are global, set once on development data - never on the test set.</div>
+      </div>
+
+      <div class="pb c-amber" style="flex:1 1 auto">
+        <div class="ph"><span class="n">2B</span><span class="t">The weight inside that objective, made per-frame</span></div>
+        <div class="pc">
+          <div class="eq">2A:  &alpha; log p(x<sub>t</sub>|s<sub>t</sub>)        <span class="c">same weight every frame</span>
+2B:  <b>w<sub>t</sub></b> log p(x<sub>t</sub>|s<sub>t</sub>)       <span class="c">w<sub>t</sub> = g(uncertainty of x<sub>t</sub>)</span></div>
+          <div class="flow">
+            <div class="st"><span class="i">1</span><div><b>Front end.</b> Estimate the clean observation for each frame <i>and</i> its uncertainty variance.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">2</span><div><b>Weight.</b> Map that uncertainty through g: more uncertainty, smaller w<sub>t</sub>.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">3</span><div><b>Substitute.</b> Replace &alpha;&middot;log p by w<sub>t</sub>&middot;log p in the decoder score.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">4</span><div><b>Decode.</b> Search unchanged; only the acoustic term is now frame-weighted.</div></div>
+            <div class="ar">&darr;</div>
+            <div class="st"><span class="i">5</span><div><b>Compare.</b> Measure WER against spectral subtraction plus the unscented transform.</div></div>
+          </div>
+        </div>
+        <div class="why"><b>Why it matters</b>This is our mechanism, already published - so the contribution cannot be "weight the acoustic score by uncertainty".</div>
+      </div>
+    </div>
+
+    <div class="callout a" style="flex:0 0 auto"><span class="lb">The three defects these two papers leave behind - and the only reasons our project exists</span>
+    <b>1.</b> Once w<sub>t</sub> varies, the decoder is no longer maximising any single model's likelihood: the objective stops being a probability. <b>2.</b> The weight is computed outside the model - circular if from its own posteriors, unvalidated if from a noise estimator - and it is tuned, not inferred. <b>3.</b> Frames are weighted independently, so a burst lasting 50 frames is treated as 50 unrelated decisions.</div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">2A defines the dial, 2B turns the dial into a per-frame knob, and <b>neither puts the knob inside the model</b> - which is the whole space we intend to occupy.</span></div>
+</div>
+</section>
+
+<!-- ================= 07 PAPER 2 RESULTS ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">07 &middot; results of papers 2A and 2B, and what we reproduce</div>
+    <h2>One paper reports no number, the other reports 21 % - and the difference is the type of result</h2>
+    <p class="sub">Only what the published abstract states is quoted here. 2A is a framework paper and reports no recognition accuracy; 2B reports a measured reduction, a narrowed training gap, and two engineering claims.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="pb c-slate" style="flex:1 1 auto">
+      <div class="ph"><span class="n">REPORTED</span><span class="t">What each paper actually reports - and what kind of result it is</span></div>
+      <div class="pc" style="padding-bottom:3px">
+        <table>
+          <tr><th style="width:7%">Paper</th><th style="width:19%">Result</th><th style="width:30%">Value</th><th style="width:27%">Setting</th><th>Type</th></tr>
+          <tr><td><b>2A</b></td><td>Recognition accuracy</td><td>not reported</td><td>framework paper</td><td>none</td></tr>
+          <tr><td><b>2A</b></td><td>Search and objective</td><td>one-pass DP beam search; recombination and pruning; acoustic + LM + word penalty</td><td>large-vocabulary systems of the era</td><td>qualitative</td></tr>
+          <tr><td><b>2B</b></td><td>Word error rate</td><td><b>up to 21 % reduction (maximum)</b></td><td>Aurora-4, clean-condition training, versus spectral subtraction + unscented transform</td><td>measured</td></tr>
+          <tr><td><b>2B</b></td><td>Clean vs multi-condition gap</td><td>narrowed</td><td>Aurora-4</td><td>measured, direction only</td></tr>
+          <tr><td><b>2B</b></td><td>Cost and propagation</td><td>minimal cost; propagating uncertainty through the network not required</td><td>any topology giving log-likelihood-like scores</td><td>claimed</td></tr>
+        </table>
+      </div>
+      <div class="meta">the per-condition WER table is behind a paywall: quoted only when read, with a page reference - never from memory</div>
+    </div>
+
+    <div class="g3" style="flex:0 0 auto">
+      <div class="pb c-green" style="flex:1 1 auto"><div class="ph"><span class="n">PROJECTION</span><span class="t">What we expect on CoVoST 2</span></div>
+        <div class="pc"><ul>
+          <li>Our audio is <b>clean</b>: spectral flatness 0.015, zero clipped clips. Little noise to fix.</li>
+          <li>So expect a <b>smaller, localised</b> effect: slow, quiet, silence-heavy segments.</li>
+          <li>We report WER <b>by uncertainty group</b>.</li>
+        </ul></div>
+        <div class="why"><b>Honesty</b>Matching 21 % in a different regime would be surprising; failing to would not falsify the mechanism.</div></div>
+      <div class="callout r"><span class="lb">What 2B does not do</span>No posterior weight (tuned function), no temporal state, no propagation downstream, and no separation between "bad audio" and "unlikely word".</div>
+      <div class="callout g"><span class="lb">What we take</span>The mechanism, the ablation discipline (grid vs per-utterance), and the obligation to beat it rather than merely beat fixed &alpha;.</div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">2B proves the idea works <b>and</b> proves it is already published - so it must be our baseline, not our contribution.</span></div>
+</div>
+</section>
+
+<!-- ================= 08 PAPER 3 METHOD ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">08 &middot; method of paper 3</div>
+    <h2>The second HMM: hidden alignments instead of hidden phones</h2>
+    <p class="sub">Same first-order machinery, entirely different random variables. States are source positions; emissions are lexical probabilities; there is no audio anywhere in this model.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1.1fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-green" style="flex:0 0 auto"><div class="ph"><span class="n">MODEL</span><span class="t">Alignment decomposition</span></div>
+          <div class="pc"><div class="eq">P(f,a|e) = P(J|I) &middot; &Sigma;<sub>a</sub> &prod;<sub>j</sub>
+            <span class="hi">P(a<sub>j</sub>|a<sub>j-1</sub>,I)</span> &middot; <span class="n">P(f<sub>j</sub>|e<sub>a<sub>j</sub></sub>)</span>
+
+<span class="c">transition = first-order jump, only the previous arrow matters</span>
+P(i|i',I) = c(i-i') / &Sigma;<sub>i''</sub> c(i''-i')
+<span class="c">position-independent: "move +1" has one weight everywhere</span>
+<span class="c">empty word: p0 = 0.2, optimised on held-out data</span></div></div></div>
+
+        <div class="pb c-green" style="flex:1 1 auto"><div class="ph"><span class="n">ESTIMATION</span><span class="t">Training and decoding</span></div>
+          <div class="pc"><ul>
+            <li><b>EM / Baum-Welch</b> over alignments; the E-step is exact because the chain is first-order.</li>
+            <li><b>Viterbi</b> extraction in O(I&sup2;J) per sentence pair - hundreds of thousands of pairs are feasible on a CPU.</li>
+            <li><b>Symmetrisation:</b> forward and backward alignments combined by intersection / union / refined heuristics.</li>
+            <li>Training schemes are model sequences, e.g. <code>15H5</code> = Model 1, 5, HMM, 5.</li>
+          </ul></div></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-slate" style="flex:1 1 auto"><div class="ph"><span class="n">SEPARATION</span><span class="t">Two HMMs, two jobs - never conflated</span></div>
+          <div class="pc" style="padding-bottom:3px">
+            <table>
+              <tr><th></th><th>Stage A</th><th>Stage B</th></tr>
+              <tr><td><b>Hidden state</b></td><td>English phone</td><td>source position</td></tr>
+              <tr><td><b>Observed</b></td><td>MFCC frames</td><td>German words</td></tr>
+              <tr><td><b>Emission</b></td><td>Gaussian mixture</td><td>lexical p(f|e)</td></tr>
+              <tr><td><b>Transition</b></td><td>phone topology</td><td>jump width</td></tr>
+              <tr><td><b>Trained on</b></td><td>audio + transcript</td><td>transcript + translation</td></tr>
+            </table>
+          </div>
+          <div class="why"><b>Why it matters</b>The examiner will ask whether one HMM does everything. It does not, and the answer is this table.</div>
+        </div>
+        <div class="callout g"><span class="lb">Consequence</span>Stage B trains on <b>text pairs only</b>, so it can be built and evaluated separately from Stage A - which is what makes the oracle-transcript control possible.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">Reusing "HMM" for both stages is legitimate because <b>the inference machinery is shared</b> - and misleading unless <b>the random variables are kept apart</b>.</span></div>
+</div>
+</section>
+
+<!-- ================= 09 PAPER 3 RESULTS ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">09 &middot; results of paper 3, and what we reproduce</div>
+    <h2>9.2 % alignment error - and why we must not chase that number</h2>
+    <p class="sub">Their AER is measured against human German-English alignments. CoVoST 2 has none, so AER is not computable on our data and a "proxy AER" would be an invention.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1.02fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-green" style="flex:0 0 auto"><div class="ph"><span class="n">RESULT</span><span class="t">Verbmobil German-English, AER %</span></div>
+          <div class="pc" style="padding-bottom:3px">
+            <table>
+              <tr><th>Model (scheme)</th><th class="n">0.5K</th><th class="n">2K</th><th class="n">8K</th><th class="n">34K</th></tr>
+              <tr><td>Dice heuristic</td><td class="n">28.4</td><td class="n">29.2</td><td class="n">29.1</td><td class="n">29.0</td></tr>
+              <tr><td>Model 1 (15)</td><td class="n">19.3</td><td class="n">19.0</td><td class="n">17.8</td><td class="n">17.0</td></tr>
+              <tr><td>Model 2 (1525)</td><td class="n">27.7</td><td class="n">21.0</td><td class="n">15.8</td><td class="n">13.5</td></tr>
+              <tr><td><b>HMM (15H5)</b></td><td class="n"><b>19.1</b></td><td class="n"><b>15.4</b></td><td class="n"><b>11.4</b></td><td class="n"><b>9.2</b></td></tr>
+              <tr><td>Model 4 (15H543)</td><td class="n">17.3</td><td class="n">11.7</td><td class="n">9.1</td><td class="n">6.5</td></tr>
+            </table>
+          </div>
+          <div class="meta">re-read from the paper's Table 4</div>
+        </div>
+        <div class="pb c-blue" style="flex:1 1 auto"><div class="ph"><span class="n">PROJECTION</span><span class="t">What we reproduce on our data</span></div>
+          <div class="pc"><ul>
+            <li>Train the HMM alignment on our English-German pairs and report a <b>learning curve</b>, not an absolute AER.</li>
+            <li>Extrinsic quality: BLEU / chrF of Stage B on <b>gold transcripts</b>, kept apart from the cascade.</li>
+            <li>Diagnostics: forward/backward agreement, source coverage, fertility.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-amber" style="flex:1 1 auto"><div class="ph"><span class="n">CAUTION</span><span class="t">AER is a weak proxy - the literature says so</span></div>
+          <div class="pc"><ul>
+            <li>Fraser &amp; Marcu: AER is not a valid F-measure when Sure &sube; Possible.</li>
+            <li>Correlation of 1-AER with BLEU: <b>r&sup2; = 0.16</b>; Sure-only F-measure reaches 0.67-0.85.</li>
+            <li>Their rule: compare aligners <b>by an identified final task</b> - here, translation quality.</li>
+            <li>Our paper contains <b>no BLEU at all</b> - full-text search finds zero occurrences. Reporting BLEU from it would be an error.</li>
+          </ul></div>
+          <div class="why"><b>Why it matters</b>We inherit a reporting rule, not a number: judge Stage B where it is used.</div>
+        </div>
+        <div class="callout r"><span class="lb">The trap avoided</span>Quoting "9.2 %" as our target would be dishonest three times over: different language direction, different domain, different corpus size.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">Paper 3 gives a method with a measured ceiling in <b>another regime</b>; the transferable result is the learning-curve behaviour, and the transferable rule is to judge translation quality directly.</span></div>
+</div>
+</section>
+
+<!-- ================= 10 CONCLUSION ================= -->
+<section class="slide">
+<div class="in">
+  <div class="hd">
+    <div class="kick">10 &middot; conclusion: the gap, and our proposal</div>
+    <h2>Not "use uncertainty" - let the HMM infer reliability</h2>
+    <p class="sub">The survey shows the mechanism is published. What survives is a narrower, model-level problem - stated here in the form we will defend.</p>
+  </div>
+
+  <div class="body grow">
+    <div class="g2 grow" style="grid-template-columns:1.02fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="stmt" style="flex:0 0 auto"><b>The problem statement</b>
+          Conventional HMM decoding applies one acoustic scale to every frame. Published remedies make that weight frame-dependent by importing a reliability statistic from outside the decoder - either from the model's own posteriors, which is circular, or from an external noise or variance estimator, which is unvalidated - and none of them represents reliability as a state that persists over time. The problem this project addresses is <em>whether frame reliability can be carried as a latent Markov variable inside the HMM</em>, inferred jointly with the phonetic state sequence and estimated by exact EM, so that the per-frame acoustic weight is a posterior rather than a tuned heuristic and the decoder's objective remains a probability; and <em>whether any resulting recognition gain survives the cascade into English-to-German translation on CoVoST 2 en_de</em>, measured against the strongest published heuristic and against a gold-transcript control.</div>
+
+        <div class="pb c-violet" style="flex:1 1 auto"><div class="ph"><span class="n">MODEL</span><span class="t">Reliability-augmented HMM: state becomes (phone, reliability)</span></div>
+          <div class="pc"><div class="eq">P(x<sub>t</sub>|s<sub>t</sub>) = &Sigma;<sub>r</sub> P(r<sub>t</sub>|r<sub>t-1</sub>) P(x<sub>t</sub>|s<sub>t</sub>,r<sub>t</sub>)
+<span class="c">r = reliable  : N(mu<sub>s</sub>, &Sigma;<sub>s</sub>)</span>
+<span class="c">r = unreliable: N(mu<sub>s</sub>, &kappa;&Sigma;<sub>s</sub>), &kappa; &gt; 1</span>
+<span class="hi">w<sub>t</sub> = P(r<sub>t</sub>=reliable | X)   derived, not tuned</span></div></div>
+          <div class="why"><b>Three defects repaired at once</b>Objective is a probability again (exact EM); reliability has memory (estimated self-transition); nothing is hand-tuned (the weight is an inference output).</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="pb c-green" style="flex:1 1 auto"><div class="ph"><span class="n">TESTS</span><span class="t">Four hypotheses, fixed before running</span></div>
+          <div class="pc"><ol class="nov">
+            <li><b>H1</b> lower WER than fixed-scale Viterbi - paired bootstrap CI, clustered by speaker, 3 seeds.</li>
+            <li><b>H2</b> beats the published heuristics, including the <b>smoothed</b> entropy ramp - a tie is a negative result and will be reported.</li>
+            <li><b>H3</b> reliability is temporally coherent: estimated self-transition, autocorrelation, recovery of injected corruption.</li>
+            <li><b>H4</b> any gain survives into BLEU / chrF, against a gold-transcript control.</li>
+          </ol></div>
+          <div class="why"><b>Falsification</b>If a cheap heuristic matches the model, we report that - not a tuned-away success.</div>
+        </div>
+        <div class="pb c-red" style="flex:0 0 auto"><div class="ph"><span class="n">NOT CLAIMED</span><span class="t">What we will not write</span></div>
+          <div class="pc"><ul>
+            <li>First to use entropy, uncertainty or reliability in HMM decoding - all published.</li>
+            <li>Noise robustness on this corpus - the audio is clean.</li>
+            <li>An AER on CoVoST 2 - no gold alignments exist.</li>
+            <li>That any selected paper used our dataset - none did; this is a transfer study.</li>
+          </ul></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tk"><span class="lb">Takeaway</span><span class="tx">The defensible novelty is <b>model-level, not knob-level</b>: reliability as a latent state, learned by EM, whose posterior is the weight - and it is claimed only for the narrow form that survived three rounds of prior art.</span></div>
+</div>
+</section>
+
+</div><!-- /deck -->
+
+<div class="hud">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <span class="cnt" id="cnt">1 / 11</span>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var rail = document.getElementById('rail');
+  var bar = document.getElementById('bar');
+  var cnt = document.getElementById('cnt');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var i = 0;
+
+  slides.forEach(function (s, k) {
+    var d = document.createElement('i');
+    d.setAttribute('title', 'Slide ' + (k + 1));
+    d.addEventListener('click', function () { go(k); });
+    rail.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function go(n, silent) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    cnt.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = (i === 0);
+    next.disabled = (i === slides.length - 1);
+    if (!silent) { try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {} }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'n' || k === 'N') { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'p' || k === 'P') { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) { go(dx < 0 ? i + 1 : i - 1); }
+    x0 = null;
+  }, { passive: true });
+
+  function fit() {
+    slides.forEach(function (s) {
+      var el = s.querySelector('.in');
+      if (!el) return;
+      el.style.transform = 'none';
+      var avail = s.clientHeight;
+      var need = el.scrollHeight;
+      var k = need > avail ? ((avail * 0.985) / need) : 1;
+      if (k < 1) { k = Math.max(0.58, k); }
+      el.style.transform = 'scale(' + k.toFixed(4) + ')';
+    });
+  }
+  window.addEventListener('resize', function () { fit(); });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fit(); }); }
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  go(isNaN(start) ? 0 : start - 1, true);
+  fit();
+  setTimeout(fit, 150);
+})();
+</script>
+
+</body>
+</html>
+

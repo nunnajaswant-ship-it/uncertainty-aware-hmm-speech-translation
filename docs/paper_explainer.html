@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Four Papers Explained - Uncertainty-Aware HMM English-to-German Speech Translation</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  @media screen {
+    body { max-width: 200mm; margin: 0 auto; padding: 12mm 10mm 20mm; background: #fff; box-shadow: 0 0 0 1px #e2e7ee; }
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.2pt; line-height: 1.5; color: #14181d;
+    margin: 0; padding: 0;
+  }
+  h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: 25pt; line-height: 1.15; margin: 0 0 4mm; letter-spacing: -0.5px; }
+  h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 16pt; margin: 0 0 3mm; letter-spacing: -0.3px;
+       border-bottom: 2px solid #1d4ed8; padding-bottom: 2mm; }
+  h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 12.4pt; margin: 6mm 0 2mm; color: #163ba8; }
+  h4 { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.8pt; margin: 4mm 0 1.5mm; color: #14181d; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.4mm; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; background: #eef1f5; padding: 0 1.5px; border-radius: 2px; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+
+  .section { page-break-before: always; }
+  .nobreak { page-break-inside: avoid; }
+
+  .eq {
+    font-family: Consolas, "Courier New", monospace; font-size: 9.4pt; line-height: 1.65;
+    background: #f5f8fc; border: 1px solid #dde6f2; border-left: 3px solid #1d4ed8;
+    padding: 3mm 4mm; margin: 2.5mm 0 3mm; white-space: pre-wrap; color: #16202e;
+  }
+  .eq .c { color: #6b7a89; }
+
+  .box { border: 1px solid #e2e7ee; border-radius: 3px; padding: 3mm 4mm; margin: 3mm 0; background: #fff; page-break-inside: auto; }
+  h2, h3, h4 { page-break-after: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  .plain { background: #eef4ff; border-left: 3px solid #1d4ed8; }
+  .why   { background: #f5f0fe; border-left: 3px solid #6d28d9; }
+  .weak  { background: #fdf0ef; border-left: 3px solid #b3261e; }
+  .good  { background: #eef8f1; border-left: 3px solid #15803d; }
+  .warn  { background: #fdf6ea; border-left: 3px solid #a45c07; }
+  .box .lbl {
+    display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.2pt; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2mm; color: #48566a;
+  }
+  .plain .lbl { color: #163ba8; } .why .lbl { color: #3b1580; } .weak .lbl { color: #b3261e; }
+  .good .lbl { color: #0d4a24; } .warn .lbl { color: #5a3304; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2.2mm 0 3mm; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; text-transform: uppercase; letter-spacing: 0.05em;
+       text-align: left; padding: 2mm 2.2mm; background: #fafbfc; border-bottom: 1px solid #d5dde7; color: #48566a; }
+  td { padding: 1.8mm 2.2mm; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cite { font-size: 9.4pt; background: #f7f9fc; border: 1px solid #e2e7ee; border-radius: 3px; padding: 3mm 4mm; margin: 0 0 4mm; }
+  .cite b { color: #163ba8; }
+  .cite .row { margin-bottom: 1mm; }
+  .cite .k { display: inline-block; min-width: 22mm; color: #5d6b7a; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; color: #5d6b7a; margin: 0 0 5mm; }
+  .pill { display: inline-block; font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 700;
+          padding: 0.6mm 2mm; border-radius: 2mm; background: #eef4ff; color: #163ba8; margin-right: 1.5mm; }
+  .pill.q2 { background: #fdf6ea; color: #5a3304; }
+  .pill.ph { background: #eef8f1; color: #0d4a24; }
+
+  .toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+  .toc div { padding: 1.2mm 0; border-bottom: 1px dotted #e2e7ee; }
+  .toc .num { display: inline-block; width: 10mm; color: #1d4ed8; font-weight: 700; }
+
+  .lead { font-size: 11.6pt; color: #243040; }
+  .small { font-size: 9pt; color: #5d6b7a; }
+  .step { margin: 0 0 2.6mm; }
+  .step b { font-family: "Segoe UI", Arial, sans-serif; color: #163ba8; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<h1>Four Papers, Explained From Scratch</h1>
+<p class="lead">What each paper was trying to solve, how it solved it, the mathematics it uses, where it breaks, what it achieved, and exactly what our English-to-German speech translation project takes from it.</p>
+<p class="meta">Project: An Uncertainty-Aware HMM-Based English-to-German Speech Translation System Using CoVoST 2<br>
+Companion document to <span class="mono">deck.html</span> &middot; every bibliographic field fetched from Crossref &middot; quartiles derived from the SCImago panel</p>
+
+<div class="cite">
+  <div class="row"><span class="k">Paper 1</span><b>Rabiner, L. R.</b> A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. <i>Proceedings of the IEEE</i> 77(2):257-286, 1989. DOI 10.1109/5.18626.</div>
+  <div class="row"><span class="k">Paper 2A</span><b>Ney, H.; Ortmanns, S.</b> Dynamic programming search for continuous speech recognition. <i>IEEE Signal Processing Magazine</i> 16(5):64-83, 1999. DOI 10.1109/79.790984.</div>
+  <div class="row"><span class="k">Paper 2B</span><b>Novoa, J.; Fredes, J.; Poblete, V.; Yoma, N. B.</b> Uncertainty weighting and propagation in DNN-HMM-based speech recognition. <i>Computer Speech &amp; Language</i> 47:30-46, 2018. DOI 10.1016/j.csl.2017.06.005.</div>
+  <div class="row"><span class="k">Paper 3</span><b>Och, F. J.; Ney, H.</b> A Systematic Comparison of Various Statistical Alignment Models. <i>Computational Linguistics</i> 29(1):19-51, 2003. DOI 10.1162/089120103321337421.</div>
+</div>
+
+<div class="box warn">
+  <span class="lbl">Read this first</span>
+  This document is written so that someone with no background in speech processing can follow it. Each paper is presented in the same order: <b>the problem in plain words, the solution in plain words, the mathematics, the method step by step, the flaws, the results, and the link to our project</b>. Mathematical notation is introduced only after the idea has been stated in ordinary language. A glossary is provided on the next page.
+</div>
+
+<h3>Contents</h3>
+<div class="toc">
+  <div><span class="num">0</span> Before we start: the pipeline, and a glossary of every term used</div>
+  <div><span class="num">1</span> Paper 1 &mdash; Rabiner 1989: the hidden Markov model itself</div>
+  <div><span class="num">2</span> Paper 2A &mdash; Ney and Ortmanns 1999: how features become a word sequence</div>
+  <div><span class="num">3</span> Paper 2B &mdash; Novoa et al. 2018: trusting unreliable frames less</div>
+  <div><span class="num">4</span> Paper 3 &mdash; Och and Ney 2003: how English words line up with German words</div>
+  <div><span class="num">5</span> All four side by side</div>
+  <div><span class="num">6</span> What our project takes from each paper, and the gap that is ours</div>
+  <div><span class="num">7</span> How much of this is verified, and how much is inference</div>
+</div>
+
+<!-- ============ 0. BACKGROUND ============ -->
+<div class="section">
+<h2>0. Before we start</h2>
+
+<h3>0.1 What our system does, in one paragraph</h3>
+<p>A person speaks English into a microphone. We want German text out. Nobody does this in one step. Our system does it in two, and each step is a separate probabilistic model:</p>
+<ul>
+  <li><b>Step A (audio to English text).</b> The sound is cut into 10-millisecond slices called <i>frames</i>. Each frame is summarised by a short list of numbers called <i>MFCC features</i>. A model then asks: which sequence of English speech sounds most probably produced these numbers? From that sound sequence plus a dictionary of words and a statistical model of English word order, we get a sentence.</li>
+  <li><b>Step B (English text to German text).</b> A second model has learned, from many English-German sentence pairs, which German words tend to correspond to which English words. A third component scores how natural the German sounds. Putting them together, we search for the most probable German sentence.</li>
+</ul>
+<p>The project is split into three phases. <b>Phase 1</b> turns audio into MFCC numbers; it is pure arithmetic and has no probability in it. <b>Phase 2</b> turns MFCC numbers into English words; this is where hidden Markov models and probability enter, and this is where our own contribution lives. <b>Phase 3</b> turns English words into German words, again with probability.</p>
+
+<table>
+  <tr><th style="width:16%">Phase</th><th style="width:26%">Input &rarr; Output</th><th style="width:20%">Probability inside?</th><th>Which paper explains it</th></tr>
+  <tr><td><b>1</b></td><td>English audio &rarr; MFCC frames</td><td>None. Deterministic arithmetic.</td><td>No paper. Nothing probabilistic happens.</td></tr>
+  <tr><td><b>2</b></td><td>MFCC frames &rarr; English words</td><td>Yes: hidden states, probabilities, search</td><td>Rabiner (model), Ney &amp; Ortmanns (search), Novoa (making the search aware of unreliable frames)</td></tr>
+  <tr><td><b>3</b></td><td>English words &rarr; German words</td><td>Yes: hidden alignments, probabilities, search</td><td>Och &amp; Ney (alignment model)</td></tr>
+</table>
+
+<h3>0.2 Glossary: every term used in this document</h3>
+<p>Read this once. After it, the rest of the document is readable without any background.</p>
+<table>
+  <tr><th style="width:22%">Term</th><th>What it means in ordinary language</th></tr>
+  <tr><td><b>Waveform</b></td><td>The raw sound signal: air pressure measured thousands of times per second.</td></tr>
+  <tr><td><b>Sample rate</b></td><td>How many measurements per second. Our data is stored at 48,000 per second and converted to 16,000, which is standard for speech.</td></tr>
+  <tr><td><b>Frame</b></td><td>A short slice of audio, here 25 milliseconds long, taken every 10 milliseconds. Speech is analysed frame by frame.</td></tr>
+  <tr><td><b>MFCC</b></td><td>Mel-Frequency Cepstral Coefficients: a compact summary of a frame's frequency content, shaped to match how human hearing works. One frame becomes 13 numbers; with their rates of change, 39 numbers.</td></tr>
+  <tr><td><b>Hidden state</b></td><td>An internal condition we cannot observe directly. In speech, a "state" is usually a small piece of a speech sound, such as the beginning, middle or end of a "k".</td></tr>
+  <tr><td><b>Observation</b></td><td>What we can measure. Here: the MFCC numbers of a frame.</td></tr>
+  <tr><td><b>Markov chain</b></td><td>A sequence in which the next situation depends only on the current one, not on the whole history. "Tomorrow depends on today, not on last week."</td></tr>
+  <tr><td><b>Transition probability</b></td><td>The chance of moving from one hidden state to another.</td></tr>
+  <tr><td><b>Emission probability</b></td><td>The chance that a given state would produce the observation we actually saw.</td></tr>
+  <tr><td><b>Likelihood</b></td><td>The probability of data given a model. Written p(data | model). It is not the same as the probability that the model is true.</td></tr>
+  <tr><td><b>Posterior</b></td><td>The probability of a hidden thing given the data. Written p(state | data). This is what we usually want, and it is obtained from the likelihood via Bayes' rule.</td></tr>
+  <tr><td><b>Gaussian</b></td><td>The familiar bell curve. A "Gaussian mixture" is several bell curves added together, able to describe data with more than one typical value.</td></tr>
+  <tr><td><b>GMM</b></td><td>Gaussian Mixture Model: the component that says how likely a frame is under a given state.</td></tr>
+  <tr><td><b>HMM</b></td><td>Hidden Markov Model: hidden states, Markov transitions, and observations produced by the states. The central object of this project.</td></tr>
+  <tr><td><b>GMM-HMM</b></td><td>An HMM whose emission probabilities are Gaussian mixtures. The classical speech recogniser.</td></tr>
+  <tr><td><b>Lexicon / dictionary</b></td><td>The list of words and, for each word, the sequence of speech sounds it is made of.</td></tr>
+  <tr><td><b>Language model (LM)</b></td><td>A statistical model of which word sequences are likely in a language: p(Ich liebe dich) is high, p(dich liebe Ich) is low.</td></tr>
+  <tr><td><b>Acoustic scale / alpha</b></td><td>A number that says how much to trust the acoustic evidence versus the language model. If alpha is too small, the recogniser sounds like it is guessing plausible sentences instead of listening.</td></tr>
+  <tr><td><b>Viterbi algorithm</b></td><td>The dynamic-programming method that finds the single most probable path through the hidden states, without trying every path one by one.</td></tr>
+  <tr><td><b>Beam search</b></td><td>At each moment, keep only the few most promising partial hypotheses and throw the rest away. Fast, but it can throw away the correct answer (a "search error").</td></tr>
+  <tr><td><b>EM / Baum-Welch</b></td><td>Expectation-Maximisation: a chicken-and-egg procedure for learning when part of the data is unobserved. Guess the hidden parts, update the model, repeat, and each round improves the fit.</td></tr>
+  <tr><td><b>Word alignment</b></td><td>A two-column ledger linking words of a source sentence to the words of its translation.</td></tr>
+  <tr><td><b>AER</b></td><td>Alignment Error Rate: the percentage of links that are wrong or missing, given a human-made reference.</td></tr>
+  <tr><td><b>WER</b></td><td>Word Error Rate: the percentage of words in a transcript that are wrong, counting substitutions, insertions and deletions.</td></tr>
+  <tr><td><b>BLEU / chrF</b></td><td>Automatic scores for comparing a machine translation with a human reference. BLEU compares word sequences; chrF compares character sequences.</td></tr>
+  <tr><td><b>Uncertainty</b></td><td>How unsure the model is about a particular frame. In this project: measured from the spread of the probabilities it assigns to the possible hidden states.</td></tr>
+</table>
+</div>
+
+<!-- ============ 1. RABINER ============ -->
+<div class="section">
+<h2>1. Paper 1 &mdash; Rabiner 1989: the hidden Markov model itself</h2>
+<p><span class="pill ph">Phase 2</span><span class="pill">Proceedings of the IEEE</span><span class="pill">Q1, SJR 5.561</span><span class="pill">Tutorial</span></p>
+
+<h3>1.1 The problem it was working on</h3>
+<p>By the late 1980s, speech researchers could record speech and compute features, but they still had to guess at the underlying structure of the sound. A spoken word is not a sequence of clean, isolated symbols. The same word sounds different every time: different speaker, faster or slower, different microphone. Between two neighbouring 10-millisecond frames there is no visible label telling you "this is the middle of a /t/".</p>
+<p>The hidden Markov model, developed in statistics by Baum and colleagues, was exactly the right tool: it assumes there is a hidden process (the sequence of speech-sound states) that we cannot see but that generates the observations we can measure. The problem was that the knowledge was scattered across statistics, information theory and engineering papers, written for different audiences.</p>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  Everyone was using the same three formulas, but nobody had written them down together with the practical details needed to actually build a working recogniser: how to avoid numerical overflow, how to start training, which model shapes work for speech. Rabiner wrote that single document.
+</div>
+
+<h3>1.2 The solution in plain words</h3>
+<p>One document that does three things. First, it defines the model precisely: hidden states, probabilities of moving between them, probabilities of producing observations. Second, it poses three questions that anyone who owns such a model will ask, and gives an exact answer to each. Third, it addresses implementation: numerical tricks, initialisation, and the two model shapes used in speech.</p>
+<p>The paper illustrates the idea with two elementary examples, a coin-tossing experiment and the classic balls-in-urns system, and then applies it to isolated-word, connected-word and continuous speech recognition.</p>
+
+<h3>1.3 The model, and every symbol in it</h3>
+<p>An HMM is defined by three things:</p>
+<table>
+  <tr><th style="width:16%">Symbol</th><th style="width:30%">Name</th><th>Plain meaning</th></tr>
+  <tr><td class="mono">N</td><td>number of states</td><td>How many hidden conditions we allow. In speech, typically 3 per speech sound, so 3 x 44 sounds x context variants.</td></tr>
+  <tr><td class="mono">A = {a<sub>ij</sub>}</td><td>transition matrix</td><td>a<sub>ij</sub> = probability of going from state i to state j. Each row sums to 1.</td></tr>
+  <tr><td class="mono">B = {b<sub>j</sub>(x)}</td><td>emission probabilities</td><td>How likely state j is to produce observation x. With a GMM, this is a mixture of bell curves.</td></tr>
+  <tr><td class="mono">&pi; = {&pi;<sub>i</sub>}</td><td>initial distribution</td><td>The chance of starting in state i.</td></tr>
+  <tr><td class="mono">X = x<sub>1</sub>...x<sub>T</sub></td><td>observation sequence</td><td>The frames. Each x<sub>t</sub> is a vector of 39 MFCC numbers.</td></tr>
+  <tr><td class="mono">S = s<sub>1</sub>...s<sub>T</sub></td><td>hidden state sequence</td><td>What we want to infer but cannot see.</td></tr>
+</table>
+<p>Two assumptions define the model, and both are worth remembering because both are false for real speech and both appear again as weaknesses:</p>
+<ol>
+  <li><b>The Markov assumption.</b> The next state depends only on the current state: p(s<sub>t</sub> | s<sub>1</sub>...s<sub>t-1</sub>) = p(s<sub>t</sub> | s<sub>t-1</sub>).</li>
+  <li><b>The independence assumption.</b> Given the state, the observation does not depend on anything else: p(x<sub>t</sub> | s<sub>1</sub>...s<sub>t</sub>, x<sub>1</sub>...x<sub>t-1</sub>) = p(x<sub>t</sub> | s<sub>t</sub>).</li>
+</ol>
+
+<h3>1.4 The three questions (this is the heart of the paper)</h3>
+
+<h4>Question 1: how likely is this audio, under this model?</h4>
+<p>We want p(X | model), the total probability of the observations over <i>all possible</i> hidden paths. With T frames and N states there are N<sup>T</sup> paths. For a one-second utterance with 100 frames and 3 states that is already 3<sup>100</sup>, a number with more digits than there are atoms in the visible universe. The forward recursion computes the same sum in N&sup2;T steps by reusing work: instead of listing paths, it carries forward the probability of being in each state at each moment.</p>
+<div class="eq">&alpha;<sub>1</sub>(i) = &pi;<sub>i</sub> &middot; b<sub>i</sub>(x<sub>1</sub>)                                  <span class="c">start</span>
+&alpha;<sub>t</sub>(j) = [ &Sigma;<sub>i=1..N</sub> &alpha;<sub>t-1</sub>(i) &middot; a<sub>ij</sub> ] &middot; b<sub>j</sub>(x<sub>t</sub>)      <span class="c">extend</span>
+P(X | model) = &Sigma;<sub>i=1..N</sub> &alpha;<sub>T</sub>(i)                            <span class="c">finish</span></div>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  "The chance of being in state j at frame t, having seen everything up to now" equals "the chance of having been in some previous state, times the chance of moving here, times the chance this state produced the frame I just saw". Sum over the previous states and you are done. Cost falls from exponential to linear in the number of frames.
+</div>
+
+<h4>A worked example you can check with a calculator</h4>
+<p>Two hidden states, A and B, with three probabilities each - transitions, emissions and start. Observations: first a "creak", then a "hum".</p>
+<div class="eq">&pi; = [0.6, 0.4]        A = [[0.7, 0.3],         B:  state A: creak 0.8, hum 0.2
+                            [0.4, 0.6]]             state B: creak 0.1, hum 0.9
+
+<span class="c">frame 1: creak</span>
+&alpha;<sub>1</sub>(A) = 0.6 &times; 0.8 = 0.480        &alpha;<sub>1</sub>(B) = 0.4 &times; 0.1 = 0.040
+
+<span class="c">frame 2: hum</span>
+&alpha;<sub>2</sub>(A) = (0.480&times;0.7 + 0.040&times;0.4) &times; 0.2 = 0.352 &times; 0.2 = 0.0704
+&alpha;<sub>2</sub>(B) = (0.480&times;0.3 + 0.040&times;0.6) &times; 0.9 = 0.168 &times; 0.9 = 0.1512
+
+P(creak, hum | model) = 0.0704 + 0.1512 = <b>0.2216</b></div>
+<p class="small">These numbers are invented for illustration only. They are not from any paper or from our data.</p>
+
+<h4>Question 2: which hidden path was most likely?</h4>
+<p>For recognition we do not want the total over all paths; we want the single best path, because that path tells us which speech sounds were spoken. The Viterbi algorithm is the forward recursion with the sum replaced by a maximum, plus a record of which predecessor won at each step so the path can be retraced.</p>
+<div class="eq">&delta;<sub>t</sub>(j) = max<sub>i</sub> [ &delta;<sub>t-1</sub>(i) &middot; a<sub>ij</sub> ] &middot; b<sub>j</sub>(x<sub>t</sub>)
+&psi;<sub>t</sub>(j) = argmax<sub>i</sub> [ &delta;<sub>t-1</sub>(i) &middot; a<sub>ij</sub> ]      <span class="c">remember the winner</span></div>
+<p>Applied to the example above, the best path is A then B, with probability 0.1296. Notice that 0.1296 is smaller than 0.2216: the best single path can never exceed the total probability over all paths. That inequality is one of the checks our implementation must pass.</p>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  Forward asks "how likely is this audio in total?" Viterbi asks "what is the single most likely story that explains it?" Recognition needs Viterbi, because we need one answer, not an average of answers.
+</div>
+
+<h4>Question 3: how do we learn A, B and &pi; from data?</h4>
+<p>We have audio and its transcript. If we knew which state produced each frame, estimating A, B and &pi; would be simple counting. But the states are hidden. The Baum-Welch algorithm resolves this with Expectation-Maximisation: use the current parameters to compute the probability of every state at every frame (the E-step), then re-estimate the parameters as if those probabilities were counts (the M-step), and repeat. Each iteration can only improve the likelihood of the training data.</p>
+<div class="eq">&gamma;<sub>t</sub>(i) = P(state i at t | X, model) = &alpha;<sub>t</sub>(i) &middot; &beta;<sub>t</sub>(i) / P(X)
+&xi;<sub>t</sub>(i,j) = P(state i at t, state j at t+1 | X, model)
+
+<span class="c">M-step (the "counting" step)</span>
+a&#770;<sub>ij</sub> = &Sigma;<sub>t</sub> &xi;<sub>t</sub>(i,j) / &Sigma;<sub>t</sub> &gamma;<sub>t</sub>(i)
+&mu;&#770;<sub>j</sub> = &Sigma;<sub>t</sub> &gamma;<sub>t</sub>(j) &middot; x<sub>t</sub> / &Sigma;<sub>t</sub> &gamma;<sub>t</sub>(j)   <span class="c">for Gaussian emissions</span></div>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  "I do not know which state produced each frame, and I do not know the state parameters. So I use my current guess to score every frame for every state, then recompute the parameters from those scores, then score again." It is circular, but it is a controlled circle: the score never goes down. That is why it is called a local optimiser - it climbs the nearest hill, which may not be the highest hill.
+</div>
+
+<h3>1.5 Methodology, step by step</h3>
+<div class="step"><b>Step 1 - Choose the state topology.</b> For speech, a left-to-right ("Bakis") model: states may stay or advance, never go backwards. Three states per speech sound is standard. Ergodic (fully connected) models are also described and are useful for non-speech sequences.</div>
+<div class="step"><b>Step 2 - Choose the emission model.</b> Discrete symbols, or continuous densities. For continuous features the paper describes Gaussian mixtures, which is the choice our project uses (GMM-HMM).</div>
+<div class="step"><b>Step 3 - Initialise.</b> Parameters must start somewhere. Uniform initialisation is possible; segmenting the audio evenly among the states and computing statistics from those segments is better. Bad initialisation is the main practical cause of poor training.</div>
+<div class="step"><b>Step 4 - Train with Baum-Welch.</b> Run E and M steps over the training audio and transcripts until the likelihood stops improving.</div>
+<div class="step"><b>Step 5 - Handle the numbers.</b> Probabilities of long sequences underflow to zero in floating point. The paper addresses this with scaling at each frame, or by working in logarithms. Our implementation works in log space.</div>
+<div class="step"><b>Step 6 - Decode.</b> Run Viterbi over the network formed by dictionary plus language model to obtain the most probable word sequence.</div>
+<div class="step"><b>Step 7 - Iterate and evaluate.</b> More states and more mixture components usually fit the training data better, but at some point they memorise it. Model selection is a genuine open problem, not a detail.</div>
+
+<h3>1.6 Flaws and limits</h3>
+<div class="box weak">
+  <span class="lbl">Where it breaks</span>
+  <ul>
+    <li><b>Both core assumptions are false for speech.</b> Frames are strongly correlated with their neighbours, not conditionally independent. The model survives this because the error is systematic and the recogniser adapts to it, but it is an approximation.</li>
+    <li><b>EM finds local optima.</b> Training depends on initialisation; a bad start gives a worse model with no warning.</li>
+    <li><b>Model selection is unsolved.</b> How many states per sound, how many mixture components, how much context - the paper offers guidance, not a criterion.</li>
+    <li><b>No notion of uncertainty.</b> Every frame is treated as an equally valid observation. If a frame is corrupted, the model has no way to say so. This is precisely the gap our project targets.</li>
+    <li><b>No language model.</b> The paper covers the acoustic model and the state sequence. Turning states into words requires a dictionary and a language model, which is the next paper's subject.</li>
+    <li><b>No large-vocabulary search.</b> The search problem at 100,000 words is a different engineering discipline.</li>
+  </ul>
+</div>
+
+<h3>1.7 Results</h3>
+<p>The paper's headline empirical result is a speaker-independent isolated-digit comparison, reported in its Table 1 (page 280). Five recognisers were tested on four evaluation sets, two of which contain 100 talkers never used in training. Average digit error rate, in percent:</p>
+<table>
+  <tr><th>Recogniser</th><th>Original training</th><th>TS2, seen talkers</th><th>TS3, new talkers</th><th>TS4, new talkers</th></tr>
+  <tr><td>LPC/DTW, hand-built templates</td><td>0.1</td><td>0.2</td><td>2.0</td><td>1.1</td></tr>
+  <tr><td><b>HMM, continuous density</b></td><td><b>0.0</b></td><td><b>0.2</b></td><td><b>1.3</b></td><td><b>1.8</b></td></tr>
+  <tr><td>HMM, autoregressive density</td><td>0.3</td><td>1.8</td><td>3.4</td><td>4.1</td></tr>
+</table>
+<p><b>How to read it.</b> The continuous-density HMM is comparable to the conventional template matcher - better on TS3 (1.3 against 2.0), worse on TS4 (1.8 against 1.1) - and clearly better than the autoregressive variant on every set. Error rises roughly tenfold when the test talkers are new, which is speaker variability rather than model failure. Note also what the paper does not report: nothing about reliability, confidence or uncertainty. Every frame is trusted equally, which is the gap this project addresses.</p>
+<div class="box warn">
+  <span class="lbl">Source note</span>
+  The widely circulated PDF of this paper is an image-only scan (29 extractable characters). These values are transcribed from a text-layer copy of the same article (MIT 6.435 mirror) and cross-checked against the scanned page 280, so they are read from the paper rather than recalled. Two vector-quantised variants appear in the paper with a value printed for TS3 only (3.5 % and 3.7 %).
+</div>
+
+<h3>1.8 Relevance to our project</h3>
+<div class="box why">
+  <span class="lbl">Why we use it</span>
+  It is the specification for Phase 2. Our recogniser is this model: hidden phone states, transition matrix A, Gaussian-mixture emissions B, initial distribution &pi;, trained by Baum-Welch, decoded by Viterbi. Its three questions become our test suite: posteriors must sum to one, forward and backward must agree, the best path must not exceed the total probability, and the training likelihood must never decrease. And the quantity our whole project modifies - the weight placed on the acoustic score when it is combined with the language model - only becomes meaningful once this model exists.
+</div>
+</div>
+
+<!-- ============ 2. NEY & ORTMANNS ============ -->
+<div class="section">
+<h2>2. Paper 2A &mdash; Ney and Ortmanns 1999: how features become a word sequence</h2>
+<p><span class="pill ph">Phase 2</span><span class="pill">IEEE Signal Processing Magazine</span><span class="pill">Q1, SJR 2.096</span><span class="pill">Framework / review</span></p>
+
+<h3>2.1 The problem it was working on</h3>
+<p>Rabiner's model tells you how to score a fixed sequence of states. But a recogniser does not know which words were spoken, so it must consider every word in the dictionary, at every possible start and end time, and every ordering constrained by a language model. The number of combinations is astronomical, and the search must finish in real time while the person is still speaking.</p>
+<p>Two things must be decided simultaneously, and they interact:</p>
+<ul>
+  <li><b>How to combine the two sources of evidence.</b> The acoustic model says which sounds were heard; the language model says which word sequences are plausible. They disagree routinely, and their relative weight decides the answer.</li>
+  <li><b>How to avoid examining everything.</b> Pruning must discard hypotheses aggressively enough to be fast, but not so aggressively that the correct sentence is thrown away.</li>
+</ul>
+
+<h3>2.2 The solution in plain words</h3>
+<p>Treat recognition as a single shortest-path problem on one large graph, and solve it in one pass over time, keeping only the best-scoring hypotheses. The graph is built from three stacked layers: a tree of speech-sound models (so that words sharing a beginning share their computation), the dictionary, and the language model. At each 10-millisecond frame, every surviving hypothesis is extended by one step, duplicated where a word can branch, merged where two hypotheses reach the same place with the same history, and then most of them are deleted by pruning.</p>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  Imagine a listener keeping a shortlist of guesses while someone talks. At every moment they extend each guess a little, merge guesses that have become identical, and cross out the ones that have fallen too far behind the leader. The talker's actual words survive if the shortlist is wide enough; the art is making it narrow enough to keep up.
+</div>
+
+<h3>2.3 The mathematics</h3>
+<p>The decision rule is a weighted sum of three terms. This formula is the single most important line for our project, because it is the equation our contribution modifies.</p>
+<div class="eq">W&#770; = argmax<sub>W</sub> [ &alpha; &middot; log p(X | W)  +  &beta; &middot; log P(W)  +  &gamma; &middot; |W| ]
+
+<span class="c">W&#770;      the recognised word sequence</span>
+<span class="c">log p(X|W) acoustic score: how well the words W explain the audio X</span>
+<span class="c">&alpha;        acoustic scale: how much to trust the audio</span>
+<span class="c">log P(W)   language-model score: how plausible the word sequence is</span>
+<span class="c">&beta;        language-model weight, usually fixed so that &alpha; is the free parameter</span>
+<span class="c">|W|        number of words, with &gamma; the word insertion penalty</span></div>
+<p>The word insertion penalty exists because without it the decoder prefers to insert extra short words: every extra word adds acoustic evidence, so the score rises with length. A constant penalty per word corrects this bias.</p>
+<p>The search itself is a dynamic program. At frame t, for each hypothesis (a partial word sequence plus a position inside a sound),</p>
+<div class="eq">score(t, hypothesis) = max over predecessors [ score(t-1, predecessor) + transition cost ]
+                        + &alpha; &middot; emission log-probability at frame t
+
+<span class="c">recombination: two hypotheses that reach the same state at the same time</span>
+<span class="c">with the same word history are merged, keeping the higher score</span>
+<span class="c">pruning: keep hypotheses within a beam of the best score at this frame</span></div>
+<p>Recombination is what makes the search tractable: without merging, the number of hypotheses doubles at every branch. Pruning is what makes it fast: only hypotheses whose score is within a fixed margin of the best are extended.</p>
+
+<h3>2.4 Methodology, step by step</h3>
+<div class="step"><b>Step 1 - Build the search network.</b> Stack the sound models into a tree by shared prefixes, attach the dictionary, attach the language model as weights on word transitions. The result is one graph whose best path is the recognised sentence.</div>
+<div class="step"><b>Step 2 - Derive the search space from the models</b> rather than hand-crafting it, so that the graph and the probabilistic model cannot drift apart.</div>
+<div class="step"><b>Step 3 - Sweep through time.</b> At each frame, extend, recombine and prune. Construct the reachable part of the search space dynamically instead of allocating it up front.</div>
+<div class="step"><b>Step 4 - Track the best path.</b> Maintain back-pointers so the winning hypothesis can be recovered at the end.</div>
+<div class="step"><b>Step 5 - Tune the constants.</b> The acoustic scale, the language-model weight and the insertion penalty are set on development data, by trying combinations and measuring word error rate (or, classically, by minimum error-rate training).</div>
+<div class="step"><b>Step 6 - Trade speed against accuracy.</b> Widen or narrow the beam; measure the resulting search errors, i.e. cases where the correct sentence was pruned away and so could never be recovered.</div>
+
+<h3>2.5 Flaws and limits</h3>
+<div class="box weak">
+  <span class="lbl">Where it breaks</span>
+  <ul>
+    <li><b>The weights are global constants.</b> One &alpha; for the entire utterance, indeed for the entire test set. A confidently heard word and a barely audible one are weighted identically. This is not a bug in the paper; it is the standard design, and it is exactly what our project changes.</li>
+    <li><b>Pruning causes unrecoverable errors.</b> A hypothesis discarded at frame 50 cannot return at frame 51, even if later audio would have proved it correct. Wider beams reduce but never eliminate this.</li>
+    <li><b>The constants must be tuned per condition.</b> Change the microphone, the speaker population or the language model, and the optimal &alpha; moves. Tuning on the test condition is a form of leakage.</li>
+    <li><b>No notion of uncertainty.</b> The decoder has no way to distinguish a trustworthy frame from a corrupted one.</li>
+    <li><b>This paper is a framework, not an experiment.</b> It reports no new WER numbers; it establishes the objective and the machinery everyone then used.</li>
+  </ul>
+</div>
+
+<h3>2.6 Results</h3>
+<p>The contribution is the <b>one-pass dynamic-programming search and the explicit statement of the objective</b>: acoustic score, language-model score and word penalty combined in a single Viterbi pass, with recombination and beam pruning making it affordable in real time. That structure became the standard architecture of large-vocabulary recognisers for the following two decades. There is no single headline metric.</p>
+
+<h3>2.7 Relevance to our project</h3>
+<div class="box why">
+  <span class="lbl">Why we use it</span>
+  Our modification is a change to this equation, and only to this equation. Instead of a single &alpha; for the whole utterance, we propose a per-frame weight that is derived from how reliable that frame is. To claim any contribution at all, we must first show that we have implemented this baseline correctly, including recombination, pruning and the constant-&alpha; tuning procedure. It also defines the parameter we must not cheat on: &alpha; is tuned on development data only, never on test.
+</div>
+</div>
+
+<!-- ============ 3. NOVOA ============ -->
+<div class="section">
+<h2>3. Paper 2B &mdash; Novoa et al. 2018: trusting unreliable frames less</h2>
+<p><span class="pill ph">Phase 2</span><span class="pill">Computer Speech &amp; Language</span><span class="pill q2">Q2, SJR 0.702 (benchmark journal)</span><span class="pill">Experimental</span></p>
+
+<h3>3.1 The problem it was working on</h3>
+<p>Modern acoustic models produce a score per frame that behaves like a probability but is not one. The decoder then adds these scores up over the utterance, treating every frame as equally trustworthy. In noise, this is clearly wrong: some frames carry clean speech, others carry mostly noise. If a corrupted frame contributes a confidently wrong acoustic score, the decoder has no mechanism to discount it, and the language model cannot rescue the sentence because the acoustic evidence has already dominated the sum.</p>
+<p>Why not fix the audio first? Because noise removal itself is uncertain. When a front end removes noise it produces an estimate plus an uncertainty, and existing methods were either ignoring that uncertainty or approximating it through the network. The authors wanted the decoder to use the uncertainty directly.</p>
+
+<h3>3.2 The solution in plain words</h3>
+<p>Keep the recogniser exactly as it is, and multiply each frame's acoustic score by a number between 0 and 1 indicating how much that frame should be trusted. Where the observation is highly uncertain, the weight is small, so the acoustic evidence contributes less and the language model's opinion carries more of the decision. Where the observation is clean, the weight is close to 1 and nothing changes.</p>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  A teacher marking a noisy recording. Where the tape is clear, mark strictly on what was said. Where it is muffled, do not fail the student on that word; rely more on what makes sense in the sentence. The weights say how muffled each moment is.
+</div>
+
+<h3>3.3 The mathematics</h3>
+<div class="eq">conventional decoder:   score(W) = &alpha; &middot; &Sigma;<sub>t</sub> log p(x<sub>t</sub> | s<sub>t</sub>(W))  +  log P(W)
+
+proposed decoder:       score(W) = &Sigma;<sub>t</sub> <b>w<sub>t</sub></b> &middot; log p(x<sub>t</sub> | s<sub>t</sub>(W))  +  log P(W)
+
+<span class="c">w<sub>t</sub> = g( uncertainty variance of frame t )   with 0 &lt; w<sub>t</sub> &lt;= 1</span>
+<span class="c">g is a decreasing function: more uncertainty, less weight</span>
+<span class="c">the variance of each frame's acoustic observation comes from the front end</span></div>
+<p>Two details define the paper's specific choices. First, the uncertainty is the <b>variance of the acoustic observation</b>, propagated from the front end, and the authors show that propagating that uncertainty through the network's non-linearities is unnecessary. Second, the parameters of the weight function are <b>not learned by maximum likelihood</b>. They are fixed in one of two ways:</p>
+<ul>
+  <li><b>Grid search</b> over candidate parameter values on a development database that represents the task, choosing the values with the lowest word error rate.</li>
+  <li><b>Per utterance</b>, using a discrimination metric, so the weighting adapts within a single utterance.</li>
+</ul>
+
+<h3>3.4 Methodology, step by step</h3>
+<div class="step"><b>Step 1 - Choose the test bed.</b> Aurora-4: read speech (Wall Street Journal sentences) artificially corrupted with noise at several signal-to-noise ratios, with a clean training condition. This matters enormously for us: the paper's gains are measured on <i>noisy</i> audio of a matched kind.</div>
+<div class="step"><b>Step 2 - Establish a strong baseline.</b> Not a naive system: spectral subtraction plus uncertainty propagation by the unscented transform. The comparison is against an existing uncertainty-aware method.</div>
+<div class="step"><b>Step 3 - Compute per-frame uncertainty.</b> Taken from the front end's estimate of how uncertain each observation is.</div>
+<div class="step"><b>Step 4 - Insert the weight into the decoder.</b> Multiply each frame's acoustic contribution by w<sub>t</sub>, leaving the overall decoder unchanged.</div>
+<div class="step"><b>Step 5 - Set the weight function's parameters</b> by grid search on a development set, or per utterance via a discrimination metric; report both.</div>
+<div class="step"><b>Step 6 - Compare</b> word error rate against the baseline, and check whether the gap between clean and multi-condition training shrinks.</div>
+
+<h3>3.5 Flaws and limits</h3>
+<div class="box weak">
+  <span class="lbl">Where it breaks</span>
+  <ul>
+    <li><b>The weight is external to the model.</b> It is computed from a statistic and inserted into the decoder. The decoder is therefore no longer maximising the likelihood of any single generative model, and the usual guarantee - that the decoded path is the most probable state sequence of a model - no longer holds.</li>
+    <li><b>The weight is tuned, not inferred.</b> Grid search on a development set is an admission that the model's own likelihood does not identify these parameters. That is a tuning knob, not a fitted quantity.</li>
+    <li><b>Frames are weighted independently.</b> Nothing connects frame t to frame t-1. A noise burst that lasts half a second is treated as 50 unrelated decisions, although it is one event.</li>
+    <li><b>The uncertainty is supplied, not discovered.</b> It comes from the front end's noise model. If that model is wrong, the weights are wrong, and the error is silent.</li>
+    <li><b>Task mismatch for our corpus.</b> Aurora-4 is deliberately corrupted read speech. CoVoST 2 is volunteer read speech recorded on consumer microphones, with almost no additive noise. A method that fixes noise may find very little to fix in our data.</li>
+    <li><b>DNN-specific quantities.</b> The scores being weighted are pseudo-likelihoods from a neural network. Our recogniser uses Gaussian mixtures, so the mechanism transfers but the numbers will not.</li>
+    <li><b>Nothing is carried downstream.</b> The reliability information dies at the end of the decoder. If the next stage is translation, it never learns which words were uncertain.</li>
+  </ul>
+</div>
+
+<h3>3.6 Results</h3>
+<div class="box good">
+  <span class="lbl">Reported results (from the published abstract)</span>
+  <ul>
+    <li><b>Up to 21% word error rate reduction</b> with clean-condition training, compared with the spectral-subtraction plus unscented-transform baseline.</li>
+    <li>The method <b>narrows the gap between clean training and multi-condition training</b>, which is valuable when training data in the test condition is unavailable.</li>
+    <li>Modelling uncertainty propagation through the network is <b>not required</b>, and no approximation of non-linear activations is needed.</li>
+    <li>The scheme applies to <b>any topology</b> that produces log-likelihood-like scores, with minimal computational cost.</li>
+  </ul>
+</div>
+
+<h3>3.7 Relevance to our project</h3>
+<div class="box why">
+  <span class="lbl">Why we use it</span>
+  This is the closest published mechanism to what we propose, which is exactly why it must be in our document: it defines the line our contribution must stand on the correct side of. We will reproduce it as a baseline, because our hypothesis H2 says we must beat the published heuristics, not merely beat a fixed &alpha;. Three of its weaknesses are the three requirements our proposed model is designed to satisfy: make the weight a derived posterior instead of a tuned function; let reliability persist over time instead of being decided frame by frame; and train the whole thing by maximum likelihood so the objective remains a probability.
+</div>
+</div>
+
+<!-- ============ 4. OCH & NEY ============ -->
+<div class="section">
+<h2>4. Paper 3 &mdash; Och and Ney 2003: how English words line up with German words</h2>
+<p><span class="pill ph">Phase 3</span><span class="pill">Computational Linguistics</span><span class="pill">Q1, SJR 1.837</span><span class="pill">Model + systematic comparison</span></p>
+
+<h3>4.1 The problem it was working on</h3>
+<p>To translate statistically, a system must learn from parallel text which words correspond to which. Nobody supplies those correspondences: they are hidden inside the sentence pairs. Two problems follow.</p>
+<ul>
+  <li><b>Many competing models, no fair comparison.</b> Several alignment models existed, each with its own paper, its own data, its own evaluation. Claims could not be compared, because the conditions differed.</li>
+  <li><b>"Correct alignment" is not well defined.</b> Should "don't" align to "nicht" and "tun" separately? Should an article with no counterpart align to nothing? Two human annotators will disagree, so a naive accuracy measure punishes models for choices that are genuinely ambiguous.</li>
+</ul>
+
+<h3>4.2 The solution in plain words</h3>
+<p>Put all the alignment models into one family, add a new one that combines the best of two, define an evaluation scheme that admits ambiguity, and then run everything on the same data with the same training schedule and the same metric, at four different corpus sizes. The result is not a new idea about translation but a rigorous answer to the question "which alignment model is actually better, and by how much".</p>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  A two-column ledger. On the left, the English sentence; on the right, the German. For each German word, draw an arrow to the English word it came from. Sometimes the arrow points to nothing, because German needed a word English did not. The model's job is to draw the arrows. The paper's job is to say which way of drawing arrows is best, and how to grade the drawing fairly.
+</div>
+
+<h3>4.3 The mathematics</h3>
+<p>For a German sentence f<sub>1</sub>...f<sub>J</sub> and an English sentence e<sub>1</sub>...e<sub>I</sub>, each German word j gets a hidden alignment a<sub>j</sub> saying which English position it comes from. Two assumptions make this tractable:</p>
+<div class="eq">Pr(a<sub>j</sub> | everything before) = p(a<sub>j</sub> | a<sub>j-1</sub>, I)      <span class="c">(10) first-order: only the previous arrow matters</span>
+Pr(f<sub>j</sub> | ...)               = p(f<sub>j</sub> | e<sub>a<sub>j</sub></sub>)            <span class="c">(11) the word depends only on its source word</span>
+
+p(f<sub>1</sub>...f<sub>J</sub> | e<sub>1</sub>...e<sub>I</sub>) = p(J | I) &middot; &Sigma;<sub>a</sub> &prod;<sub>j=1..J</sub> [ p(a<sub>j</sub> | a<sub>j-1</sub>, I) &middot; p(f<sub>j</sub> | e<sub>a<sub>j</sub></sub>) ]   <span class="c">(12)</span></div>
+<p>This is literally the same shape as Paper 1: hidden states, Markov transitions, emissions. Only the meaning of the symbols changes. The state is a <i>position in the English sentence</i>, the transition is a <i>jump</i> between positions, and the emission is a <i>lexical translation probability</i> rather than a Gaussian over acoustic features. There is no audio anywhere in this model.</p>
+<h4>The jump-width trick</h4>
+<p>Absolute positions would mean a separate parameter for every pair (i, i'). That is too many, and it does not generalise. Instead the model depends only on the distance moved:</p>
+<div class="eq">p(i | i', I) = c(i - i') / &Sigma;<sub>i''=1..I</sub> c(i'' - i')
+
+<span class="c">c is a table of non-negative weights indexed by jump distance</span>
+<span class="c">so "move forward 1" has one weight, "move back 2" another, wherever it happens</span></div>
+<h4>The empty word</h4>
+<p>Some German words have no English source: an inserted article, a separable prefix, a word the translator added. The model handles this by extending the English side with empty words, with a dedicated probability of jumping to one. In their experiments this parameter was set to <b>p<sub>0</sub> = 0.2</b>, and they state it has to be optimised on held-out data.</p>
+<h4>How good is an alignment? The AER</h4>
+<p>Human annotators mark two kinds of link: <b>S</b> (sure, unambiguous) and <b>P</b> (possible, defensible). A model's alignment is then graded as:</p>
+<div class="eq">AER = 1 - ( |A &cap; S| + |A &cap; P| ) / ( |A| + |S| )        <span class="c">(42)</span>
+
+<span class="c">A = links the model produced, S = sure links, P = possible links</span>
+<span class="c">lower is better; 0 means perfect</span></div>
+<div class="box plain">
+  <span class="lbl">In plain words</span>
+  Count the links the model got right, and divide by how many links it should have had. A link counts as right if it is at least "possible" according to a human. Then turn it into an error percentage. It is generous about ambiguity by design.
+</div>
+
+<h3>4.4 Methodology, step by step</h3>
+<div class="step"><b>Step 1 - Fix the data and the splits</b> so every model sees exactly the same sentence pairs: Verbmobil German-English for the main study, Canadian Hansards French-English for a second language pair, at 0.5K, 2K, 8K and 34K training sentences.</div>
+<div class="step"><b>Step 2 - Train in a fixed sequence.</b> The training schemes are written as strings of models, for instance <span class="mono">15H5</span> meaning Model 1, then Model 5, then the HMM, then Model 5 again. Simpler models start the process because they avoid poor local optima; each pass refines the parameters for the next.</div>
+<div class="step"><b>Step 3 - Estimate by EM.</b> The E-step is exact for the HMM because the chain is first-order, which is its main computational advantage over the fertility-based IBM models.</div>
+<div class="step"><b>Step 4 - Extract alignments by Viterbi,</b> which costs O(I&sup2;J) for a sentence pair of lengths I and J - cheap enough that hundreds of thousands of pairs are feasible on a CPU.</div>
+<div class="step"><b>Step 5 - Symmetrise.</b> Train in both directions and combine the two alignments: the <i>intersection</i> keeps only links both directions agree on (high precision), the <i>union</i> keeps any link either proposes (high recall), and <i>refined</i> heuristics add links under stated conditions.</div>
+<div class="step"><b>Step 6 - Evaluate against human S/P annotations</b> with the AER above, and study how quality changes with corpus size.</div>
+
+<h3>4.5 Flaws and limits</h3>
+<div class="box weak">
+  <span class="lbl">Where it breaks</span>
+  <ul>
+    <li><b>Weak on one-to-many.</b> A single German word may translate a multi-word English phrase, and vice versa. The first-order HMM has one state per German word and cannot represent fertility properly; this is exactly why the fertility-based Model 4 beats it on AER in the paper's own table.</li>
+    <li><b>EM finds local optima,</b> hence the elaborate training schedules and the empty-word parameter that must be tuned on held-out data.</li>
+    <li><b>AER is a weak proxy for translation quality.</b> Later work showed that 1 - AER correlates poorly with BLEU (r&sup2; about 0.16); a good alignment score does not guarantee good translations.</li>
+    <li><b>It needs human annotations to be evaluated.</b> Without gold alignments, AER simply cannot be computed - which is our situation on CoVoST 2.</li>
+    <li><b>It produces alignments, not sentences.</b> There is no decoder here, no target language model, no German output. That is a separate paper.</li>
+    <li><b>Direction and domain differ from ours.</b> The main task is German-to-English on spontaneous appointment-scheduling dialogues; ours is English-to-German on crowd-sourced read sentences.</li>
+  </ul>
+</div>
+
+<h3>4.6 Results</h3>
+<p>Alignment Error Rate, lower is better, on Verbmobil German-English at four training sizes. These numbers were re-read from the paper's own table:</p>
+<table>
+  <tr><th>Model (training scheme)</th><th class="n">0.5K</th><th class="n">2K</th><th class="n">8K</th><th class="n">34K</th></tr>
+  <tr><td>Dice heuristic</td><td class="n">28.4</td><td class="n">29.2</td><td class="n">29.1</td><td class="n">29.0</td></tr>
+  <tr><td>Model 1 (15)</td><td class="n">19.3</td><td class="n">19.0</td><td class="n">17.8</td><td class="n">17.0</td></tr>
+  <tr><td>Model 2 (1525)</td><td class="n">27.7</td><td class="n">21.0</td><td class="n">15.8</td><td class="n">13.5</td></tr>
+  <tr><td><b>HMM (15H5)</b></td><td class="n"><b>19.1</b></td><td class="n"><b>15.4</b></td><td class="n"><b>11.4</b></td><td class="n"><b>9.2</b></td></tr>
+  <tr><td>Model 4 (15H543)</td><td class="n">17.3</td><td class="n">11.7</td><td class="n">9.1</td><td class="n">6.5</td></tr>
+</table>
+<p>Two conclusions matter for us. The HMM alignment model is strong for a first-order model and far better than heuristic methods. And <b>data size dominates</b>: the same model improves from 19.1 to 9.2 as training grows from 500 to 34,000 sentences.</p>
+<div class="box warn">
+  <span class="lbl">What this paper does not report</span>
+  A full-text search finds <b>no BLEU, no mWER and no perplexity</b> anywhere in it. Its results are alignment quality only. The translation-quality study in this line of work is the companion paper (Och and Ney 2004), and reporting BLEU from this paper would be an error.
+</div>
+
+<h3>4.7 Relevance to our project</h3>
+<div class="box why">
+  <span class="lbl">Why we use it</span>
+  It is the specification for Phase 3's model: the second HMM, its EM estimation, the jump-width parameterisation, the empty word, and the symmetrisation heuristics. It also tells us what we must <i>not</i> claim: we cannot compute AER on CoVoST 2 because there are no human alignments, so Phase 3 must be judged extrinsically by the quality of the German it produces, with alignment diagnostics reported separately. And it closes a loop with Paper 1: the same three algorithms appear in both stages, applied to entirely different random variables, which is the point we must make clearly rather than blur.
+</div>
+</div>
+
+<!-- ============ 5. COMPARISON ============ -->
+<div class="section">
+<h2>5. All four side by side</h2>
+<table>
+  <tr>
+    <th style="width:15%"></th><th style="width:22%">Rabiner 1989</th><th style="width:21%">Ney &amp; Ortmanns 1999</th>
+    <th style="width:21%">Novoa 2018</th><th>Och &amp; Ney 2003</th>
+  </tr>
+  <tr><td><b>Phase</b></td><td>2 - model</td><td>2 - search</td><td>2 - weighting inside search</td><td>3 - alignment model</td></tr>
+  <tr><td><b>Problem</b></td><td>No unified account of the HMM; three inference questions unsolved in practice</td><td>The search space is astronomically large and two evidence sources must be combined</td><td>All frames are trusted equally, even corrupted ones</td><td>Alignment models not comparable; "correct alignment" ill-defined</td></tr>
+  <tr><td><b>Solution</b></td><td>Exact forward-backward, Viterbi, Baum-Welch, plus implementation practice</td><td>One-pass DP beam search over dictionary + LM, with recombination and pruning</td><td>Multiply each frame's acoustic score by a weight derived from its uncertainty</td><td>One model family, one metric, one data set, four corpus sizes</td></tr>
+  <tr><td><b>Core maths</b></td><td>Markov chain, Bayes, EM, dynamic programming</td><td>argmax of weighted acoustic + LM + penalty; DP recursion</td><td>Weighted log-likelihood sum with per-frame weight</td><td>First-order alignment HMM, jump widths, EM, AER</td></tr>
+  <tr><td><b>What is hidden</b></td><td>Phone state s<sub>t</sub></td><td>The word sequence W</td><td>Nothing new - reuses the decoder's states</td><td>Alignment position a<sub>j</sub></td></tr>
+  <tr><td><b>What is observed</b></td><td>MFCC frames</td><td>MFCC frames</td><td>MFCC frames + uncertainty variance</td><td>German words</td></tr>
+  <tr><td><b>Data used</b></td><td>Small-vocabulary read/isolated English</td><td>LVCSR systems of the era</td><td>Aurora-4 (WSJ + artificial noise)</td><td>Verbmobil De-En, Hansards Fr-En (text only)</td></tr>
+  <tr><td><b>Reported result</b></td><td>Algorithmic exactness; no metric</td><td>Framework; no metric</td><td><b>Up to 21% WER reduction</b></td><td><b>AER 9.2%</b> (HMM, 34K sentences)</td></tr>
+  <tr><td><b>Key flaw</b></td><td>No uncertainty; false independence assumptions</td><td>One global &alpha; for the whole utterance</td><td>Weight is external and tuned; no temporal structure</td><td>No decoder; weak on one-to-many; AER needs humans</td></tr>
+  <tr><td><b>What we implement</b></td><td>The whole Phase 2 acoustic engine</td><td>The decoder objective and beam search</td><td>The baseline we must beat (H2)</td><td>The Phase 3 alignment model</td></tr>
+</table>
+
+<h3>5.1 The single sentence version</h3>
+<p>Paper 1 gives us the <b>engine</b>. Paper 2A gives us the <b>decision rule</b> and tells us that its acoustic weight is one global constant. Paper 2B shows that replacing that constant with a per-frame weight <b>works</b>, on noisy audio, and shows us exactly how it was done. Paper 3 gives us the <b>second model</b> for translation. Our project sits in the seam between 2A and 2B: we keep the decision rule, keep the idea of per-frame weighting, and change <i>where the weight comes from</i> - from a tuned function of an outside statistic to a posterior probability inferred inside the model.</p>
+</div>
+
+<!-- ============ 6. OUR GAP ============ -->
+<div class="section">
+<h2>6. What our project takes from each paper, and the gap that is ours</h2>
+
+<h3>6.1 What survives from each paper in our build</h3>
+<table>
+  <tr><th style="width:18%">From</th><th style="width:41%">We keep</th><th>We replace or extend</th></tr>
+  <tr><td><b>Rabiner</b></td><td>Hidden states, A, B, &pi;; forward-backward, Viterbi, Baum-Welch; log-domain arithmetic; the test invariants</td><td>Discrete HMM replaced by GMM-HMM; small vocabulary replaced by dictionary + LM search</td></tr>
+  <tr><td><b>Ney &amp; Ortmanns</b></td><td>The weighted objective; recombination; beam pruning; tuning the constants on development data only</td><td>The single global &alpha; becomes a per-frame weight</td></tr>
+  <tr><td><b>Novoa</b></td><td>The mechanism: per-frame weight on acoustic evidence; the ablation against a strong uncertainty-aware baseline</td><td>The tuned external weight becomes a derived posterior; frames become temporally dependent; training becomes exact EM</td></tr>
+  <tr><td><b>Och &amp; Ney</b></td><td>The alignment HMM, jump widths, empty word, EM, symmetrisation</td><td>AER is not computable on our data, so Phase 3 is judged by the German it produces</td></tr>
+</table>
+
+<h3>6.2 The gap, in plain language</h3>
+<p>All four papers treat a frame of audio as either trustworthy (Papers 1, 2A, 3) or as something to be down-weighted by a number computed <i>outside</i> the model (Paper 2B, and the earlier work it builds on). Nobody makes "how reliable is this frame" a <b>hidden state of the model itself</b>, with its own persistence over time, learned from data in the same way the phone states are learned.</p>
+<p>Our proposal is exactly that. Each frame is described by two hidden things instead of one: <b>which phone is being spoken</b>, and <b>whether the audio for this frame can be believed</b>. The second has its own transition probabilities, so reliability can persist across frames - which is what a noise burst or a clipped syllable actually does. The probability that a frame is reliable, computed by inference, then becomes the weight in Paper 2A's decision rule. There is no knob to tune, because the weight is an output of the model rather than an input to it.</p>
+<div class="box good">
+  <span class="lbl">The claim, stated narrowly</span>
+  Reliability as a latent Markov state, estimated by EM jointly with the phonetic state sequence, whose posterior both weights the acoustic evidence and sets the acoustic-versus-language-model balance per frame, and whose estimate is carried into the translation stage.
+</div>
+<div class="box warn">
+  <span class="lbl">What we must not write</span>
+  That we are the first to use entropy, uncertainty, confidence or reliability in HMM decoding. Earlier work already does reliability masks (Cooke et al. 2001), per-frame posterior-weighted likelihoods (Stouten et al. 2006), per-frame reliability weights in a modified Viterbi (Cho 2006), entropy-driven frame weights (Heckmann et al. 2002) and normalised state-posterior entropy (Sun et al. 2010). Every one of those claims would be false.
+</div>
+
+<h3>6.3 Why this matters for a project about probability</h3>
+<p>There is a conceptual reason, not only an engineering one, for preferring the new formulation. When a weight is applied from outside, the decoder is no longer maximising the likelihood of any model, so the score it produces is not a probability and the decoded answer has no optimality guarantee. When reliability is part of the model, the decoder is maximising the likelihood of a larger, well-defined model, and every guarantee from Paper 1 returns: the objective is a probability, the path is the most probable one, and training by EM can only improve the fit. That is the difference between a heuristic and a probabilistic model, and it is the kind of distinction a probabilistic-reasoning examiner is entitled to insist on.</p>
+</div>
+
+<!-- ============ 7. VERIFICATION ============ -->
+<div class="section">
+<h2>7. How much of this is verified, and how much is inference</h2>
+<p>Academic honesty requires separating what was read from the sources from what was reasoned about them. This table states which is which.</p>
+<table>
+  <tr><th style="width:26%">Item</th><th style="width:16%">Status</th><th>Basis</th></tr>
+  <tr><td>All bibliographic fields (authors, journal, volume, issue, pages, year, DOI)</td><td><b>Verified</b></td><td>Fetched from the Crossref API at build time by <span class="mono">scripts/build_literature.py</span>; nothing typed from memory.</td></tr>
+  <tr><td>Quartiles and SJR values</td><td><b>Derived</b></td><td>Computed by ranking SJR inside the Elsevier macro-area in the official SCImago panel. This is not the published 334-subcategory quartile, because scimagojr.com blocks automated access. Stated as derived wherever used.</td></tr>
+  <tr><td>Rabiner: three problems, coin-tossing and balls-in-urns examples, ergodic and left-right models</td><td><b>Verified</b></td><td>Published abstract retrieved from OpenAlex.</td></tr>
+  <tr><td>Rabiner: the digit error rates in Table 1</td><td><b>Verified</b></td><td>Transcribed from a text-layer copy of the article (MIT 6.435 mirror), page 280, and cross-checked against the scanned page. Not quoted from memory.</td></tr>
+  <tr><td>Ney &amp; Ortmanns: one-pass DP search, lexical tree, recombination, pruning, the weighted objective</td><td><b>Abstract-level + standard theory</b></td><td>Metadata and abstract summaries; the detailed DP recursion shown here is the standard formulation of that objective, not a verbatim transcription of the paper's equations.</td></tr>
+  <tr><td>Novoa: 21% WER reduction, Aurora-4, clean training, grid search or per-utterance tuning, no propagation through the network needed</td><td><b>Verified</b></td><td>Full published abstract read from two independent indexes (Semantic Scholar and OpenAlex).</td></tr>
+  <tr><td>Novoa: the exact functional form of the weight</td><td><b>Not available</b></td><td>Lies in the paywalled body. We describe the family (monotone decreasing, bounded) and will state our own parameterisation explicitly.</td></tr>
+  <tr><td>Och &amp; Ney: equations 10-12, jump widths, p<sub>0</sub> = 0.2, AER definition, full results table</td><td><b>Verified</b></td><td>Extracted directly from the open-access PDF and re-read by hand.</td></tr>
+  <tr><td>Och &amp; Ney: absence of BLEU / mWER / perplexity</td><td><b>Verified</b></td><td>Full-text search returned zero occurrences.</td></tr>
+  <tr><td>The worked two-state arithmetic example in section 1.4</td><td><b>Illustrative</b></td><td>Invented numbers, computed by hand to demonstrate the recursion. Not data, not from any paper.</td></tr>
+  <tr><td>Claim that Cooke, Stouten, Cho, Heckmann and Sun already occupy the weaker novelty phrasings</td><td><b>Verified by citation</b></td><td>Each is a real, DOI-resolved publication; their methods are as described in their abstracts. Full-text numbers for Cooke and Stouten have not been read.</td></tr>
+</table>
+
+<h3>7.1 What a careful reader should challenge us on</h3>
+<ul>
+  <li><b>"Is the Q2 paper acceptable?"</b> Computer Speech and Language is a benchmark journal in speech technology; the strict Q1 fallback is Ney and Ortmanns 1999, which is Q1. The slide deck states this trade-off openly rather than hiding it.</li>
+  <li><b>"Did any of these papers use your data?"</b> No. None used CoVoST 2. Ours is a transfer study: we reproduce methods, not numbers, and we report our own results on our own corpus.</li>
+  <li><b>"Is your novelty real?"</b> Only in the narrow form stated in section 6.2. The broader phrasings are occupied, and the document says so.</li>
+</ul>
+</div>
+
+</body>
+</html>

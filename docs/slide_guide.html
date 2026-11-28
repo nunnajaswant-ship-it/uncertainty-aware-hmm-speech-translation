@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide-by-Slide Guide - Uncertainty-Aware HMM Speech Translation</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.2pt; line-height: 1.52; color: #14181d; margin: 0; padding: 0; }
+  @media screen { body { max-width: 200mm; margin: 0 auto; padding: 12mm 10mm 24mm; background: #fff; box-shadow: 0 0 0 1px #e2e7ee; } }
+
+  h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: 24pt; line-height: 1.12; margin: 0 0 3mm; letter-spacing: -0.5px; }
+  h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 15pt; margin: 0 0 2.5mm; letter-spacing: -0.3px;
+       border-bottom: 2px solid #1d4ed8; padding-bottom: 1.6mm; }
+  h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.4pt; margin: 4.5mm 0 1.6mm; color: #163ba8; }
+  h4 { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; margin: 3.5mm 0 1.2mm; }
+  p { margin: 0 0 2.2mm; text-align: justify; }
+  ul, ol { margin: 0 0 2.6mm; padding-left: 5.6mm; }
+  li { margin-bottom: 1.1mm; }
+  code { font-family: Consolas, monospace; font-size: .87em; background: #eef1f5; padding: 0 1.5px; }
+
+  .section { page-break-before: always; }
+  .sno { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; font-weight: 700; letter-spacing: .16em;
+         text-transform: uppercase; color: #1d4ed8; margin: 0 0 1mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 2mm 0 2.8mm; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; text-transform: uppercase; letter-spacing: .04em;
+       text-align: left; padding: 1.6mm 2mm; background: #fafbfc; border-bottom: 1px solid #d5dde7; color: #48566a; }
+  td { padding: 1.5mm 2mm; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.on { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #14181d; font-size: 8.6pt; }
+  td.say { color: #243040; font-style: italic; }
+
+  .box { border: 1px solid #e2e7ee; border-radius: 3px; padding: 2.6mm 3.6mm; margin: 2.6mm 0; page-break-inside: auto; }
+  .why { background: #eef4ff; border-left: 3px solid #1d4ed8; }
+  .say { background: #eef8f1; border-left: 3px solid #15803d; }
+  .warn { background: #fdf0ef; border-left: 3px solid #b3261e; }
+  .trap { background: #fdf6ea; border-left: 3px solid #a45c07; }
+  .box .lbl { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.8pt; font-weight: 700;
+              letter-spacing: .09em; text-transform: uppercase; margin-bottom: 1mm; color: #48566a; }
+  .why .lbl { color: #163ba8; } .say .lbl { color: #0d4a24; } .warn .lbl { color: #b3261e; } .trap .lbl { color: #5a3304; }
+
+  .eq { font-family: Consolas, monospace; font-size: 9pt; line-height: 1.58; background: #f5f8fc;
+        border: 1px solid #dde6f2; border-left: 3px solid #1d4ed8; padding: 2.4mm 3.4mm; margin: 2mm 0;
+        white-space: pre-wrap; color: #16202e; page-break-inside: avoid; }
+
+  .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; color: #5d6b7a; }
+  .toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; }
+  .toc div { padding: .9mm 0; border-bottom: 1px dotted #e2e7ee; }
+  .toc .num { display: inline-block; width: 9mm; color: #1d4ed8; font-weight: 700; }
+  .qa { margin: 0 0 2.4mm; }
+  .qa .q { font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 9.6pt; margin-bottom: .6mm; }
+  .qa .a { font-size: 9.6pt; color: #243040; }
+  .lead { font-size: 11pt; color: #243040; }
+</style>
+</head>
+<body>
+
+<p class="sno">Presenter's guide &middot; line by line &middot; companion to deck.html</p>
+<h1>Every Line of the Deck, Explained</h1>
+<p class="lead">One section per slide. For each slide you get: what it is for, a sentence to say out loud, a table explaining <b>every element on the slide</b>, the words you must be able to define, the questions you will be asked, and the trap to avoid. Read the slide section the night before; keep the "say it like this" column in front of you while presenting.</p>
+
+<div class="box why">
+  <span class="lbl">How to use this guide</span>
+  The left column of each table quotes the slide <b>word for word</b>, so you can point at the slide and find the line. The middle column tells you what the line actually means. The right column is phrased the way you should say it out loud - short, plain, and safe if challenged.
+</div>
+
+<h3>Contents</h3>
+<div class="toc">
+  <div><span class="num">A</span> The five sentences that carry the whole talk</div>
+  <div><span class="num">B</span> How to open, and how to handle a question you cannot answer</div>
+  <div><span class="num">1</span> Cover slide</div>
+  <div><span class="num">2</span> Slide 01 &mdash; the problem, as the database defines it</div>
+  <div><span class="num">3</span> Slide 02 &mdash; the four selected papers</div>
+  <div><span class="num">4</span> Slide 03 &mdash; justification: why each paper is necessary</div>
+  <div><span class="num">5</span> Slide 04 &mdash; method of paper 1</div>
+  <div><span class="num">6</span> Slide 05 &mdash; results of paper 1</div>
+  <div><span class="num">7</span> Slide 06 &mdash; method of papers 2A and 2B</div>
+  <div><span class="num">8</span> Slide 07 &mdash; results of papers 2A and 2B</div>
+  <div><span class="num">9</span> Slide 08 &mdash; method of paper 3</div>
+  <div><span class="num">10</span> Slide 09 &mdash; results of paper 3</div>
+  <div><span class="num">11</span> Slide 10 &mdash; conclusion and our proposal</div>
+  <div><span class="num">C</span> Dictionary of every symbol on the slides</div>
+  <div><span class="num">D</span> Every number on the slides, and where it comes from</div>
+  <div><span class="num">E</span> Twelve examiner questions, answered</div>
+  <div><span class="num">F</span> Timing plan for a 15-minute talk</div>
+</div>
+
+<!-- ============ A ============ -->
+<div class="section">
+<p class="sno">Part A</p>
+<h2>The five sentences that carry the whole talk</h2>
+
+<p>If you remember only five sentences, remember these. Every slide is a variation on one of them.</p>
+
+<table>
+  <tr><th style="width:6%">#</th><th style="width:47%">Sentence</th><th>Why it matters</th></tr>
+  <tr><td><b>1</b></td><td class="on">"We turn English speech into German text with two models: one that listens, one that translates."</td><td>Sets the architecture in one line, and explains why the work splits into phases.</td></tr>
+  <tr><td><b>2</b></td><td class="on">"The listening model has one weakness everybody knows about: it trusts every moment of audio equally."</td><td>This is the problem. Everything else in the talk exists to justify and attack it.</td></tr>
+  <tr><td><b>3</b></td><td class="on">"People have fixed this by computing a weight beside the model - and that is already published, several times over."</td><td>Proves you read the literature, and stops the examiner asking "isn't this done already?"</td></tr>
+  <tr><td><b>4</b></td><td class="on">"Our idea is to make reliability a hidden state of the model itself, so the weight is a probability the model computes, not a dial we tune."</td><td>The contribution, in one line, with no overclaim.</td></tr>
+  <tr><td><b>5</b></td><td class="on">"If it does not beat the cheapest published shortcut, we will report that as a negative result."</td><td>Shows scientific maturity. Examiners trust students who pre-commit to failure.</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Opening script, 30 seconds</span>
+  "We take English speech and produce German text. That is two models, not one: a recogniser that turns sound into English words, and a translator that turns those words into German. My review covers the dataset, the four papers that own each stage, and the one problem the literature leaves open - which is where my contribution sits."
+</div>
+
+<div class="box trap">
+  <span class="lbl">How to handle a question you cannot answer</span>
+  Say: <i>"I do not have that number in front of me; what I can tell you is where it comes from and how I would get it."</i> Then name the source or the experiment. Never invent a number, and never guess a citation. One honest "I do not know" costs far less than one invented figure - and an examiner who catches a fabricated number will doubt every other number you gave.
+</div>
+</div>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="section">
+<p class="sno">Slide 1 of 11 &middot; cover</p>
+<h2>Cover slide</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To establish three things in ten seconds: what the system is, that the data work is already done and measured, and that the novelty claim has been deliberately narrowed. Do not read it out. Point at the title, then at the four numbers.
+</div>
+
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr>
+    <td class="on">Phase 1 review &middot; probabilistic reasoning &middot; CoVoST 2 en_de</td>
+    <td>This is a progress review for a probabilistic-reasoning course, using the English-to-German part of the CoVoST 2 corpus. "Phase 1" means dataset plus literature, not the finished system.</td>
+    <td class="say">"This is our Phase 1 review: dataset and literature."</td>
+  </tr>
+  <tr>
+    <td class="on">Uncertainty-Aware HMM English-to-German Speech Translation</td>
+    <td>The title names the four things: uncertainty (our mechanism), HMM (the model family), the language direction, and the task.</td>
+    <td class="say">"Uncertainty-aware HMM speech translation, English to German."</td>
+  </tr>
+  <tr>
+    <td class="on">Two hidden Markov models turn English speech into German text.</td>
+    <td>"Hidden Markov model" is a model with invisible internal states. We use two: one for the sound of English, one for the correspondence between English and German words.</td>
+    <td class="say">"Two hidden Markov models: one listens, one translates."</td>
+  </tr>
+  <tr>
+    <td class="on">This review fixes the data, selects the four papers that own each stage, and states the one problem the literature leaves open</td>
+    <td>Three deliverables: measured dataset, chosen literature, and the open problem. That is exactly the structure of the following slides.</td>
+    <td class="say">"Three deliverables: the data, the papers, the gap."</td>
+  </tr>
+  <tr>
+    <td class="on">making frame reliability a state of the model rather than a number computed beside it</td>
+    <td>"Frame" = one 25-millisecond slice of audio. "Reliability" = whether that slice can be trusted. The contrast is the whole thesis: a state is inside the model; a number beside it is not.</td>
+    <td class="say">"Instead of computing a trust score next to the model, we make trust part of the model."</td>
+  </tr>
+</table>
+
+<h3>The four number tiles</h3>
+<table>
+  <tr><th style="width:22%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">320,492 / utterances in the corpus</td><td>Rows in the downloaded dataset. Of these, 320,475 carry an audio payload and 320,489 have usable text on both sides. The difference is 17 rows, removed by one documented rule.</td><td class="say">"320,492 recorded sentences."</td></tr>
+  <tr><td class="on">480.9 h / exact audio</td><td>Computed from the duration of every single clip, not sampled. That is about 20 days of non-stop speech.</td><td class="say">"480.9 hours - twenty days of audio."</td></tr>
+  <tr><td class="on">3 &times; Q1 / of four selected papers</td><td>Q1 means the journal sits in the top quarter of its field by the SCImago journal-rank indicator. Three of our four papers are in Q1 journals; the fourth is a Q2 benchmark journal.</td><td class="say">"Three of the four papers are Q1."</td></tr>
+  <tr><td class="on">1 / gap that no journal paper fills</td><td>After searching, exactly one formulation of the problem remains unclaimed. One is enough - but only if it is stated narrowly.</td><td class="say">"One gap survived the search."</td></tr>
+</table>
+
+<h3>The three arguments, bottom left</h3>
+<table>
+  <tr><th style="width:22%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">The data is measured, not quoted</td><td>Every number about the dataset was computed by our scripts on the actual files: durations, speakers, lexicon coverage, silence. Nothing is copied from the dataset paper.</td><td class="say">"Every dataset number is measured on the files, not quoted."</td></tr>
+  <tr><td class="on">One paper per job</td><td>Each pipeline stage has exactly one foundational paper, so no part of the system is built on nothing.</td><td class="say">"Each stage has one paper behind it."</td></tr>
+  <tr><td class="on">The obvious idea is taken</td><td>Entropy-driven frame weighting has been published since 2002. This is why our claim is narrower than the original idea.</td><td class="say">"The obvious version of this idea is already published, so we narrowed it."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway line (the bold text at the bottom)</span>
+  "Add a second hidden state per frame - is this audio trustworthy? - with its own persistence over time, learned by EM. The acoustic weight then becomes a posterior the model computes, not a dial we tune."
+  <br><br>
+  In plain words: each moment now has two hidden facts, not one - which sound is being spoken, and whether the recording can be believed. The second one lasts a while, like a patch of noise. The model learns both from data. And because the weight is now a probability, the model computes it instead of us guessing it.
+</div>
+
+<div class="box trap">
+  <span class="lbl">Words you must define if asked</span>
+  <b>Frame</b>: a 25 ms slice of audio, taken every 10 ms. <b>Posterior</b>: the probability of a hidden thing after seeing the data. <b>EM</b>: a learning loop for when part of the data is hidden - guess, count, improve, repeat. <b>HMM</b>: a model whose internal states are invisible but produce what we measure.
+</div>
+</div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="section">
+<p class="sno">Slide 2 of 11 &middot; 01</p>
+<h2>The problem, as the database defines it</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To show that the problem is not invented - it falls out of the data and the architecture. Three parts: the pipeline (where probability lives), the dataset table (what we have), and three facts (why a single global constant cannot work). This is the most information-dense slide; slow down here.
+</div>
+
+<h3>Header</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Speech in, German out - and the three facts that decide the design</td><td>The slide's promise: three measured facts drive the whole design.</td><td class="say">"Three facts from the data decide the design."</td></tr>
+  <tr><td class="on">Probability enters twice, in two different models that share only their algorithms. Phase 1 is arithmetic; Phases 2 and 3 are inference.</td><td>The two HMMs are not the same model reused: different hidden variables, different data. What they share is the mathematics (forward-backward, Viterbi, EM).</td><td class="say">"Two different models that happen to share the same algorithms."</td></tr>
+  <tr><td class="on">Everything below was measured on the downloaded corpus.</td><td>Not copied from a paper. This is our own measurement.</td><td class="say">"All of this is measured on our files."</td></tr>
+</table>
+
+<h3>The pipeline strip (three boxes with arrows)</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Phase 1 - no probability / Audio &rarr; MFCC</td><td>The first stage converts sound into numbers. "MFCC" = mel-frequency cepstral coefficients: a compact summary of which frequencies are present in a slice of sound.</td><td class="say">"Phase 1: sound becomes numbers. No probability here."</td></tr>
+  <tr><td class="on">48 kHz MP3 resampled to 16 kHz; 25 ms windows every 10 ms; 39 numbers per frame</td><td>The recordings are stored at 48,000 samples per second; we convert to 16,000 because that is the standard rate for speech. Each 25 ms slice is summarised by 39 numbers.</td><td class="say">"We downsample to 16 kHz, and turn each 25-millisecond slice into 39 numbers."</td></tr>
+  <tr><td class="on">Phase 2 - paper 1, 2A, 2B / MFCC &rarr; English words</td><td>The recognition stage. All three of our Phase 2 papers sit here.</td><td class="say">"Phase 2 turns those numbers into English words."</td></tr>
+  <tr><td class="on">GMM-HMM states, lexicon, n-gram LM, beam search, acoustic weight</td><td>Five ingredients: hidden phone states with Gaussian-mixture emissions; a pronunciation dictionary; a statistical model of word order; a search that keeps only the best few guesses; and the weight that balances acoustics against language.</td><td class="say">"States, dictionary, language model, search, and one weight that balances them."</td></tr>
+  <tr><td class="on">Phase 3 - paper 3 / English &rarr; German</td><td>The translation stage.</td><td class="say">"Phase 3 turns English words into German words."</td></tr>
+  <tr><td class="on">HMM word alignment, lexical probabilities, German LM, decoder</td><td>Which German words correspond to which English words; how likely each correspondence is; a German language model; and a search for the best German sentence.</td><td class="say">"Alignment, lexical probabilities, a German language model, and a decoder."</td></tr>
+</table>
+
+<h3>The dataset table</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Split / Utterances / Audio / Speakers / Mean / Per-speaker</td><td>Six columns: which part of the data; how many recorded sentences; total hours; how many distinct speakers; average clip length in seconds; and average number of sentences per speaker.</td><td class="say">"Six columns: rows, hours, speakers, average clip, and sentences per speaker."</td></tr>
+  <tr><td class="on">train 289,430 &middot; 430.1 h &middot; 10,049 &middot; 5.35 s &middot; 28.8</td><td>The learning set. 430.1 hours, 10,049 speakers, and on average 28.8 sentences per speaker - a long tail, with one speaker contributing far more than average.</td><td class="say">"Training: 289,000 sentences, 430 hours, ten thousand speakers."</td></tr>
+  <tr><td class="on">validation 15,531 &middot; 26.1 h &middot; 4,373 &middot; 6.06 s &middot; 3.6</td><td>Practice exam for tuning - for example choosing the acoustic weight. Never used for the final number.</td><td class="say">"Validation: used for tuning only."</td></tr>
+  <tr><td class="on">test 15,531 &middot; 24.7 h &middot; 9,472 &middot; 5.72 s &middot; 1.6</td><td>The real exam, opened once. Fewer sentences per speaker than training, which matters: see the first bullet below.</td><td class="say">"Test: the final exam, opened once."</td></tr>
+</table>
+
+<h3>The four bullets under the table</h3>
+<table>
+  <tr><th style="width:30%">On the slide</th><th style="width:34%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Speaker-disjoint: 0 shared speakers and 0 shared clip ids across all split pairs; 52 % of test speakers appear once</td><td>No person and no recording appears in two splits. So the model cannot be tested on a voice it memorised. In test, over half of speakers say exactly one sentence.</td><td class="say">"No speaker appears in two splits, and half the test speakers appear once - so this is a genuinely speaker-independent test."</td></tr>
+  <tr><td class="on">One train speaker holds 6,577 utterances (2.3 % of train)</td><td>A single volunteer contributes 2.3 % of all training sentences. If we treated sentences as independent evidence, one person could make a small gain look certain.</td><td class="say">"One speaker contributes 2.3 % of training, so all confidence intervals are clustered by speaker."</td></tr>
+  <tr><td class="on">Audio: 64 kbps mono MP3 at 48 kHz; ~30 % of frames non-speech; no clipping; test is 2.6 dB quieter and 12 % slower than train</td><td>File format and quality. About a third of every clip is silence. Nothing is distorted. But test recordings are quieter and slower - a real shift, which is why per-utterance normalisation is mandatory.</td><td class="say">"Clean recordings, but the test set is quieter and slower, so we normalise each utterance's level."</td></tr>
+  <tr><td class="on">Lexicon: 3.2 % of running English tokens are missing from CMUdict, mostly British spellings (colour, honour) and new terms (playlist, bitcoin)</td><td>Our pronunciation dictionary is American English, so British spellings and modern words are missing. That is 3.2 % of words actually spoken - a fixable lexicon problem, not a rare-word problem.</td><td class="say">"3.2 % of spoken words are not in our dictionary, mostly British spellings and new terms."</td></tr>
+</table>
+
+<h3>The three fact cards on the right</h3>
+<table>
+  <tr><th style="width:30%">On the slide</th><th style="width:34%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">FACT 1: The decoder maximises &alpha;&middot;log p(X|W) + log P(W) with one constant &alpha; for the whole utterance.</td><td>&alpha; is the acoustic scale: how much to trust what was heard versus how plausible the sentence is. It is a single number for the entire utterance, chosen in advance. <code>p(X|W)</code> is how well the words explain the audio; <code>P(W)</code> is how plausible the word sequence is.</td><td class="say">"One number decides how much to trust the audio across the whole sentence."</td></tr>
+  <tr><td class="on">A clean frame and an inaudible frame get identical weight, because the code holds one number.</td><td>The consequence: a moment recorded through a cough is trusted exactly as much as a moment recorded in silence.</td><td class="say">"A clear moment and a muffled moment are trusted equally."</td></tr>
+  <tr><td class="on">FACT 2: Gold transcripts translate at 29.0 BLEU; the full cascade reaches 18.3 BLEU (en&rarr;de).</td><td>BLEU is a 0-100 score comparing machine translation with a human reference. If the translator is given perfect English, it scores 29.0. If it is given our recogniser's output, it scores 18.3. The 10.7-point drop is the cost of listening errors.</td><td class="say">"Translation on perfect text scores 29 BLEU; on recognised text, 18. So listening errors cost about 11 points."</td></tr>
+  <tr><td class="on">So recognition must be measured, and separated from translation, before any translation claim.</td><td>That is why the project reports word error rate and translation quality separately - and why we include a control where the translator gets perfect transcripts.</td><td class="say">"That is why we score each stage separately."</td></tr>
+  <tr><td class="on">FACT 3: Silence runs, clipped onsets, breaths and distant speech last tens of frames, not one.</td><td>A problem in the audio is an event with duration: half a second of noise is fifty frames, not one.</td><td class="say">"Unreliability comes in patches, not single instants."</td></tr>
+  <tr><td class="on">Any per-frame statistic - entropy included - cannot say "this whole segment is untrustworthy".</td><td>Entropy is a per-frame measure of how spread out the model's belief is. It is computed one frame at a time, so it cannot express "the whole stretch is bad".</td><td class="say">"A per-frame score has no memory, so it cannot say 'this whole stretch is bad'."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "The corpus is large, clean and speaker-disjoint - and it cannot be handled by tuning one global constant, because reliability is local and correlated in time."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Do not say the corpus is noisy. It is not: spectral flatness is about 0.015 and no clip is clipped. Say the corpus is <b>clean but variable</b> - quieter, slower, and silence-heavy in test. Overselling "noise" here sets up a contradiction on slide 07.
+</div>
+</div>
+
+<!-- ============ SLIDE 3 ============ -->
+<div class="section">
+<p class="sno">Slide 3 of 11 &middot; 02</p>
+<h2>The four selected papers</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To give the examiner the exact bibliographic identity of each paper before you discuss content, and to show the 2A / 2B decision openly. Do not read the titles aloud. Point at the four cards in order and say what job each does.
+</div>
+
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Four papers, three Q1, one per job in the pipeline</td><td>Four papers because slot 2 has two options; three are Q1; each owns one stage.</td><td class="say">"Four papers, three Q1, one per job."</td></tr>
+  <tr><td class="on">Slot 2 carries two options for the same question - how should the decoder treat evidence it cannot trust?</td><td>2A gives the objective and the search; 2B gives the published mechanism for distrusting a frame and the number to beat. They answer the same question from two directions.</td><td class="say">"Slot two is deliberately doubled: the rule, and the published mechanism."</td></tr>
+  <tr><td class="on">Metric and control come from 2A; the published mechanism and the number to beat come from 2B.</td><td>2A tells us how to measure (word error rate against a decoder with a fixed weight). 2B tells us what already works and by how much.</td><td class="say">"We use 2A for the method of comparison and 2B for the number to beat."</td></tr>
+  <tr><td class="on">All fields fetched from Crossref, not typed from memory.</td><td>Crossref is the official registry of DOIs. Volume, issue, pages and year were read from it at build time, so they cannot be mis-remembered.</td><td class="say">"All bibliographic fields were fetched from Crossref."</td></tr>
+</table>
+
+<h3>Anatomy of one card (the same on all four)</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Author</td><td>Surnames with initials - Rabiner, L. R.</td><td class="say">"Rabiner, 1989."</td></tr>
+  <tr><td class="on">Title</td><td>The exact published title. If challenged, you can say "as registered in Crossref".</td><td class="say">-</td></tr>
+  <tr><td class="on">Journal</td><td>The venue. Q1 journals are the top quarter of their field by the SCImago journal-rank indicator.</td><td class="say">"Proceedings of the IEEE - Q1, rank 5.5."</td></tr>
+  <tr><td class="on">Vol / Issue / Pages / Year</td><td>Volume 77, issue 2, pages 257-286, 1989. Issue is "-" for Novoa because that volume was published without issue numbers - an honest dash, not a missing field.</td><td class="say">-</td></tr>
+  <tr><td class="on">DOI</td><td>Digital Object Identifier: the permanent address of the paper. It never changes, so anyone can verify the citation.</td><td class="say">"The DOI is there so you can check every field."</td></tr>
+  <tr><td class="on">Q1 &middot; SJR 5.561 &middot; Phase 2 engine</td><td>Quartile, the SJR score it was ranked by, and which stage of our pipeline the paper owns.</td><td class="say">"Q1, SJR 5.6, and it owns our Phase 2 engine."</td></tr>
+</table>
+
+<h3>The four jobs, in order</h3>
+<table>
+  <tr><th style="width:26%">Card</th><th style="width:37%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Paper 1 - the HMM and its three exact recursions</td><td>Rabiner 1989. Defines the model and gives exact algorithms for the three questions. This is the engine.</td><td class="say">"Paper 1 is the engine: the model and its three exact algorithms."</td></tr>
+  <tr><td class="on">Paper 2A - the decision rule: acoustics versus language</td><td>Ney and Ortmanns 1999. Defines the decoder's objective and the search. This is the equation we modify.</td><td class="say">"2A is the decision rule - the exact score our modification acts on."</td></tr>
+  <tr><td class="on">Paper 2B - per-frame uncertainty weighting - and its limit</td><td>Novoa et al. 2018. Already weights each frame by its uncertainty. This is what we must beat, and the reason our claim is narrow.</td><td class="say">"2B already does the mechanism, so it is our baseline, not our contribution."</td></tr>
+  <tr><td class="on">Paper 3 - the second HMM: hidden word alignments</td><td>Och and Ney 2003. Defines the translation model: which German word came from which English word.</td><td class="say">"Paper 3 is the translation model."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "Three Q1 papers and one Q2 benchmark paper, each owning exactly one job - and the Q2 is the closest prior art, so including it is what keeps the novelty claim honest."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Do not apologise for the Q2. State it as a choice: it is the only journal paper that already implements the mechanism, and hiding your closest prior art is worse than citing it. The apology belongs on slide 03, where the trade-off is explained.
+</div>
+</div>
+
+<!-- ============ SLIDE 4 ============ -->
+<div class="section">
+<p class="sno">Slide 4 of 11 &middot; 03</p>
+<h2>Justification - why each paper is necessary</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  The real question is not "why these papers?" but "would the project break if you removed one?" This slide answers that paper by paper. The matrix deliberately includes a column for <b>what each paper does not give us</b>, so every gap points at the next paper - which turns four separate choices into one chain.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Why these four - each one necessary, none replaceable</td><td>The claim of the slide: not that these are the best four papers in the field, but that these four cannot be removed without breaking the system.</td><td class="say">"These four are load-bearing, and I will show why for each."</td></tr>
+  <tr><td class="on">Three filters applied in order: probabilistic core, ownership of exactly one pipeline stage, and implementability with a result we can compare against.</td><td>Filter 1: the paper must be about a probabilistic model. Filter 2: it must own exactly one stage, so no stage is shared or missing. Filter 3: we must be able to build it and compare numbers.</td><td class="say">"Three filters: probability, one stage each, implementable with a number."</td></tr>
+  <tr><td class="on">The last column of the matrix says what each paper does not give us</td><td>A justification that only lists strengths is a sales pitch. Listing the gaps is what makes the selection an argument.</td><td class="say">"The last column is the important one - it is why the next paper exists."</td></tr>
+</table>
+
+<h3>The three filter chips</h3>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">filter 1 &middot; probabilistic core, HMM where possible</td><td>The project is assessed on probabilistic reasoning, so every paper must contain a probabilistic model - not just a pipeline diagram.</td><td class="say">"Every paper has a probabilistic model at its centre."</td></tr>
+  <tr><td class="on">filter 2 &middot; owns exactly one stage of the pipeline</td><td>One paper per job prevents two things: a stage with no foundation, and two papers fighting over the same stage.</td><td class="say">"One paper per stage, so nothing is double-covered or uncovered."</td></tr>
+  <tr><td class="on">filter 3 &middot; implementable, with a result we can compare against</td><td>We must be able to build it on a CPU and compare our numbers with something - either the paper's own result or a published baseline.</td><td class="say">"If we cannot build it and compare it, it does not belong in the set."</td></tr>
+</table>
+
+<h3>The matrix - one row per paper</h3>
+<table>
+  <tr><th style="width:18%">Column</th><th style="width:42%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Paper</td><td>The label used throughout the deck: P1, P2A, P2B, P3.</td><td class="say">-</td></tr>
+  <tr><td class="on">Job it owns</td><td>Which stage of the pipeline this paper is responsible for.</td><td class="say">-</td></tr>
+  <tr><td class="on">Probabilistic content</td><td>The probabilistic machinery inside it - the reason it passes filter 1.</td><td class="say">-</td></tr>
+  <tr><td class="on">Why it cannot be dropped</td><td>The argument for necessity. This is the column the examiner will test.</td><td class="say">-</td></tr>
+  <tr><td class="on">What it does not give us</td><td>The gap that the next paper fills. This is why the set is a chain rather than a list.</td><td class="say">-</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:16%">Row on the slide</th><th style="width:44%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">P1 Rabiner 1989 - "Every other paper assumes these recursions exist. Without them, 2A has no state space to search and 2B has nothing to weight."</td><td>P1 supplies the hidden states, the emissions and the three algorithms. Remove it and there is nothing for the decoder to search, and no per-frame acoustic score for 2B to weight.</td><td class="say">"Remove P1 and there is no state space, so 2A and 2B have nothing to operate on."</td></tr>
+  <tr><td class="on">P1 "does not give us: no lexicon, no language model, no notion of uncertainty"</td><td>The paper stops at the state sequence. Words need a dictionary and a language model, and reliability is not modelled at all.</td><td class="say">"P1 stops at sounds - words and uncertainty are outside it."</td></tr>
+  <tr><td class="on">P2A Ney &amp; Ortmanns 1999 - "Defines the exact quantity we modify: the acoustic weight inside the search, and the protocol for tuning it on development data only."</td><td>This is where the variable alpha lives. It also establishes the discipline that alpha is tuned on validation data, never on test.</td><td class="say">"2A defines the number we change, and the rule that it is tuned on validation only."</td></tr>
+  <tr><td class="on">P2A "does not give us: no uncertainty; one global alpha; framework paper, so no metric"</td><td>It has no notion of unreliable frames, its alpha is a single constant, and it reports no benchmark number to compare against.</td><td class="say">"It has no uncertainty and no number - which is exactly why 2B exists."</td></tr>
+  <tr><td class="on">P2B Novoa et al. 2018 - "The only journal paper that already implements our mechanism. It supplies the baseline and the number we must beat, not merely match."</td><td>This is the closest prior art. Its role in our work is to be the honest baseline: if we cannot beat it, we report that.</td><td class="say">"2B is our baseline, and H2 says we must beat it, not just beat a naive system."</td></tr>
+  <tr><td class="on">P2B "does not give us: weight computed outside and tuned; no temporal state; tested on noisy audio, not clean"</td><td>The three defects of the mechanism - which are also the three requirements of our own model - plus a corpus mismatch.</td><td class="say">"Its weaknesses are my requirements: inside the model, over time, and no tuning."</td></tr>
+  <tr><td class="on">P3 Och &amp; Ney 2003 - "Defines the second hidden-variable model. Without it there is no translation model at all - the pipeline would stop at English text."</td><td>Remove P3 and the project produces English transcripts only. There would be no German anywhere.</td><td class="say">"Remove P3 and the system stops at English text."</td></tr>
+  <tr><td class="on">P3 "does not give us: no decoder and no German output; no gold alignments for our corpus"</td><td>It gives correspondences, not sentences. Turning them into German needs a decoder (Tillmann &amp; Ney 2003, cited) and a language model. And its metric cannot be computed on our data.</td><td class="say">"It gives arrows, not sentences - the decoder is cited separately."</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">dependency order, not preference order: P1 is assumed by 2A, 2A is needed to measure 2B, and P3 runs on the text that P1 to 2B produce</td><td>The four are not ranked - they are sequenced. Each one is testable only after the previous one works, which is also our build order (slide 08).</td><td class="say">"This is build order, not a ranking: each paper is testable only after the previous one works."</td></tr>
+</table>
+
+<h3>The two callouts</h3>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Why 2B stays despite being Q2: Computer Speech &amp; Language is a benchmark venue in speech technology, and 2B is the only journal paper that already implements our mechanism. Dropping it would remove the baseline and the number. If strict Q1 is required, the substitute is 2A alone - at the cost of a measured result.</td><td>We include one Q2 paper knowingly. It is a long-standing speech journal; it is the only journal paper that does our mechanism; and removing it would leave us with no measured baseline. The strict-Q1 alternative costs us the results number on slide 07.</td><td class="say">"I kept one Q2 paper because it is the only published implementation of the mechanism - and a baseline I cannot cite is worse than a tier I have to explain."</td></tr>
+  <tr><td class="on">What would change this selection: only two things - a paper that owns two of these jobs at once, or a strict-Q1 rule. And if a garbage-state or variance-mixture HMM turns out to infer reliability by EM, 2B changes role from baseline to prior art - so that search runs before any claim is written.</td><td>Two legitimate reasons to change the set, stated in advance. Plus one outcome that would demote 2B: if reliability already exists inside an HMM in a published form, then 2B stops being a baseline and becomes prior art.</td><td class="say">"Two things would change the set: a paper covering two jobs, or a strict Q1 rule. And one finding would demote 2B to prior art."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "All four are load-bearing: remove P1 and there is no state space, remove 2A and there is no objective to modify, remove 2B and there is no baseline, remove P3 and there is no translation model."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Do not defend the set by listing strengths only. The slide's strength is the <b>"what it does not give us"</b> column - point at it. If you are asked "could you have chosen a better paper for this stage?", the answer is: "for alignment, yes - Model 4 has a lower error rate, but it is not an HMM and this project is assessed on HMM-based inference; that is a scope choice, not a quality claim."
+</div>
+</div>
+
+<!-- ============ SLIDE 5 ============ -->
+<div class="section">
+<p class="sno">Slide 5 of 11 &middot; 04</p>
+<h2>Method of paper 1</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To show the engine. Three questions, three exact answers. If you can explain these three, you can explain the whole acoustic half of the project.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Rabiner defines the HMM by (A, B, &pi;)</td><td>Three things define the model: A is the table of chances of moving between hidden states; B is what each state tends to sound like; &pi; is where you probably start.</td><td class="say">"A model is three things: where you start, how you move, and what each place sounds like."</td></tr>
+  <tr><td class="on">solvable on a trellis</td><td>A trellis is a grid: one column per moment in time, one row per state. All three algorithms are paths through this grid.</td><td class="say">"All three answers are computed on the same grid."</td></tr>
+  <tr><td class="on">Phase 2 is these three answers wired to a lexicon and a language model.</td><td>The paper gives the maths; the dictionary and language model turn it into word recognition.</td><td class="say">"We wire these three answers to a dictionary and a language model."</td></tr>
+</table>
+
+<h3>Question 1 - how likely is this audio?</h3>
+<div class="eq">&alpha;<sub>1</sub>(i) = &pi;<sub>i</sub> b<sub>i</sub>(x<sub>1</sub>)
+&alpha;<sub>t</sub>(j) = [ &Sigma;<sub>i</sub> &alpha;<sub>t-1</sub>(i) a<sub>ij</sub> ] b<sub>j</sub>(x<sub>t</sub>)      <span class="c">forward</span>
+P(X|&lambda;) = &Sigma;<sub>i</sub> &alpha;<sub>T</sub>(i)                  <span class="c">N&sup2;T instead of N^T paths</span></div>
+<table>
+  <tr><th style="width:24%">Symbol or line</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">&alpha;<sub>t</sub>(i)</td><td>Alpha. "The chance of being in state i at time t, having seen everything up to t." A running total, not a final answer.</td><td class="say">"Alpha is the running belief of where we are."</td></tr>
+  <tr><td class="on">&pi;<sub>i</sub> b<sub>i</sub>(x<sub>1</sub>)</td><td>Start in state i with chance &pi;<sub>i</sub>, then multiply by the chance that state i produced the first frame x<sub>1</sub>.</td><td class="say">"Start chance times first-frame chance."</td></tr>
+  <tr><td class="on">&Sigma;<sub>i</sub> &alpha;<sub>t-1</sub>(i) a<sub>ij</sub></td><td>Sum over all previous states: how likely we were in each, times the chance of moving from there to j. This is where "every possible route" is folded in without listing routes.</td><td class="say">"Add up every way of arriving here."</td></tr>
+  <tr><td class="on">b<sub>j</sub>(x<sub>t</sub>)</td><td>Emission: how likely state j is to produce the frame we just observed. With Gaussian mixtures, this is a sum of bell curves.</td><td class="say">"Times how well this state matches the sound."</td></tr>
+  <tr><td class="on">P(X|&lambda;)</td><td>The total probability of the whole observation sequence under model &lambda;. &lambda; is shorthand for the whole model (A, B, &pi;).</td><td class="say">"The total likelihood of the audio."</td></tr>
+  <tr><td class="on">N&sup2;T instead of N^T</td><td>N states, T frames. Listing every path costs N to the power T - impossible. The recursion costs N squared times T - trivial. This is the entire point of the forward algorithm.</td><td class="say">"Naively it is exponential; the recursion makes it linear in the number of frames."</td></tr>
+</table>
+
+<h3>Question 2 - which hidden path explains it best?</h3>
+<div class="eq">&delta;<sub>t</sub>(j) = max<sub>i</sub>[ &delta;<sub>t-1</sub>(i) a<sub>ij</sub> ] b<sub>j</sub>(x<sub>t</sub>)    <span class="c">Viterbi</span>
+&psi;<sub>t</sub>(j) = argmax<sub>i</sub>[ &delta;<sub>t-1</sub>(i) a<sub>ij</sub> ]  <span class="c">back-pointer</span>
+P(S*) &le; P(X): best path never exceeds the total</div>
+<table>
+  <tr><th style="width:24%">Symbol or line</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">&delta;<sub>t</sub>(j)</td><td>Delta. Like alpha, but instead of adding all routes it keeps only the best route that ends in state j at time t.</td><td class="say">"Delta is the best single route so far."</td></tr>
+  <tr><td class="on">max<sub>i</sub> instead of &Sigma;<sub>i</sub></td><td>The only mathematical difference from question 1: maximum instead of sum. Sum asks "how likely overall"; max asks "what is the best story".</td><td class="say">"Same recursion with maximum instead of sum."</td></tr>
+  <tr><td class="on">&psi;<sub>t</sub>(j)</td><td>Psi. The back-pointer: which previous state won. Without it you know the best score but not the path.</td><td class="say">"Psi remembers where we came from."</td></tr>
+  <tr><td class="on">P(S*) &le; P(X)</td><td>The best single route cannot be more probable than all routes added together. This is a test we actually run.</td><td class="say">"The best path is never more likely than the total - which is one of our unit tests."</td></tr>
+</table>
+
+<h3>Question 3 - how do we learn the parameters?</h3>
+<div class="eq">&gamma;<sub>t</sub>(i) = &alpha;<sub>t</sub>(i)&beta;<sub>t</sub>(i) / P(X)        <span class="c">E-step: posteriors</span>
+a&#770;<sub>ij</sub> = &Sigma;<sub>t</sub> &xi;<sub>t</sub>(i,j) / &Sigma;<sub>t</sub> &gamma;<sub>t</sub>(i)      <span class="c">M-step: re-estimate</span>
+<span class="c">Baum-Welch: likelihood never decreases</span></div>
+<table>
+  <tr><th style="width:24%">Symbol or line</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">&beta;<sub>t</sub>(i)</td><td>Beta: the chance of everything that comes after time t, given we are in state i now. Forward looks backwards, backward looks forwards; together they give the full picture.</td><td class="say">"Beta is the same idea looking forward in time."</td></tr>
+  <tr><td class="on">&gamma;<sub>t</sub>(i) (gamma)</td><td>The posterior probability that we were in state i at time t, given the whole audio. Effectively a soft count.</td><td class="say">"Gamma is our best guess of which state produced each frame."</td></tr>
+  <tr><td class="on">&xi;<sub>t</sub>(i,j) (xi)</td><td>The posterior probability of moving from i to j between two consecutive frames. A soft count of transitions.</td><td class="say">"Xi is a soft count of transitions."</td></tr>
+  <tr><td class="on">a&#770;<sub>ij</sub> = &Sigma; &xi; / &Sigma; &gamma;</td><td>The new transition probability: total soft transitions from i to j, divided by total soft time spent in i. This is just re-counting, but with soft counts.</td><td class="say">"Re-estimate by dividing soft counts."</td></tr>
+  <tr><td class="on">Baum-Welch: likelihood never decreases</td><td>Each round of this loop can only improve how well the model fits the training audio. It can get stuck on a local hill, but it never goes downhill.</td><td class="say">"Every iteration improves the fit, though it may stick on a local optimum."</td></tr>
+</table>
+
+<h3>The mapping card and the callout</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Hidden state: context-dependent English phone in a left-to-right word model</td><td>The hidden states are pieces of English speech sounds, and which version of a sound depends on its neighbours ("context-dependent"). Left-to-right means the model can stay or move forward, never back.</td><td class="say">"Each hidden state is a small piece of an English sound, and the model only moves forward."</td></tr>
+  <tr><td class="on">Emission: Gaussian mixture over 39-dim MFCC + deltas (GMM-HMM)</td><td>Each state describes its sound with a sum of bell curves over our 39 numbers. That combination is called a GMM-HMM.</td><td class="say">"Each state describes its sound with bell curves over our 39 numbers."</td></tr>
+  <tr><td class="on">Decoding: Viterbi over lexicon tree + bigram LM - Q2 enlarged</td><td>Question 2, but run over a much larger grid built from the dictionary (arranged as a tree so shared word beginnings are computed once) and a model of which pairs of words follow each other.</td><td class="say">"We run question 2 over a grid built from the dictionary and the language model."</td></tr>
+  <tr><td class="on">Training: Baum-Welch on transcripts, then embedded re-estimation</td><td>"Embedded" means training inside the word-level network rather than on isolated sounds - the standard refinement.</td><td class="say">"We train with Baum-Welch inside the word network."</td></tr>
+  <tr><td class="on">The knob we modify: the weight on log b<sub>j</sub>(x<sub>t</sub>) when combined with the LM</td><td>When acoustic and language scores are added together, the acoustic part is multiplied by a weight. That weight is our target.</td><td class="say">"Our whole contribution is the weight on the acoustic term."</td></tr>
+  <tr><td class="on">Deliberate scope: Gaussian mixtures, not neural posteriors</td><td>We keep the old emission model on purpose: the contribution is about inference, so changing the emission model too would confound the experiment - and mixtures run on a CPU.</td><td class="say">"We deliberately keep the old emission model so the experiment isolates inference."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "All three questions reduce to work on a trellis - which is why the HMM is the right engine, and why the only place a modification can live is the weighting inside Q2."
+</div>
+</div>
+
+<!-- ============ SLIDE 6 ============ -->
+<div class="section">
+<p class="sno">Slide 6 of 11 &middot; 05</p>
+<h2>Results of paper 1</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To answer "what were the results of paper 1?" honestly. A tutorial's result is not a benchmark score - it is an algorithm. So the slide turns the paper into a <b>correctness contract</b>: six properties our implementation must satisfy, each of which either holds or fails. The right-hand card says what we then measure on our own data.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">A tutorial's result is an algorithm that can be verified, not a score</td><td>The paper contributes exactness plus a demonstration. There is no single benchmark number that defines its contribution, so we verify the algorithm rather than chase a figure.</td><td class="say">"A tutorial's result is an algorithm - so we verify the algorithm."</td></tr>
+  <tr><td class="on">Rabiner contributes exactness plus a demonstration.</td><td>Two things: the three recursions are exact, and the framework is demonstrated on speech recognition tasks.</td><td class="say">"Exact recursions, demonstrated on speech."</td></tr>
+  <tr><td class="on">We therefore reproduce it as a correctness contract with pass criteria that either hold or fail</td><td>A contract is stronger than a claim: each line is a test that can fail loudly, so "we implemented it" becomes evidence rather than assertion.</td><td class="say">"We turn the paper into checks that can fail."</td></tr>
+  <tr><td class="on">and we quote no accuracy figure from it</td><td>A deliberate choice: no number is attributed to the paper anywhere in this work, because none has been read from a citable copy.</td><td class="say">"I do not quote an accuracy figure from it."</td></tr>
+</table>
+
+<h3>The contract card (left, blue)</h3>
+<table>
+  <tr><th style="width:22%">On the slide</th><th style="width:44%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Posterior consistency: &gamma;<sub>t</sub>(i) sums to 1 over states, every frame</td><td>At any moment the model must be in exactly one state, so the state probabilities must add to 1. If they do not, the arithmetic is broken, not the data.</td><td class="say">"At every frame, the state probabilities must sum to one."</td></tr>
+  <tr><td class="on">Forward / backward: -log P(X) agrees within 1e-6 relative</td><td>Two independent routes to the same likelihood. If they disagree beyond rounding, one of them has a bug.</td><td class="say">"Two routes to the same number must agree."</td></tr>
+  <tr><td class="on">Viterbi bound: best path probability &le; total probability</td><td>A single path can never be more probable than all paths added together. A free consistency check that catches a whole class of errors.</td><td class="say">"The best path cannot beat the total."</td></tr>
+  <tr><td class="on">EM monotonicity: log-likelihood non-decreasing every iteration</td><td>Baum-Welch guarantees improvement. A decrease is therefore a bug, not bad luck.</td><td class="say">"Every training round must improve the fit."</td></tr>
+  <tr><td class="on">Recognition sanity: decoded phone accuracy far above uniform baseline</td><td>The model must learn something real - clearly better than guessing evenly among states.</td><td class="say">"It must clearly beat guessing."</td></tr>
+  <tr><td class="on">Scale invariance: argmax path unchanged when &alpha; = 1</td><td>With no scaling applied, changing only the bookkeeping must not change the answer. This is the anchor for the modification: it fixes what must stay invariant when we introduce a per-frame weight.</td><td class="say">"With no scaling, the answer must not move - and that is our anchor."</td></tr>
+  <tr><td class="on">"We implemented Rabiner" becomes a test result, not a claim.</td><td>Six passing tests is evidence; a sentence is not.</td><td class="say">"Implementation is a test result."</td></tr>
+  <tr><td class="on">The last row fixes what must stay invariant when the weight changes - the hook for our modification.</td><td>Scale invariance tells us exactly what our change is allowed to disturb and what it must not.</td><td class="say">"That last check is the hook for our modification."</td></tr>
+  <tr><td class="on">tests/test_hmm_recursions.py (Phase 2)</td><td>Where the six checks live in the codebase. Naming the file signals the work is planned, not aspirational.</td><td class="say">"These become unit tests in Phase 2."</td></tr>
+</table>
+
+<h3>The projection card (right, green)</h3>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">What "projecting the result" means</td><td>Not "reproduce their toy examples" - carry the method onto our corpus.</td><td class="say">"Projecting means running their method on our data."</td></tr>
+  <tr><td class="on">Run the three recursions on CoVoST 2 audio, not on the paper's digits.</td><td>Our data is read sentences, not spoken digit strings; the algorithms transfer, the task does not.</td><td class="say">"Our data is sentences, not digits."</td></tr>
+  <tr><td class="on">Report phone error rate, WER and decode time at three beam widths.</td><td>Three measures and one control: how often sounds are wrong, how often words are wrong, how long decoding takes - at three search widths, because width trades accuracy for speed.</td><td class="say">"Sound errors, word errors, and time, at three search widths."</td></tr>
+  <tr><td class="on">This baseline is the denominator for every later claim.</td><td>Every improvement claimed later is measured against this baseline. Without it, no later number means anything.</td><td class="say">"Every later claim is measured against this baseline."</td></tr>
+  <tr><td class="on">Why it matters: a verified engine with a measured WER is the only thing that lets us say later whether the modification helped.</td><td>The engine must exist and be measured before the modification can be credited with anything.</td><td class="say">"Without a measured baseline, I cannot show the modification did anything."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "For paper 1, reproducing the results means six invariants that either hold or fail, plus a measured baseline every comparison is defined against."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  If asked "what accuracy did Rabiner get?", do not answer from memory and do not improvise a figure. Say: "I do not quote an accuracy figure from that paper, because the widely circulated copy is a scanned image with no text layer, so its numbers cannot be extracted reliably. What I reproduce instead is the exactness of its three recursions, as six pass/fail checks." That answer is stronger than a number, because it shows you know what the paper actually contributes.
+</div>
+</div>
+
+<!-- ============ SLIDE 7 ============ -->
+<div class="section">
+<p class="sno">Slide 7 of 11 &middot; 06</p>
+<h2>Method of papers 2A and 2B</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  Two flow charts, one per paper, so the <b>working procedure</b> is visible rather than described. Walk the left chart top to bottom while saying "this is how a decoder actually decides"; then walk the right chart, which is the same procedure with one substitution in the middle.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">The decoder's score, and the weight inside it</td><td>Two halves of one equation: the score (2A) and the weight inside it (2B).</td><td class="say">"One equation, two halves."</td></tr>
+  <tr><td class="on">Left: the objective and the search that optimises it. Right: the same objective with one factor made frame-dependent.</td><td>The left chart is the search; the right chart changes only step 3 of it.</td><td class="say">"The right chart is the left chart with one substitution."</td></tr>
+  <tr><td class="on">The two flow charts are the working procedures of the two papers, step by step.</td><td>This is the key sentence: the charts are not illustrations, they are the method.</td><td class="say">"These are the actual procedures, not cartoons."</td></tr>
+</table>
+
+<h3>2A chart - the five steps</h3>
+<table>
+  <tr><th style="width:22%">Step on the chart</th><th style="width:44%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">1 Build the network</td><td>Stack the sound models into a tree so words sharing a beginning share their computation, then attach language-model weights where words end.</td><td class="say">"Build one big graph: sounds as a tree, words and language weights on top."</td></tr>
+  <tr><td class="on">2 Extend</td><td>Every 10 ms, each surviving guess advances one state. Nothing is decided yet; everything is pushed forward.</td><td class="say">"Every tenth of a second, push every guess one step."</td></tr>
+  <tr><td class="on">3 Recombine</td><td>Two guesses that reached the same state with the same words are the same guess; keep the better score. Without this the number of guesses explodes.</td><td class="say">"Merge identical guesses - that is what keeps it computable."</td></tr>
+  <tr><td class="on">4 Prune</td><td>Drop everything far behind the leader. This is where speed is bought - and where the right answer can be lost for good.</td><td class="say">"Cross out the stragglers - fast, but risky."</td></tr>
+  <tr><td class="on">5 Back-trace</td><td>Follow the pointers back from the best final state to recover the word sequence.</td><td class="say">"Then walk backwards to read off the sentence."</td></tr>
+  <tr><td class="on">Tuning: all three constants are global, set once on development data - never on the test set</td><td>alpha, beta and gamma are chosen once, on validation data. This is the design decision our project attacks.</td><td class="say">"All three constants are fixed for the whole test set."</td></tr>
+</table>
+
+<h3>2B chart - the same procedure with one substitution</h3>
+<table>
+  <tr><th style="width:22%">Step on the chart</th><th style="width:44%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">1 Front end</td><td>The noise-removal stage produces an estimate of the clean frame <i>and</i> a spread around that estimate - the uncertainty variance.</td><td class="say">"The front end gives an estimate plus how unsure it is."</td></tr>
+  <tr><td class="on">2 Weight</td><td>That uncertainty is mapped through g: the more uncertain the frame, the smaller its weight.</td><td class="say">"More uncertainty, smaller weight."</td></tr>
+  <tr><td class="on">3 Substitute</td><td>The single change: the constant alpha is replaced by a per-frame w<sub>t</sub> on the acoustic term.</td><td class="say">"One substitution: alpha becomes w-t."</td></tr>
+  <tr><td class="on">4 Decode</td><td>Nothing else in the search changes. Same graph, same pruning, same back-trace.</td><td class="say">"The rest of the decoder is untouched."</td></tr>
+  <tr><td class="on">5 Compare</td><td>Measure word error rate against spectral subtraction plus the unscented transform - a strong baseline, not a naive one.</td><td class="say">"Then compare against a strong uncertainty-aware baseline."</td></tr>
+  <tr><td class="on">Equation line: 2A alpha log p versus 2B w<sub>t</sub> log p</td><td>The whole difference between the papers is that one symbol.</td><td class="say">"That single symbol is the entire difference."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "2A defines the dial, 2B turns the dial into a per-frame knob, and neither puts the knob inside the model - which is the whole space we intend to occupy."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Do not describe the charts as "pipelines that we invented". They are reconstructions of the two papers' procedures, and the last box of the left chart - the tuning step - is the hook for the contribution. If asked "where exactly do you change something?", point at step 3 of the right chart.
+</div>
+</div>
+
+<!-- ============ SLIDE 8 ============ -->
+<div class="section">
+<p class="sno">Slide 8 of 11 &middot; 07</p>
+<h2>Results of papers 2A and 2B</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To put their actual reported results on one table - and to label what kind of result each one is. The table's fourth column matters as much as the third: <b>2A reports no accuracy at all</b>, because it is a framework paper. Saying that openly is stronger than borrowing a number from somewhere else.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">One paper reports no number, the other reports 21 % - and the difference is the type of result</td><td>Not a failure of one paper: a framework paper contributes structure, an experimental paper contributes a measured gain. The slide labels the type so the two are not compared unfairly.</td><td class="say">"One gives structure, one gives a number - and I label which is which."</td></tr>
+  <tr><td class="on">Only what the published abstract states is quoted here.</td><td>Every value in the table can be checked in the abstract. The per-condition WER table sits behind a paywall, so it is not quoted.</td><td class="say">"Everything here is quotable from the abstract."</td></tr>
+  <tr><td class="on">2A is a framework paper and reports no recognition accuracy</td><td>Its contribution is the search and the objective, not a benchmark score.</td><td class="say">"2A reports no accuracy - it is a framework paper."</td></tr>
+  <tr><td class="on">2B reports a measured reduction, a narrowed training gap, and two engineering claims</td><td>Four results of three different kinds: one number, one direction, and two practical claims.</td><td class="say">"2B gives one number, one direction, and two engineering claims."</td></tr>
+</table>
+
+<h3>The results table, row by row</h3>
+<table>
+  <tr><th style="width:16%">Row</th><th style="width:46%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">2A / Recognition accuracy / not reported / framework paper / none</td><td>There is no accuracy figure to quote. The honest entry is "not reported", not a number borrowed from a later paper.</td><td class="say">"No accuracy is reported, so none is quoted."</td></tr>
+  <tr><td class="on">2A / Search and objective / one-pass DP beam search; recombination and pruning; acoustic + LM + word penalty / large-vocabulary systems of the era / qualitative</td><td>What the paper actually contributes, described rather than measured.</td><td class="say">"Its result is the architecture itself."</td></tr>
+  <tr><td class="on">2B / Word error rate / up to 21 % reduction (maximum) / Aurora-4, clean-condition training, versus spectral subtraction + unscented transform / measured</td><td>The headline number. "Up to" and "maximum" both matter: it is the best condition, not an average, and it is measured against a strong uncertainty-aware baseline.</td><td class="say">"Up to 21 %, best condition, against a strong baseline."</td></tr>
+  <tr><td class="on">2B / Clean vs multi-condition gap / narrowed / Aurora-4 / measured, direction only</td><td>The abstract reports the gap narrowed but gives no figure, so the table says "direction only" instead of inventing a percentage.</td><td class="say">"The clean-to-noisy gap narrowed - no figure is given."</td></tr>
+  <tr><td class="on">2B / Cost and propagation / minimal cost; propagating uncertainty through the network not required / any topology giving log-likelihood-like scores / claimed</td><td>Two engineering claims, not measurements. Labelled "claimed" so nobody mistakes them for results.</td><td class="say">"Two engineering claims: cheap, and no propagation needed."</td></tr>
+  <tr><td class="on">the per-condition WER table is behind a paywall: quoted only when read, with a page reference - never from memory</td><td>The rule that keeps the table honest. If someone later obtains the paper, the numbers enter with a citation.</td><td class="say">"When I can read the table, I will cite it with a page."</td></tr>
+</table>
+
+<h3>The three cards below</h3>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:40%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">PROJECTION - our audio is clean: spectral flatness 0.015, zero clipped clips</td><td>Spectral flatness near 0 means tonal speech rather than noise; 0.015 is very tonal. No clip was badly distorted. So the condition their method targets is mostly absent.</td><td class="say">"Our audio is clean, so there is little noise to fix."</td></tr>
+  <tr><td class="on">expect a smaller, localised effect: slow, quiet, silence-heavy segments</td><td>Their gain came from noise; ours would come from variability, so improvements should cluster in hard segments rather than appear everywhere.</td><td class="say">"Any gain should be localised, not uniform."</td></tr>
+  <tr><td class="on">We report WER by uncertainty group.</td><td>Split the test set by how uncertain each utterance is, then report error per group. A real mechanism should improve the high-uncertainty groups most.</td><td class="say">"I report error rate per uncertainty group."</td></tr>
+  <tr><td class="on">What 2B does not do</td><td>Four gaps: no posterior weight, no temporal state, no downstream propagation, and no separation between bad audio and an unlikely word.</td><td class="say">"It cannot tell bad audio from an ambiguous word."</td></tr>
+  <tr><td class="on">What we take</td><td>The mechanism, the comparison discipline, and the obligation to beat it - not merely beat a fixed weight.</td><td class="say">"We must beat it, not just beat the baseline."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "2B proves the idea works and proves it is already published - so it must be our baseline, not our contribution."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Do not upgrade "up to 21 %" into "21 %". The abstract says a maximum, in the best condition, on Aurora-4 with clean training. And never fill the empty 2A accuracy cell with a number from another paper - the empty cell is the honest content of that row.
+</div>
+</div>
+
+<!-- ============ SLIDE 9 ============ -->
+<div class="section">
+<p class="sno">Slide 9 of 11 &middot; 08</p>
+<h2>Method of paper 3</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To show that the translation stage is also a hidden Markov model - but with entirely different random variables. The comparison table is the key: it stops the examiner thinking you reused the acoustic model for translation.
+</div>
+
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Same first-order machinery, entirely different random variables.</td><td>Same algorithms (EM, Viterbi), completely different meaning: positions instead of sounds.</td><td class="say">"Same algorithms, different meaning."</td></tr>
+  <tr><td class="on">States are source positions; emissions are lexical probabilities; there is no audio anywhere in this model.</td><td>Each German word points at a position in the English sentence, and the "emission" is how likely that word pair is.</td><td class="say">"No audio here at all - only word pairs."</td></tr>
+</table>
+
+<h3>The alignment equation</h3>
+<div class="eq">P(f,a|e) = P(J|I) &middot; &Sigma;<sub>a</sub> &prod;<sub>j</sub> P(a<sub>j</sub>|a<sub>j-1</sub>,I) &middot; P(f<sub>j</sub>|e<sub>a<sub>j</sub></sub>)</div>
+<table>
+  <tr><th style="width:22%">Symbol</th><th style="width:42%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">e, f</td><td>e = English sentence (the source), f = German sentence (the target, "foreign").</td><td class="say">"e is English, f is German."</td></tr>
+  <tr><td class="on">I, J</td><td>Number of words in the English and German sentences.</td><td class="say">"I and J are the sentence lengths."</td></tr>
+  <tr><td class="on">a</td><td>The whole alignment: one arrow per German word. a<sub>j</sub> is the English position that German word j came from.</td><td class="say">"a is the set of arrows."</td></tr>
+  <tr><td class="on">P(J|I)</td><td>A length model: how long German sentences tend to be, given the English length.</td><td class="say">"A model of how long German gets."</td></tr>
+  <tr><td class="on">&Sigma;<sub>a</sub> &prod;<sub>j</sub></td><td>Sum over all possible sets of arrows, multiplying the chance of each arrow in the set. Exactly the same "sum over hidden paths" idea as in paper 1.</td><td class="say">"Sum over every possible set of arrows."</td></tr>
+  <tr><td class="on">P(a<sub>j</sub>|a<sub>j-1</sub>,I)</td><td>Transition: where this arrow points depends on where the previous arrow pointed. This is the first-order Markov assumption, reused.</td><td class="say">"Each arrow depends only on the previous arrow."</td></tr>
+  <tr><td class="on">P(f<sub>j</sub>|e<sub>a<sub>j</sub></sub>)</td><td>Emission: how likely German word f<sub>j</sub> is as a translation of the English word it points at.</td><td class="say">"How likely this German word is for that English word."</td></tr>
+</table>
+
+<h3>The jump-width line and the empty word</h3>
+<div class="eq">P(i|i',I) = c(i-i') / &Sigma;<sub>i''</sub> c(i''-i')
+<span class="c">empty word: p0 = 0.2, optimised on held-out data</span></div>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">P(i|i',I) = c(i-i') / &Sigma; c(i''-i')</td><td>Instead of a separate habit for every pair of positions, there is one weight per jump size. c is a table of weights indexed by distance; the denominator normalises so the chances sum to one.</td><td class="say">"Movement is modelled by distance, not by absolute position."</td></tr>
+  <tr><td class="on">p0 = 0.2</td><td>The chance of jumping to an "empty word" - a German word with no English source, such as an inserted article. They set it to 0.2 and say it must be tuned on held-out data.</td><td class="say">"One in five jumps may point at nothing, which handles inserted words."</td></tr>
+</table>
+
+<h3>Training and decoding</h3>
+<table>
+  <tr><th style="width:24%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">EM / Baum-Welch over alignments; the E-step is exact because the chain is first-order</td><td>The same learning loop as before, and here it is exact - no approximation needed - because each arrow depends only on the previous one.</td><td class="say">"The same EM loop, and here it is exact."</td></tr>
+  <tr><td class="on">Viterbi extraction in O(I&sup2;J) per sentence pair</td><td>Finding the best set of arrows costs roughly English length squared times German length - trivial for sentences.</td><td class="say">"Finding the best arrows is cheap per sentence."</td></tr>
+  <tr><td class="on">Symmetrisation: forward and backward alignments combined by intersection / union / refined heuristics</td><td>Train English-to-German and German-to-English, then combine: intersection keeps only links both agree on (safe), union keeps any link either proposes (complete), "refined" adds links under stated conditions.</td><td class="say">"We train both directions and combine them."</td></tr>
+  <tr><td class="on">Training schemes are model sequences, e.g. 15H5 = Model 1, 5, HMM, 5</td><td>Training runs through several simpler models first, because starting with a simple model avoids bad local optima. The digits name the models in order; H means the HMM.</td><td class="say">"We warm up through simpler models before the HMM."</td></tr>
+</table>
+
+<h3>The separation table - the most important part of this slide</h3>
+<table>
+  <tr><th style="width:18%">Row</th><th style="width:30%">Stage A (listening)</th><th style="width:26%">Stage B (translating)</th><th>Why it matters</th></tr>
+  <tr><td class="on">Hidden state</td><td>English phone</td><td>source position</td><td>Different hidden objects entirely.</td></tr>
+  <tr><td class="on">Observed</td><td>MFCC frames</td><td>German words</td><td>One is audio, the other is text.</td></tr>
+  <tr><td class="on">Emission</td><td>Gaussian mixture</td><td>lexical p(f|e)</td><td>Sound model versus word-pair model.</td></tr>
+  <tr><td class="on">Transition</td><td>phone topology</td><td>jump width</td><td>How sounds follow each other versus how far the arrow moves.</td></tr>
+  <tr><td class="on">Trained on</td><td>audio + transcript</td><td>transcript + translation</td><td>Different data, so the stages can be built and tested independently.</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Consequence: Stage B trains on text pairs only, so it can be built and evaluated separately from Stage A - which is what makes the oracle-transcript control possible.</td><td>Because translation never sees audio, we can feed it perfect English transcripts. That isolates translation errors from listening errors.</td><td class="say">"Because it never sees audio, we can test it on perfect transcripts - that is our control."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "Reusing 'HMM' for both stages is legitimate because the inference machinery is shared - and misleading unless the random variables are kept apart."
+</div>
+</div>
+
+<!-- ============ SLIDE 10 ============ -->
+<div class="section">
+<p class="sno">Slide 10 of 11 &middot; 09</p>
+<h2>Results of paper 3</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  To report their numbers precisely, then explain why we cannot use their metric - and what we report instead. This is where you show you understand what a metric does and does not mean.
+</div>
+
+<h3>The results table</h3>
+<table>
+  <tr><th style="width:16%">Column / row</th><th style="width:46%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Verbmobil German-English, AER %</td><td>Their data: German-English dialogue transcripts from the Verbmobil project. AER = alignment error rate: the percentage of links that are wrong or missing, against human annotation. Lower is better.</td><td class="say">"Alignment error rate on German-English dialogue data, lower is better."</td></tr>
+  <tr><td class="on">0.5K / 2K / 8K / 34K</td><td>Four training corpus sizes, in thousands of sentences. The point of the columns is to show what happens as data grows.</td><td class="say">"Four training sizes, from five hundred to thirty-four thousand sentences."</td></tr>
+  <tr><td class="on">Dice heuristic 28.4 / 29.2 / 29.1 / 29.0</td><td>A non-probabilistic baseline based on word co-occurrence. It barely improves with more data - a warning that heuristics hit a ceiling.</td><td class="say">"The heuristic plateaus around 29 %."</td></tr>
+  <tr><td class="on">Model 1 (15) 19.3 / 19.0 / 17.8 / 17.0</td><td>A simple word-alignment model. "(15)" is the training schedule: Model 1, then Model 5.</td><td class="say">"The simplest model reaches 17 %."</td></tr>
+  <tr><td class="on">Model 2 (1525) 27.7 / 21.0 / 15.8 / 13.5</td><td>Adds absolute position. Improves strongly with data.</td><td class="say">"Adding position helps a lot as data grows."</td></tr>
+  <tr><td class="on">HMM (15H5) 19.1 / 15.4 / 11.4 / 9.2</td><td>The model we use. Best at every corpus size except against the fertility models - and the number we quote is 9.2 % at 34K sentences.</td><td class="say">"Our model reaches 9.2 % at thirty-four thousand sentences."</td></tr>
+  <tr><td class="on">Model 4 (15H543) 17.3 / 11.7 / 9.1 / 6.5</td><td>A fertility-aware model that handles one-to-many better. It wins in their table, which is the honest reminder that the HMM is not the best possible aligner.</td><td class="say">"A fertility model does better - 6.5 % - because it handles one-to-many."</td></tr>
+</table>
+
+<h3>What we reproduce</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Train the HMM alignment on our English-German pairs and report a learning curve, not an absolute AER</td><td>We cannot compute AER without human alignments, so we show how alignment quality behaves as data grows - the shape of the curve, which is what transfers.</td><td class="say">"We report the learning curve, not an absolute error rate."</td></tr>
+  <tr><td class="on">Extrinsic quality: BLEU / chrF of Stage B on gold transcripts, kept apart from the cascade</td><td>Judge the translator by the German it produces when given perfect English - BLEU over word sequences, chrF over characters.</td><td class="say">"We judge the translator on perfect transcripts, separately from the cascade."</td></tr>
+  <tr><td class="on">Diagnostics: forward/backward agreement, source coverage, fertility</td><td>Sanity measures: do the two directions agree; how many English words got at least one link; how many links per word.</td><td class="say">"Plus alignment diagnostics, not alignment accuracy."</td></tr>
+</table>
+
+<h3>The caution card</h3>
+<table>
+  <tr><th style="width:26%">On the slide</th><th style="width:38%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">Fraser &amp; Marcu: AER is not a valid F-measure when Sure &sube; Possible</td><td>Human annotators mark "sure" links and "possible" links, and every sure link is also possible. When one set is contained in the other, the standard F-measure arithmetic is not valid - so AER does not behave like a proper accuracy.</td><td class="say">"AER is not a proper accuracy measure, and there is a paper showing why."</td></tr>
+  <tr><td class="on">Correlation of 1-AER with BLEU: r&sup2; = 0.16; Sure-only F-measure reaches 0.67-0.85</td><td>r&sup2; is the fraction of variation explained: 0.16 means alignment score explains only about a sixth of translation quality. A better variant reaches 0.67-0.85. So a good alignment score does not guarantee good translations.</td><td class="say">"Alignment score explains only about 16 % of translation quality."</td></tr>
+  <tr><td class="on">Their rule: compare aligners by an identified final task - here, translation quality</td><td>Judge the tool by what it is used for. For us: judge the aligner by the German it helps produce.</td><td class="say">"So we judge the aligner by the translation it enables."</td></tr>
+  <tr><td class="on">Our paper contains no BLEU at all - full-text search finds zero occurrences.</td><td>We checked the paper text: it reports alignment quality only. Attributing BLEU to it would be a false citation.</td><td class="say">"And the paper itself reports no BLEU - I checked."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "Paper 3 gives a method with a measured ceiling in another regime; the transferable result is the learning-curve behaviour, and the transferable rule is to judge translation quality directly."
+</div>
+
+<div class="box trap">
+  <span class="lbl">Trap to avoid</span>
+  Never say "we will achieve 9.2 %". Their number is German-to-English, dialogue domain, with gold alignments and 34,000 sentences. Ours is English-to-German, crowd-sourced read speech, no gold alignments. Say the number, then immediately say why it does not transfer.
+</div>
+</div>
+
+<!-- ============ SLIDE 11 ============ -->
+<div class="section">
+<p class="sno">Slide 11 of 11 &middot; 10</p>
+<h2>Conclusion and our proposal</h2>
+
+<div class="box why">
+  <span class="lbl">What this slide is for</span>
+  The payoff. Read the problem statement slowly - it is the sentence you will be judged on. Then the model, then the four hypotheses, then what you refuse to claim. If you are short of time, skip nothing on this slide.
+</div>
+
+<h3>The problem statement, clause by clause</h3>
+<table>
+  <tr><th style="width:30%">Clause</th><th style="width:34%">What it commits you to</th><th>Say it like this</th></tr>
+  <tr><td class="on">"Conventional HMM decoding applies one acoustic scale to every frame."</td><td>The baseline is standard practice, not a straw man.</td><td class="say">"The standard decoder uses one weight for the whole utterance."</td></tr>
+  <tr><td class="on">"Published remedies make that weight frame-dependent by importing a reliability statistic from outside the decoder"</td><td>You are positioning against real work, not against nothing.</td><td class="say">"Existing fixes import a trust score from outside."</td></tr>
+  <tr><td class="on">"either from the model's own posteriors, which is circular, or from an external noise or variance estimator, which is unvalidated"</td><td>Two failure modes, stated symmetrically. This survives every prior-art paper because it covers both families.</td><td class="say">"Either circular, or unvalidated - there is no third option today."</td></tr>
+  <tr><td class="on">"and none of them represents reliability as a state that persists over time"</td><td>The temporal claim - and it is true even of the method that smooths its weights, because smoothing is a filter, not a state.</td><td class="say">"And none gives trust any memory."</td></tr>
+  <tr><td class="on">"whether frame reliability can be carried as a latent Markov variable inside the HMM"</td><td>A "can" question, not a promise. A negative answer is allowed.</td><td class="say">"So we ask whether trust can live inside the model as a hidden state."</td></tr>
+  <tr><td class="on">"inferred jointly with the phonetic state sequence and estimated by exact EM"</td><td>Both hidden things are inferred together, and learned by the same algorithm as the sounds.</td><td class="say">"Learned together with the sounds, by EM."</td></tr>
+  <tr><td class="on">"so that the per-frame acoustic weight is a posterior rather than a tuned heuristic and the decoder's objective remains a probability"</td><td>The technical payoff: no hand tuning, and the score is still a likelihood.</td><td class="say">"The weight becomes a probability, and the objective stays a likelihood."</td></tr>
+  <tr><td class="on">"and whether any resulting recognition gain survives the cascade into English-to-German translation on CoVoST 2 en_de"</td><td>Deliberately weaker than "improves translation": we ask whether the gain survives, not whether BLEU must rise.</td><td class="say">"And whether any gain survives into translation."</td></tr>
+  <tr><td class="on">"measured against the strongest published heuristic and against a gold-transcript control"</td><td>Two comparisons fixed in advance: the best cheap competitor, and the error-free control.</td><td class="say">"Against the strongest shortcut, and against perfect transcripts."</td></tr>
+</table>
+
+<h3>The model box</h3>
+<div class="eq">P(x<sub>t</sub>|s<sub>t</sub>) = &Sigma;<sub>r</sub> P(r<sub>t</sub>|r<sub>t-1</sub>) P(x<sub>t</sub>|s<sub>t</sub>,r<sub>t</sub>)
+r = reliable  : N(mu<sub>s</sub>, &Sigma;<sub>s</sub>)
+r = unreliable: N(mu<sub>s</sub>, &kappa;&Sigma;<sub>s</sub>), &kappa; &gt; 1
+w<sub>t</sub> = P(r<sub>t</sub>=reliable | X)   derived, not tuned</div>
+<table>
+  <tr><th style="width:22%">Symbol</th><th style="width:42%">What it means</th><th>Say it like this</th></tr>
+  <tr><td class="on">s<sub>t</sub></td><td>The phone state at frame t - what is being said.</td><td class="say">"s-t is which sound."</td></tr>
+  <tr><td class="on">r<sub>t</sub></td><td>The reliability state at frame t - whether the audio can be believed.</td><td class="say">"r-t is whether to believe it."</td></tr>
+  <tr><td class="on">&Sigma;<sub>r</sub> P(r<sub>t</sub>|r<sub>t-1</sub>) ...</td><td>Sum over the two reliability values, weighted by how likely reliability is to persist from the previous frame.</td><td class="say">"Sum over both possibilities, weighted by how sticky trust is."</td></tr>
+  <tr><td class="on">N(mu<sub>s</sub>, &Sigma;<sub>s</sub>)</td><td>A bell curve with mean mu<sub>s</sub> and covariance &Sigma;<sub>s</sub> - the normal emission for a trusted frame.</td><td class="say">"A normal bell curve for a trusted frame."</td></tr>
+  <tr><td class="on">&kappa;&Sigma;<sub>s</sub>, &kappa; &gt; 1</td><td>Kappa inflates the covariance: the same mean but a wider bell curve, so a mismatched observation is penalised less. That is what "unreliable" means mathematically.</td><td class="say">"Kappa widens the bell curve, so bad audio is punished less."</td></tr>
+  <tr><td class="on">w<sub>t</sub> = P(r<sub>t</sub>=reliable | X)</td><td>The posterior probability that this frame is trustworthy, given all the audio. This is the weight - computed, not chosen.</td><td class="say">"w-t is the probability the frame is trustworthy - computed, not chosen."</td></tr>
+</table>
+
+<h3>The four hypotheses</h3>
+<table>
+  <tr><th style="width:8%">#</th><th style="width:44%">What it says</th><th>What would prove it wrong</th></tr>
+  <tr><td class="on">H1</td><td>Lower word error rate than a fixed weight, with a confidence interval clustered by speaker over three seeds.</td><td>The interval includes zero.</td></tr>
+  <tr><td class="on">H2</td><td>Beats the published heuristics, including the <b>smoothed</b> entropy ramp.</td><td>A tie with the smoothed ramp - declared a negative result in advance.</td></tr>
+  <tr><td class="on">H3</td><td>Reliability is temporally coherent: high self-transition, autocorrelated weights, recovery of injected corruption.</td><td>Weights look like independent noise; self-transition near chance.</td></tr>
+  <tr><td class="on">H4</td><td>Any gain survives into BLEU / chrF against a gold-transcript control.</td><td>Translation quality does not move beyond the random spread.</td></tr>
+</table>
+
+<h3>What we will not write</h3>
+<table>
+  <tr><th style="width:30%">On the slide</th><th style="width:34%">Why it is forbidden</th><th>Say it like this</th></tr>
+  <tr><td class="on">First to use entropy, uncertainty or reliability in HMM decoding</td><td>All three are published, from 2002 onwards.</td><td class="say">"All of those are published - I am not first at any of them."</td></tr>
+  <tr><td class="on">Noise robustness on this corpus</td><td>The audio is clean, so the claim would be false.</td><td class="say">"I cannot claim noise robustness on clean audio."</td></tr>
+  <tr><td class="on">An AER on CoVoST 2</td><td>There are no human alignments, so the metric cannot be computed.</td><td class="say">"There is no AER to report - no gold alignments exist."</td></tr>
+  <tr><td class="on">That any selected paper used our dataset</td><td>None did; this is a transfer study.</td><td class="say">"None of the four papers used this corpus."</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">Takeaway</span>
+  "The defensible novelty is model-level, not knob-level: reliability as a latent state, learned by EM, whose posterior is the weight - and it is claimed only for the narrow form that survived three rounds of prior art."
+</div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="section">
+<p class="sno">Part C</p>
+<h2>Dictionary of every symbol on the slides</h2>
+<p>If a symbol appears on a slide, it is here. Learn the plain-English column, not the formal one.</p>
+
+<table>
+  <tr><th style="width:14%">Symbol</th><th style="width:20%">Name</th><th>Plain meaning</th></tr>
+  <tr><td class="on">&alpha;</td><td>alpha</td><td>Acoustic scale: how much to trust what was heard. Also used for the forward variable &alpha;<sub>t</sub>(i) - context tells you which.</td></tr>
+  <tr><td class="on">&beta;</td><td>beta</td><td>Language-model weight. Also the backward variable &beta;<sub>t</sub>(i): the chance of everything after time t.</td></tr>
+  <tr><td class="on">&gamma;</td><td>gamma</td><td>Word insertion penalty. Also &gamma;<sub>t</sub>(i): the posterior probability of being in state i at time t.</td></tr>
+  <tr><td class="on">&delta;<sub>t</sub>(j)</td><td>delta</td><td>Viterbi variable: the best score of any path ending in state j at time t.</td></tr>
+  <tr><td class="on">&psi;<sub>t</sub>(j)</td><td>psi</td><td>Back-pointer: which state won at the previous step, used to retrace the best path.</td></tr>
+  <tr><td class="on">&xi;<sub>t</sub>(i,j)</td><td>xi</td><td>Posterior probability of moving from state i to j at time t - a soft transition count.</td></tr>
+  <tr><td class="on">&pi;</td><td>pi</td><td>Initial state distribution: where the model probably starts.</td></tr>
+  <tr><td class="on">&lambda;</td><td>lambda</td><td>Shorthand for the whole model, i.e. (A, B, &pi;).</td></tr>
+  <tr><td class="on">&Sigma;</td><td>sigma (capital)</td><td>Sum over. "Add up all the cases."</td></tr>
+  <tr><td class="on">&prod;</td><td>product (capital pi)</td><td>Multiply over. "Multiply all the cases together."</td></tr>
+  <tr><td class="on">a<sub>ij</sub></td><td>transition probability</td><td>Chance of moving from state i to state j.</td></tr>
+  <tr><td class="on">b<sub>j</sub>(x<sub>t</sub>)</td><td>emission probability</td><td>Chance that state j produced observation x<sub>t</sub>.</td></tr>
+  <tr><td class="on">x<sub>t</sub>, X</td><td>observation(s)</td><td>The 39 numbers for frame t; X is the whole sequence.</td></tr>
+  <tr><td class="on">s<sub>t</sub>, S</td><td>hidden state(s)</td><td>The phone state at frame t; S is the whole hidden path.</td></tr>
+  <tr><td class="on">r<sub>t</sub>, R</td><td>reliability state(s)</td><td>Our added hidden variable: is this frame trustworthy?</td></tr>
+  <tr><td class="on">w<sub>t</sub></td><td>weight</td><td>Per-frame acoustic weight. In our model, the posterior probability of reliability.</td></tr>
+  <tr><td class="on">W, W&#770;</td><td>word sequence, estimate</td><td>The words, and our best guess at them.</td></tr>
+  <tr><td class="on">N, T</td><td>states, frames</td><td>How many hidden states; how many frames.</td></tr>
+  <tr><td class="on">I, J</td><td>source/target length</td><td>Words in the English and German sentences.</td></tr>
+  <tr><td class="on">a<sub>j</sub></td><td>alignment</td><td>Which English position German word j came from.</td></tr>
+  <tr><td class="on">c(i-i')</td><td>jump weight</td><td>Weight of moving distance (i - i'), used so position does not matter.</td></tr>
+  <tr><td class="on">p<sub>0</sub></td><td>empty-word probability</td><td>Chance of an arrow pointing at nothing; 0.2 in their experiments.</td></tr>
+  <tr><td class="on">&kappa;</td><td>kappa</td><td>Variance inflation factor for unreliable frames; greater than 1.</td></tr>
+  <tr><td class="on">mu<sub>s</sub>, &Sigma;<sub>s</sub></td><td>mean, covariance</td><td>Centre of a state's bell curve, and how wide it is.</td></tr>
+  <tr><td class="on">N(&middot;)</td><td>normal / Gaussian</td><td>The bell-curve distribution.</td></tr>
+  <tr><td class="on">O(I&sup2;J), O(N&sup2;T)</td><td>complexity</td><td>The cost of an algorithm: roughly I&sup2;J operations, etc.</td></tr>
+  <tr><td class="on">H, log N</td><td>entropy, normaliser</td><td>H measures how spread out a distribution is; dividing by log N puts it on a 0-1 scale.</td></tr>
+  <tr><td class="on">r&sup2;</td><td>coefficient</td><td>How much of the variation in one measure is explained by another. 0.16 = 16 %.</td></tr>
+  <tr><td class="on">P(X|W)</td><td>likelihood</td><td>Chance of the audio given the words.</td></tr>
+  <tr><td class="on">P(W)</td><td>prior</td><td>Chance of the word sequence, from the language model.</td></tr>
+  <tr><td class="on">|W|</td><td>length</td><td>Number of words in W.</td></tr>
+</table>
+
+<h3>Units and abbreviations</h3>
+<table>
+  <tr><th style="width:14%">Term</th><th>Meaning</th></tr>
+  <tr><td class="on">Hz / kHz</td><td>Hertz: cycles per second. 16 kHz = 16,000 samples per second.</td></tr>
+  <tr><td class="on">kbps</td><td>Kilobits per second: the audio file's data rate. 64 kbps is a speech-quality MP3.</td></tr>
+  <tr><td class="on">dBFS</td><td>Decibels relative to full scale - a loudness number where 0 is the maximum and quieter is negative.</td></tr>
+  <tr><td class="on">ms</td><td>Milliseconds: thousandths of a second. 25 ms window, 10 ms hop.</td></tr>
+  <tr><td class="on">WER / AER / BLEU / chrF</td><td>Word error rate, alignment error rate, and two translation scores. Only WER and AER are error rates (lower better); BLEU and chrF are quality scores (higher better).</td></tr>
+  <tr><td class="on">Q1 / Q2</td><td>Journal quartile: top 25 % and 25-50 % of a field by the SCImago rank indicator.</td></tr>
+  <tr><td class="on">SJR</td><td>The journal-rank score that the quartile is computed from.</td></tr>
+  <tr><td class="on">DOI</td><td>Permanent identifier for a publication.</td></tr>
+  <tr><td class="on">EM</td><td>Expectation-Maximisation: the guess-count-improve loop.</td></tr>
+  <tr><td class="on">MFCC / CMVN / GMM / HMM / LM</td><td>Feature coefficients / per-recording level normalisation / Gaussian mixture model / hidden Markov model / language model.</td></tr>
+</table>
+</div>
+
+<!-- ============ D ============ -->
+<div class="section">
+<p class="sno">Part D</p>
+<h2>Every number on the slides, and where it comes from</h2>
+<p>Memorise the pattern, not the digits: almost every number is either a <b>count</b> from our files, a <b>duration</b> computed from the audio, a <b>rate</b> computed from text, or a <b>published result</b>. If you can say which of those four it is, you can survive a follow-up.</p>
+
+<table>
+  <tr><th style="width:20%">Number</th><th style="width:14%">Value</th><th style="width:16%">Kind</th><th>Origin and what to say if asked</th></tr>
+  <tr><td class="on">utterances</td><td class="n">320,492</td><td>count</td><td>Rows in the dataset. 320,475 have audio; 320,489 have usable text on both sides.</td></tr>
+  <tr><td class="on">train / val / test</td><td class="n">289,430 / 15,531 / 15,531</td><td>count</td><td>Official CoVoST 2 en_de split sizes; our count matches exactly.</td></tr>
+  <tr><td class="on">audio hours</td><td class="n">430.1 / 26.1 / 24.7</td><td>duration</td><td>Computed by reading every clip's header. Total 480.9 h.</td></tr>
+  <tr><td class="on">mean clip</td><td class="n">5.35 / 6.06 / 5.72 s</td><td>duration</td><td>Exact, all utterances.</td></tr>
+  <tr><td class="on">speakers</td><td class="n">10,049 / 4,373 / 9,472</td><td>count</td><td>Distinct speaker tags. Zero overlap across splits.</td></tr>
+  <tr><td class="on">sentences per speaker</td><td class="n">28.8 / 3.6 / 1.6</td><td>ratio</td><td>Mean. Test is deliberately many-speakers-few-sentences.</td></tr>
+  <tr><td class="on">largest speaker</td><td class="n">6,577</td><td>count</td><td>2.3 % of train; why we cluster confidence intervals by speaker.</td></tr>
+  <tr><td class="on">single-utterance test speakers</td><td class="n">52 %</td><td>ratio</td><td>Over half the test speakers appear exactly once.</td></tr>
+  <tr><td class="on">lexicon OOV</td><td class="n">3.2 %</td><td>rate</td><td>Running tokens missing from CMUdict. Mostly British spellings and neologisms.</td></tr>
+  <tr><td class="on">level shift</td><td class="n">2.6 dB</td><td>measurement</td><td>Median level difference between test and train; drives the CMVN decision.</td></tr>
+  <tr><td class="on">speaking-rate shift</td><td class="n">12 %</td><td>ratio</td><td>Test is slower (1.63 vs 1.84 words per second).</td></tr>
+  <tr><td class="on">non-speech frames</td><td class="n">~30 %</td><td>ratio</td><td>Median active-speech fraction is 0.66-0.70.</td></tr>
+  <tr><td class="on">spectral flatness</td><td class="n">0.015</td><td>measurement</td><td>Near 0 means tonal speech, not noise. This is the number that proves the corpus is clean.</td></tr>
+  <tr><td class="on">clipped clips</td><td class="n">0</td><td>count</td><td>No clip had more than 1 % of samples clipped.</td></tr>
+  <tr><td class="on">bitrate</td><td class="n">64 kbps</td><td>format</td><td>MP3 data rate; mono, 48 kHz stored.</td></tr>
+  <tr><td class="on">baseline BLEU</td><td class="n">29.0 vs 18.3</td><td>published</td><td>Wang, Wu &amp; Pino, Interspeech 2021: translation on gold vs recognised transcripts.</td></tr>
+  <tr><td class="on">Novoa WER reduction</td><td class="n">up to 21 %</td><td>published</td><td>Their abstract; Aurora-4; their best condition.</td></tr>
+  <tr><td class="on">Och &amp; Ney AER</td><td class="n">9.2 %</td><td>published</td><td>Their Table 4, HMM at 34K sentences.</td></tr>
+  <tr><td class="on">1-AER vs BLEU correlation</td><td class="n">r&sup2; = 0.16</td><td>published</td><td>Fraser &amp; Marcu 2007.</td></tr>
+  <tr><td class="on">SJR values</td><td class="n">5.561 / 2.096 / 0.702 / 1.837</td><td>derived</td><td>Proceedings of the IEEE, IEEE Signal Processing Magazine, Computer Speech &amp; Language, Computational Linguistics - from the SCImago panel.</td></tr>
+</table>
+</div>
+
+<!-- ============ E ============ -->
+<div class="section">
+<p class="sno">Part E</p>
+<h2>Twelve examiner questions, answered</h2>
+
+<div class="qa"><div class="q">1. Why two models?</div><div class="a">So errors are separable. A cascade lets us score the translator on perfect transcripts and on our transcripts, so a bad German sentence can be attributed to listening or translation. One model would hide that.</div></div>
+<div class="qa"><div class="q">2. Why an HMM in 2026?</div><div class="a">The emission model changed - Gaussian mixtures to neural networks - but the sequence model and the decoder did not. The quantity we modify, the acoustic-versus-language weight inside a Viterbi search, is still a design decision. We keep the old emission model on purpose so the experiment isolates inference.</div></div>
+<div class="qa"><div class="q">3. Where is the probability?</div><div class="a">Twice. Phase 2: hidden phone states, transition and emission distributions, posteriors by forward-backward, best path by Viterbi. Phase 3: hidden alignments, first-order chain, lexical emissions, estimated by EM. Phase 1 has none.</div></div>
+<div class="qa"><div class="q">4. What exactly is new?</div><div class="a">Reliability as a latent Markov state inside the HMM, inferred jointly with the phone sequence and estimated by EM, so the per-frame weight is a posterior rather than a supplied or tuned function - and that estimate is carried into alignment.</div></div>
+<div class="qa"><div class="q">5. Isn't this already published?</div><div class="a">Parts of it are, and I list seven: reliability masks (2001), posterior-weighted likelihoods (2006), per-frame reliability weights in Viterbi (2006), entropy-driven frame weights (2002), per-frame uncertainty weighting (2018), entropy-set acoustic-versus-LM weights (2022), uncertainty-derived fusion (2009). None makes reliability a state with estimated transition probabilities trained by EM.</div></div>
+<div class="qa"><div class="q">6. Why would a per-frame weight help?</div><div class="a">Evidence quality genuinely varies - quiet frames, clipped onsets, distant speakers - and a global weight forces the decoder to trust all of it equally. Down-weighting weak evidence lets the language model resolve what the acoustics cannot.</div></div>
+<div class="qa"><div class="q">7. Won't it just call everything unreliable?</div><div class="a">That is the degenerate solution and we test for it explicitly: if the self-transition saturates and the prior collapses, the model is vacuous and we report that as failure. The two components must be separated by the data, using a variance-inflation factor greater than one.</div></div>
+<div class="qa"><div class="q">8. How do you evaluate translation with no gold alignments?</div><div class="a">Extrinsically: BLEU and chrF of the German produced, plus diagnostics such as forward/backward agreement and coverage. AER is not computable on CoVoST 2, so we do not report one.</div></div>
+<div class="qa"><div class="q">9. What if it fails?</div><div class="a">Then we report that a latent reliability state does not beat a smoothed entropy ramp on clean read speech. That is a real result, which is why the ablation grid and decision rules were fixed before running.</div></div>
+<div class="qa"><div class="q">10. Why one Q2 paper?</div><div class="a">Because it is the only journal paper that already implements our mechanism, and hiding the closest prior art is worse than citing it. The strict-Q1 substitute is 2A, which covers the same stage; the trade-off is stated on the slide.</div></div>
+<div class="qa"><div class="q">11. How do you know your dataset numbers are right?</div><div class="a">Twenty-four integrity checks: row counts against the official split sizes, shard byte sizes, schema, audio decode, UTF-8 text, zero clip-id and speaker overlap. The exact 430.1-hour training duration independently matches the published corpus figure.</div></div>
+<div class="qa"><div class="q">12. What is the single biggest risk?</div><div class="a">That a garbage-state or variance-mixture HMM already infers reliability by EM, which would reduce our claim to an inference study. That search is open and will be completed before any novelty sentence is written.</div></div>
+</div>
+
+<!-- ============ F ============ -->
+<div class="section">
+<p class="sno">Part F</p>
+<h2>Timing plan for a 15-minute talk</h2>
+<table>
+  <tr><th style="width:12%">Time</th><th style="width:20%">Slide</th><th>What you must land</th></tr>
+  <tr><td class="n">0:00-0:40</td><td>Cover</td><td>Two models; data measured; claim narrowed.</td></tr>
+  <tr><td class="n">0:40-3:00</td><td>01 Problem</td><td>The pipeline, the three facts, and "one constant cannot fit all frames".</td></tr>
+  <tr><td class="n">3:00-4:30</td><td>02 Papers</td><td>Four papers, four jobs, three Q1. Do not read titles.</td></tr>
+  <tr><td class="n">4:30-7:00</td><td>03 Justification</td><td>The necessity matrix: what each paper gives, and what it does not. Point at the last column - that is what makes it an argument.</td></tr>
+  <tr><td class="n">7:00-8:30</td><td>04 P1 method</td><td>Three questions; maximum versus sum.</td></tr>
+  <tr><td class="n">8:30-9:15</td><td>05 P1 results</td><td>The published digit error rates, then the six invariants we must satisfy.</td></tr>
+  <tr><td class="n">9:15-10:45</td><td>06 P2 method</td><td>One equation, two halves; the three defects.</td></tr>
+  <tr><td class="n">10:45-11:45</td><td>07 P2 results</td><td>21 % exists; our corpus is clean; expect less.</td></tr>
+  <tr><td class="n">11:45-13:00</td><td>08 P3 method</td><td>Second HMM; the separation table.</td></tr>
+  <tr><td class="n">13:00-13:45</td><td>09 P3 results</td><td>9.2 %, and why it does not transfer.</td></tr>
+  <tr><td class="n">13:45-15:00</td><td>10 Conclusion</td><td>Problem statement, model, four hypotheses, what you refuse to claim.</td></tr>
+</table>
+
+<div class="box say">
+  <span class="lbl">If you are cut to 8 minutes</span>
+  Keep: cover (30 s), problem (90 s), prior-art wall (90 s), one equation with 2A versus 2B (90 s), our model with the four hypotheses (120 s), and one sentence on what you refuse to claim (30 s). Drop the results tables - say the two numbers, 21 % and 9.2 %, in one sentence each.
+</div>
+
+<div class="box say">
+  <span class="lbl">Closing line - memorise this one</span>
+  "The mechanism is published; the model is not. We make reliability a hidden state learned by EM, so the weight is a probability rather than a dial - and if it does not beat the cheapest published heuristic, we will say so."
+</div>
+</div>
+
+</body>
+</html>

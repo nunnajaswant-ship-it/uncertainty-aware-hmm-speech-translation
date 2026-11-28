@@ -1,0 +1,39 @@
+{
+  "split": "validation",
+  "tag": "smallvocab",
+  "n": 3,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": -6.0,
+    "beam": 200,
+    "model": "data/processed/model"
+  },
+  "wer": 0.8571428571428571,
+  "sub": 11,
+  "del": 0,
+  "ins": 1,
+  "n_ref": 14,
+  "oov_token_rate": 0.0,
+  "wall_seconds": 0.4,
+  "utterances": [
+    {
+      "id": "common_voice_en_100539",
+      "client_id": "d94f70ea7107f90e253d8ce9ca0a92532a13b148d0f1d2814549767514c272828410d756237fc1ee058753c732a992e9c23d1f87b9fd73ab848360a1197ef7b7",
+      "ref": "and so will you",
+      "hyp": "as so when you would"
+    },
+    {
+      "id": "common_voice_en_505400",
+      "client_id": "e26aa11711621561ae96c6f4971b98f839a70971d08920ac3da23313f2e04f38d84ed636ee0cadf62a88c5a52c719537ba266dd5f17dc55b51ac45d1bdf16011",
+      "ref": "if only we could see it",
+      "hyp": "is four good see up at"
+    },
+    {
+      "id": "common_voice_en_619944",
+      "client_id": "ed592ccb3e017291eac37fd31296f1f1d1b1cb5d872c9d3f87f2083049a91bb3a7e46bbe399b97ad7fd8fc076f71ec8836b8505ebff0a0080bb308c7d6d3907c",
+      "ref": "what is it about",
+      "hyp": "he was a about"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "dataset": "CoVoST 2 en_de",
+  "splits": {
+    "train": {
+      "utterances_scored": 289429,
+      "degenerate_skipped": 1,
+      "empty_audio_in_sample": 0,
+      "unique_speakers": 10049,
+      "unique_clip_ids": 289429,
+      "duration_sample_n": 1,
+      "duration_source": "exact cache",
+      "duration_seconds": {
+        "utterances": 289413,
+        "hours": 430.13,
+        "mean_s": 5.35,
+        "median_s": 5.226,
+        "p05_s": 2.91,
+        "p95_s": 8.286,
+        "p99_s": 9.582,
+        "min_s": 1.004,
+        "max_s": 24.676,
+        "total_under_1s": 0,
+        "total_under_2s": 967
+      },
+      "estimated_hours": 430.13,
+      "en_tokens": 2862109,
+      "de_tokens": 3065387,
+      "en_types": 115234,
+      "de_types": 187791,
+      "en_tokens_per_utt": {
+        "p5": 5.0,
+        "p25": 8.0,
+        "p50": 10.0,
+        "p75": 12.0,
+        "p95": 14.0,
+        "p99": 15.0,
+        "mean": 9.889,
+        "min": 1.0,
+        "max": 40.0
+      },
+      "de_tokens_per_utt": {
+        "p5": 5.0,
+        "p25": 8.0,
+        "p50": 11.0,
+        "p75": 13.0,
+        "p95": 17.0,
+        "p99": 19.0,
+        "mean": 10.591,
+        "min": 1.0,
+        "max": 53.0
+      },
+      "de_en_length_ratio": {
+        "p5": 0.778,
+        "p25": 1.0,
+        "p50": 1.071,
+        "p75": 1.2,
+        "p95": 1.429,
+        "p99": 1.667,
+        "mean": 1.078,
+        "min": 0.1,
+        "max": 6.625
+      },
+      "type_token_ratio_en": 0.0403,
+      "repeated_prompts": 19192,
+      "repeated_prompt_instances": 56689,
+      "lexicon_oov_types": 60176,
+      "lexicon_oov_type_rate": 0.5222,
+      "lexicon_oov_token_rate": 0.0323,
+      "top_repeated_prompts": [
+        [
+          "on our way to san francisco we were listening to reggae music and smoking weed",
+          20
+        ],
+        [
+          "please postman",
+          19
+        ],
+        [
+          "the same noise",
+          19
+        ],
+        [
+          "the usa and many other countries of the world have their independence day in july",
+          18
+        ],
+        [
+          "what good would that do",
+          17
+        ]
+      ]
+    },
+    "validation": {
+      "utterances_scored": 15531,
+      "degenerate_skipped": 0,
+      "empty_audio_in_sample": 0,
+      "unique_speakers": 4373,
+      "unique_clip_ids": 15531,
+      "duration_sample_n": 1,
+      "duration_source": "exact cache",
+      "duration_seconds": {
+        "utterances": 15531,
+        "hours": 26.13,
+        "mean_s": 6.056,
+        "median_s": 5.982,
+        "p05_s": 3.342,
+        "p95_s": 9.148,
+        "p99_s": 10.182,
+        "min_s": 1.54,
+        "max_s": 30.268,
+        "total_under_1s": 0,
+        "total_under_2s": 25
+      },
+      "estimated_hours": 26.13,
+      "en_tokens": 154467,
+      "de_tokens": 165884,
+      "en_types": 23211,
+      "de_types": 31251,
+      "en_tokens_per_utt": {
+        "p5": 5.0,
+        "p25": 8.0,
+        "p50": 10.0,
+        "p75": 12.0,
+        "p95": 14.0,
+        "p99": 15.0,
+        "mean": 9.946,
+        "min": 1.0,
+        "max": 32.0
+      },
+      "de_tokens_per_utt": {
+        "p5": 5.0,
+        "p25": 8.0,
+        "p50": 11.0,
+        "p75": 13.0,
+        "p95": 17.0,
+        "p99": 19.0,
+        "mean": 10.681,
+        "min": 1.0,
+        "max": 36.0
+      },
+      "de_en_length_ratio": {
+        "p5": 0.778,
+        "p25": 1.0,
+        "p50": 1.071,
+        "p75": 1.2,
+        "p95": 1.444,
+        "p99": 1.7,
+        "mean": 1.08,
+        "min": 0.143,
+        "max": 3.2
+      },
+      "type_token_ratio_en": 0.1503,
+      "repeated_prompts": 9,
+      "repeated_prompt_instances": 9,
+      "lexicon_oov_types": 4975,
+      "lexicon_oov_type_rate": 0.2143,
+      "lexicon_oov_token_rate": 0.0346,
+      "top_repeated_prompts": [
+        [
+          "a burnt child dreads the fire",
+          1
+        ],
+        [
+          "on pain of death",
+          1
+        ],
+        [
+          "it changes color when you say the words blue sponge",
+          1
+        ],
+        [
+          "where god has his church the devil will have his chapel",
+          1
+        ],
+        [
+          "little things please little minds",
+          1
+        ]
+      ]
+    },
+    "test": {
+      "utterances_scored": 15529,
+      "degenerate_skipped": 2,
+      "empty_audio_in_sample": 0,
+      "unique_speakers": 9470,
+      "unique_clip_ids": 15529,
+      "duration_sample_n": 1,
+      "duration_source": "exact cache",
+      "duration_seconds": {
+        "utterances": 15531,
+        "hours": 24.68,
+        "mean_s": 5.72,
+        "median_s": 5.43,
+        "p05_s": 2.788,
+        "p95_s": 9.27,
+        "p99_s": 11.308,
+        "min_s": 1.11,
+        "max_s": 142.54,
+        "total_under_1s": 0,
+        "total_under_2s": 90
+      },
+      "estimated_hours": 24.68,
+      "en_tokens": 142132,
+      "de_tokens": 152245,
+      "en_types": 18489,
+      "de_types": 25174,
+      "en_tokens_per_utt": {
+        "p5": 4.0,
+        "p25": 6.0,
+        "p50": 9.0,
+        "p75": 12.0,
+        "p95": 15.0,
+        "p99": 18.0,
+        "mean": 9.153,
+        "min": 1.0,
+        "max": 35.0
+      },
+      "de_tokens_per_utt": {
+        "p5": 4.0,
+        "p25": 7.0,
+        "p50": 9.0,
+        "p75": 12.0,
+        "p95": 17.0,
+        "p99": 20.0,
+        "mean": 9.804,
+        "min": 1.0,
+        "max": 39.0
+      },
+      "de_en_length_ratio": {
+        "p5": 0.75,
+        "p25": 1.0,
+        "p50": 1.056,
+        "p75": 1.2,
+        "p95": 1.5,
+        "p99": 1.75,
+        "mean": 1.085,
+        "min": 0.067,
+        "max": 2.75
+      },
+      "type_token_ratio_en": 0.1301,
+      "repeated_prompts": 97,
+      "repeated_prompt_instances": 98,
+      "lexicon_oov_types": 2808,
+      "lexicon_oov_type_rate": 0.1519,
+      "lexicon_oov_token_rate": 0.0218,
+      "top_repeated_prompts": [
+        [
+          "i beg your pardon",
+          2
+        ],
+        [
+          "waste not want not",
+          1
+        ],
+        [
+          "out of sight out of mind",
+          1
+        ],
+        [
+          "grow angry slowly there's plenty of time",
+          1
+        ],
+        [
+          "four hundred and fifty dollars",
+          1
+        ]
+      ]
+    }
+  },
+  "prompt_reuse_across_splits": {
+    "train_vs_validation": {
+      "shared_prompt_types": 74,
+      "pct_of_smaller_split": 0.48
+    },
+    "test_vs_train": {
+      "shared_prompt_types": 174,
+      "pct_of_smaller_split": 1.13
+    },
+    "test_vs_validation": {
+      "shared_prompt_types": 64,
+      "pct_of_smaller_split": 0.41
+    }
+  },
+  "vocab_coverage": {
+    "train_covers_validation": {
+      "oov_types": 4117,
+      "oov_type_rate": 0.1774,
+      "examples": [
+        "aavakaaya",
+        "abakan",
+        "abarrach",
+        "abbreviate",
+        "abd",
+        "abdurrahman",
+        "abelisaurids",
+        "abendroth",
+        "abgar's",
+        "abhishek",
+        "abhorrence",
+        "abhorrent",
+        "abietate",
+        "aborn",
+        "abounded"
+      ]
+    },
+    "train_covers_test": {
+      "oov_types": 2455,
+      "oov_type_rate": 0.1328,
+      "examples": [
+        "aarre",
+        "abashwilli",
+        "abdin",
+        "abduh's",
+        "aberchalder",
+        "ablution",
+        "abraded",
+        "abramovich",
+        "absorbent",
+        "abutbul",
+        "accio",
+        "account's",
+        "aci",
+        "acqua",
+        "acrobalance"
+      ]
+    }
+  },
+  "derived": {
+    "total_utterances_scored": 320489,
+    "estimated_total_audio_hours": 480.9,
+    "mfcc39_frames_total": 173132676,
+    "mfcc39_float16_GB": 13.5,
+    "mfcc39_float32_GB": 27.01,
+    "phonetic_hmm_input_note": "100 frames/s, 39 dims, 16 kHz resampled from 48 kHz MP3"
+  }
+}

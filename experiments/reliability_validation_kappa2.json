@@ -1,0 +1,526 @@
+{
+  "split": "validation",
+  "n": 60,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": -6.0,
+    "beam": 200,
+    "w_min": 0.2,
+    "ramp_gamma": 1.0,
+    "kappa": 2.0
+  },
+  "variants": {
+    "fixed": {
+      "wer": 1.2773851590106007,
+      "sub": 524,
+      "del": 11,
+      "ins": 188,
+      "mean_weight": 1.0
+    },
+    "entropy": {
+      "wer": 1.2314487632508835,
+      "sub": 523,
+      "del": 12,
+      "ins": 162,
+      "mean_weight": 0.8706
+    },
+    "smoothed": {
+      "wer": 1.2031802120141342,
+      "sub": 518,
+      "del": 19,
+      "ins": 144,
+      "mean_weight": 0.8709
+    },
+    "ra-hmm": {
+      "wer": 1.2526501766784452,
+      "sub": 517,
+      "del": 19,
+      "ins": 173,
+      "mean_weight": 0.8724
+    }
+  },
+  "wall_seconds": 527.9,
+  "utterances": [
+    {
+      "id": "common_voice_en_18540003",
+      "ref": "when water is scarce avoid wasting it",
+      "fixed": "half wing large does hours house always say days fifty era",
+      "entropy": "half wing large does hours house always say days fifty era",
+      "smoothed": "half wing large does hours house always gay days fifty at",
+      "ra-hmm": "half with large does hours house always say days foot"
+    },
+    {
+      "id": "common_voice_en_18540005",
+      "ref": "you will drive with her to her door",
+      "fixed": "sum each air views half had show his at",
+      "entropy": "soon each air views half had show he san",
+      "smoothed": "soon each air views half have old film",
+      "ra-hmm": "simply chair views half had show he"
+    },
+    {
+      "id": "common_voice_en_18540006",
+      "ref": "celia shrank back shivering",
+      "fixed": "how hit c shall buy on she earth the",
+      "entropy": "how hot c shall buy on she earth the",
+      "smoothed": "how hit c shall buy on she earth the",
+      "ra-hmm": "how huge c shall back she earth a"
+    },
+    {
+      "id": "common_voice_en_65557",
+      "ref": "have you got a ring",
+      "fixed": "happy thought game",
+      "entropy": "happy thought game",
+      "smoothed": "thought game",
+      "ra-hmm": "my exile game"
+    },
+    {
+      "id": "common_voice_en_65559",
+      "ref": "i didn't even ask him",
+      "fixed": "high king you am as him",
+      "entropy": "high king you am as him",
+      "smoothed": "high king you am as him",
+      "ra-hmm": "having you am as him"
+    },
+    {
+      "id": "common_voice_en_19594267",
+      "ref": "mongolia's largest lake by area uvs lake is in the great lakes depression",
+      "fixed": "only so large is wake way read e used wake please make railway us per she",
+      "entropy": "only so large is wake way read e used wake please make railway species",
+      "smoothed": "only so large is wake way read e used wake please make railway species",
+      "ra-hmm": "only so large is wake way read e used wake please make railway us per she"
+    },
+    {
+      "id": "common_voice_en_19594268",
+      "ref": "the ensuing reunification with rome has lasted unbroken until this day",
+      "fixed": "this girl you ki show oil road has was save grave tools eight",
+      "entropy": "this girl you ki show oil road has was save broke vessels eight",
+      "smoothed": "this girl you ki show oil road has was save broke view lives eight",
+      "ra-hmm": "this girl you ki show oil road has was save grave tools eight"
+    },
+    {
+      "id": "common_voice_en_19594269",
+      "ref": "the strings may be of brass or steel",
+      "fixed": "is trains may re you power sir jersey old",
+      "entropy": "is trains may re you power sir jersey old",
+      "smoothed": "is trains may re you power sir jersey old",
+      "ra-hmm": "is trains may re you power serves you old"
+    },
+    {
+      "id": "common_voice_en_18282099",
+      "ref": "andrew curled up in the box",
+      "fixed": "per edge you were find county more attack high",
+      "entropy": "edge you were like body more attack high",
+      "smoothed": "edge you were like low him office at high",
+      "ra-hmm": "per edge you war i yellow him office at"
+    },
+    {
+      "id": "common_voice_en_2518264",
+      "ref": "acid burns holes in wool cloth",
+      "fixed": "as is there's crossing wall call",
+      "entropy": "as is there's crossing wall call",
+      "smoothed": "as is there's crossing wall call",
+      "ra-hmm": "as is present laws thing wall call"
+    },
+    {
+      "id": "common_voice_en_18909686",
+      "ref": "this was later described by henry seebohm and named blakiston's fish owl",
+      "fixed": "those saw say just wife i shape days c all am gave as cells fish paul up",
+      "entropy": "is roles naval wife i shape days c all am gave as cells fish paul up",
+      "smoothed": "is roles gay jump mike i shape these c all am gave as cells fish paul up",
+      "ra-hmm": "these songs gay jump mike i shape gave c all am gave as as his shot up"
+    },
+    {
+      "id": "common_voice_en_18909688",
+      "ref": "he is also able to levitate himself over short distances",
+      "fixed": "these laws so in but me gay ki eight than as south all wish up as it's the",
+      "entropy": "these laws so event me gay ki eight has south all wish up as it's the",
+      "smoothed": "these also event me lake east has south all wish up as it's the",
+      "ra-hmm": "these laws so in but me gay ki eight than set all wish up as it's that"
+    },
+    {
+      "id": "common_voice_en_18909689",
+      "ref": "letta could thus continue his grand coalition government",
+      "fixed": "the lead arms every young as ride all shape pole per",
+      "entropy": "the lead arms every young as ride all shape pole per",
+      "smoothed": "the lead arms every young as ride all shape actor",
+      "ra-hmm": "the lead arms every young as ride all shape pole per"
+    },
+    {
+      "id": "common_voice_en_18460666",
+      "ref": "push it away untasted",
+      "fixed": "with wave than this that",
+      "entropy": "with way than he's that",
+      "smoothed": "with way than this that",
+      "ra-hmm": "with wave than he's that"
+    },
+    {
+      "id": "common_voice_en_18460690",
+      "ref": "i'm hopeless and there's an end of it",
+      "fixed": "it he power folk western pair shared half they shot",
+      "entropy": "fish he power folk western edge i've an they shot",
+      "smoothed": "feast power folk western edge i've an the hot",
+      "ra-hmm": "fish he power folk western pair she i've an other shot"
+    },
+    {
+      "id": "common_voice_en_18460692",
+      "ref": "i don't follow you jeeves",
+      "fixed": "final power you meet book if hit",
+      "entropy": "final power you meet book if hit",
+      "smoothed": "final power you meet book if hit",
+      "ra-hmm": "final power you meet about she"
+    },
+    {
+      "id": "common_voice_en_485640",
+      "ref": "neat plans fail without luck",
+      "fixed": "he seem ends steve give i out like",
+      "entropy": "he seem ends steve give i out like high",
+      "smoothed": "he seem ends steve grow out might you",
+      "ra-hmm": "he seem ends steve give i out like help"
+    },
+    {
+      "id": "common_voice_en_89833",
+      "ref": "that's a swell bracelet you're wearing",
+      "fixed": "that failed saw write the birth save it i white these feed the the",
+      "entropy": "that failed so bar brother birth save it i white e feed the the",
+      "smoothed": "that failed so bar brother birth saint i white e the the",
+      "ra-hmm": "the failed saw write these save time white these feed all"
+    },
+    {
+      "id": "common_voice_en_19001715",
+      "ref": "buddhism in afghanistan was effectively removed by the saffarids ghaznavids and ghurids",
+      "fixed": "huge you me know mines oh also effect chair empire were boys am suffered use those words than bridge each us",
+      "entropy": "huge you me know mines types effect chair empire were boys am suffered use those words than ball genus",
+      "smoothed": "huge you me know mines follow also effect chair empire were boys am suffered use those words than bridge each us",
+      "ra-hmm": "he much you me know mines oh all size effect chair empire were boys am suffered use those words within bridge each us"
+    },
+    {
+      "id": "common_voice_en_19001716",
+      "ref": "this system allows for a completely free floating barrel",
+      "fixed": "these sum else four cut boy dead fame were in ki bell",
+      "entropy": "these sum else four cut boy dead fame were think you bell",
+      "smoothed": "these sum else four come boy dead fame were think we bell",
+      "ra-hmm": "this sum else four cut boy dead fame were in ki bell"
+    },
+    {
+      "id": "common_voice_en_19001719",
+      "ref": "these prominent dealers of murderabilia may be found at the following websites",
+      "fixed": "thus term wide made hit yes few e all donald my you fall books fall under sites",
+      "entropy": "thus term wide made hit yes few e all donald my before books fall under sites",
+      "smoothed": "thus term wide made his yes few e all donald my before books fall under sites",
+      "ra-hmm": "thus term wide made his s few e author michael my you fall books fall under side"
+    },
+    {
+      "id": "common_voice_en_9774",
+      "ref": "she loves to read but is unsure how reading is helping her become more creative",
+      "fixed": "she mouse show rain bus i've from out games how greek how call re cut",
+      "entropy": "she mouse show rain band's i've from out games how greek how call re cut",
+      "smoothed": "she mouse show rain bus i've from out age miss how greek how core eight",
+      "ra-hmm": "she mouse show eight bus i've firm power age miss how greek rock hall re cut"
+    },
+    {
+      "id": "common_voice_en_26370",
+      "ref": "thanks for the story and good luck on your honeymoon",
+      "fixed": "sons full saw think bottom year highway own",
+      "entropy": "sons flows saw think bottom year highway own",
+      "smoothed": "sons full saw think bottom year highway own",
+      "ra-hmm": "sons full saw think bottom year highway own"
+    },
+    {
+      "id": "common_voice_en_26372",
+      "ref": "if you know the time why do you ask me",
+      "fixed": "e e know it's on boy yes trail",
+      "entropy": "e e know it's on boy yes trail",
+      "smoothed": "e e know it's on boy yes trail",
+      "ra-hmm": "e e know it's on boy yes trail"
+    },
+    {
+      "id": "common_voice_en_17260994",
+      "ref": "the fox pounced across the edge of the farm only to find a safari explorer singing an opera by vivaldi",
+      "fixed": "cut up hours housing crossed huge birth farm all eight finds so i race were c make i bar buy age of fleet",
+      "entropy": "it pounds housing crossed huge birth farm all eight finds so i race were c make i bar buy age of fleet",
+      "smoothed": "it pounds housing crossed huge birth farm all eight finds so i race were c make i bar buy age of fleet",
+      "ra-hmm": "cut up hours housing crossed huge birth farm all eight finds side race were c make i bar mike of oh these"
+    },
+    {
+      "id": "common_voice_en_18881599",
+      "ref": "express was sent to investigate the area finding nothing",
+      "fixed": "pick shore sum were send duke the terms scene e their write five names same",
+      "entropy": "pick shore sum were send duke the terms scene e their write five names same",
+      "smoothed": "picture away send who the terms ki their write five names same",
+      "ra-hmm": "pick shore sum were seven louis eight the chess ki their write five names save"
+    },
+    {
+      "id": "common_voice_en_18881604",
+      "ref": "this helps to reduce the problems caused by the lack of hemoglobin",
+      "fixed": "whose now food you shot up frank upon times why cook c know both b",
+      "entropy": "whose now food you shot up frank upon buy so why cook c nobody",
+      "smoothed": "whose now food you shot up frank upon five why cook c nobody",
+      "ra-hmm": "whose now food you shot up frank upon prize why cook c nobody"
+    },
+    {
+      "id": "common_voice_en_18881605",
+      "ref": "these contentions are categorically rejected by mainstream archeology",
+      "fixed": "these found chess choose her can pre week judge empire may she more ki out g he",
+      "entropy": "these found chess choose her cat creek judge empire may she more ki out g he",
+      "smoothed": "these found issues her can park each edge empire may she more ki out g he",
+      "ra-hmm": "he spanish is her can pre week judge empire may she more ki out chief"
+    },
+    {
+      "id": "common_voice_en_180278",
+      "ref": "she was supposed to come down and get you",
+      "fixed": "she vessels co now b get you",
+      "entropy": "she news so list co now began you",
+      "smoothed": "she vessels co now big few",
+      "ra-hmm": "she vessels co now b get you"
+    },
+    {
+      "id": "common_voice_en_180279",
+      "ref": "i wouldn't live in it as a ghost",
+      "fixed": "as when when unit growth soccer",
+      "entropy": "as when when unit growth state",
+      "smoothed": "as when when unit growth soccer",
+      "ra-hmm": "boy you when unit grew soccer the"
+    },
+    {
+      "id": "common_voice_en_696251",
+      "ref": "the boy had noticed that the englishman was irritable and missed his books",
+      "fixed": "boy why am own is adding she men loss church able that issues go off such",
+      "entropy": "boy read moment adding she man loss church up that issues go off such",
+      "smoothed": "boy read most area nations turned than issues go which",
+      "ra-hmm": "boy why am own is adding issue men loss church up that issues focus"
+    },
+    {
+      "id": "common_voice_en_19049974",
+      "ref": "his career was cut short by an eye injury",
+      "fixed": "his had was town's found buy empire teams girl",
+      "entropy": "his had was town's found buy empire teams girl",
+      "smoothed": "his had was town's found buy empire teams girl",
+      "ra-hmm": "his had wasn't found buy empire teachers game"
+    },
+    {
+      "id": "common_voice_en_19049975",
+      "ref": "supermatrices of compatible dimensions can be added or multiplied just as for ordinary matrices",
+      "fixed": "job much is but both ball eight edge shows think at r look mines jazz cast far get as choose us earth",
+      "entropy": "job much is stone through all eight men shows may at college eyes jazz cast far get as choose us earth",
+      "smoothed": "job refers but both ball eight men shows may at hardly dies jazz cast far get as choose us earth",
+      "ra-hmm": "birth choose but both ball eight edge shows think at golf come eyes jazz cast far get as choose us"
+    },
+    {
+      "id": "common_voice_en_19049976",
+      "ref": "it is approximately south of denali the highest peak in north america",
+      "fixed": "issues both sets is south low friend any eight next eyes single mark out",
+      "entropy": "issues both sets is so friend engaged next eyes single mark out",
+      "smoothed": "issues both sons so friend any eight next eyes single mark out",
+      "ra-hmm": "issues both sets is south low friend any eight next eyes single mark out"
+    },
+    {
+      "id": "common_voice_en_19765134",
+      "ref": "provincial cities in vietnam are placed under the province's government",
+      "fixed": "firm age season yet now large base birth roads is r not",
+      "entropy": "firm age season yet now large base birth roads is don not",
+      "smoothed": "firm age season yet now large base birth roads is don",
+      "ra-hmm": "firm age season yet now large base birth roads is r not"
+    },
+    {
+      "id": "common_voice_en_19765136",
+      "ref": "five years later he took him to dresden",
+      "fixed": "life used nature h john judge ran my",
+      "entropy": "life used mayor h john judge ran my",
+      "smoothed": "life used nature h john judge band",
+      "ra-hmm": "life used mayor h john judge band"
+    },
+    {
+      "id": "common_voice_en_19765138",
+      "ref": "as standard the croma is equipped with anti lock braking system and electronic brakeforce distribution",
+      "fixed": "as n shirt the job as again wing pass you want race now high i'm race forces view shirt",
+      "entropy": "as entered the on eight sigma wing pass you want race now high i'm gay forces view shirt",
+      "smoothed": "as entered the on eight sigma wing pass you want race now high i'm place forces view shirt",
+      "ra-hmm": "as entered the job as again wing pass you want rain same how high i'm place forces view shirt"
+    },
+    {
+      "id": "common_voice_en_19688061",
+      "ref": "carter has two children taleya his daughter and tamere his son",
+      "fixed": "prior is too shall route how i yet so r pick of you're design a",
+      "entropy": "prior is official route how i yet so r pick of you're design a",
+      "smoothed": "prior is church shall route how i yet so r pick of you're design a",
+      "ra-hmm": "prior is too shall route how i yet so r pick of either design a"
+    },
+    {
+      "id": "common_voice_en_19688062",
+      "ref": "when dissolved oxygen levels decline to hypoxic levels fish and other marine animals suffocate",
+      "fixed": "they days south pass such wear post correct rope comic he black loss issue tell go or theme d most page page",
+      "entropy": "they days south pass such whilst correct rope comic he black loss issue ten more theme d most page page",
+      "smoothed": "they days south pass such wear post correct rope comic g all alice issue ten more theme d most page page",
+      "ra-hmm": "they days south pass such wear post correct rope comic judge all alice the issue ten oh ready we most page page"
+    },
+    {
+      "id": "common_voice_en_19688064",
+      "ref": "adams had a troubled life",
+      "fixed": "then is chess each blue life",
+      "entropy": "then is french blue life",
+      "smoothed": "then is french blue life",
+      "ra-hmm": "then is chess each on life"
+    },
+    {
+      "id": "common_voice_en_19690060",
+      "ref": "he attended dudley middle comprehensive school",
+      "fixed": "he eighteen give their game health at prince full the",
+      "entropy": "he eighteen give their game health theories school the",
+      "smoothed": "he eighteen give their game health theories school the",
+      "ra-hmm": "he eighteen give their name yellow race full the"
+    },
+    {
+      "id": "common_voice_en_19690063",
+      "ref": "originally named the school of commerce and domestic science",
+      "fixed": "bar h lane main does school colors an miss takes range is",
+      "entropy": "bar h away lane does school colors an miss takes range is",
+      "smoothed": "bar h lane main does school colors an miss takes range is",
+      "ra-hmm": "bar h lake lane does golf colors an miss takes range is"
+    },
+    {
+      "id": "common_voice_en_19690064",
+      "ref": "he was driving with his daughter anna who survived the crash",
+      "fixed": "e laws writing age is go honor them am these soon buy pick pressure",
+      "entropy": "e laws writing age is oh honor them am these soon might a pressure",
+      "smoothed": "e laws writing age is oh honor them am these soon buy pick pressure",
+      "ra-hmm": "e lies writing age is go honor them am these soon buy pick pressure"
+    },
+    {
+      "id": "common_voice_en_18260377",
+      "ref": "everyone has a desire to be liked it's perfectly natural",
+      "fixed": "am a wise sons i come b live these issue in match with",
+      "entropy": "the wise season i come b live these issue in match with",
+      "smoothed": "the wise sons i come b live these issue in match with",
+      "ra-hmm": "am away eyes since i come b live a issue in good"
+    },
+    {
+      "id": "common_voice_en_18260378",
+      "ref": "everyone should have access to basic health care",
+      "fixed": "their washington as such a bay zero oak you",
+      "entropy": "then washington as such a they zero oak you",
+      "smoothed": "then washington as soon they zero oak you",
+      "ra-hmm": "due wing fast a bay zero view"
+    },
+    {
+      "id": "common_voice_en_18260379",
+      "ref": "we are caught up in our lives while growing older",
+      "fixed": "the yet cook good in lies while long ball a",
+      "entropy": "the yet cook good in lies while long ball a",
+      "smoothed": "the yet cook good in lies while long ball a",
+      "ra-hmm": "the yet cook good in lies while low ball a"
+    },
+    {
+      "id": "common_voice_en_100764",
+      "ref": "you should evaluate it in a perceptual experiment",
+      "fixed": "each view i you re certain hour speech flows power must",
+      "entropy": "each view i you based another speech flows power must",
+      "smoothed": "each view i you based another speech flows federal song",
+      "ra-hmm": "each view i you re certain hour speech flows form up size"
+    },
+    {
+      "id": "common_voice_en_100765",
+      "ref": "you've resented me from the first moment you saw me",
+      "fixed": "years ended re you farm the says both used lake he",
+      "entropy": "years ended re you farm the says both used lake he",
+      "smoothed": "years ended re you farm the says both used lake he",
+      "ra-hmm": "years ended rail farm the says both used lane"
+    },
+    {
+      "id": "common_voice_en_626029",
+      "ref": "hemp is a weed found in parts of the tropics",
+      "fixed": "the hand is we form group park shop spoke purpose",
+      "entropy": "the can't is we form group park shop spoke purpose",
+      "smoothed": "the hand is we form group parks up spoke purpose",
+      "ra-hmm": "might hand is we form group popular spoke purpose high"
+    },
+    {
+      "id": "common_voice_en_19703984",
+      "ref": "both federation and neo zeon forces look on as axis veers off from reentry",
+      "fixed": "off day suit how me jersey eyes laws is the the kind has power is years common south deep beach e",
+      "entropy": "off day suit how me jersey eyes laws is the the kind has power is years common south deep in chief",
+      "smoothed": "off day suit town me jersey eyes laws is the the kind has power example type deep beach e",
+      "ra-hmm": "off day suit how me jersey eyes laws is the the kind has power is years common out deep in chief"
+    },
+    {
+      "id": "common_voice_en_19703985",
+      "ref": "the loretto motherhouse is located in nerinx marion county kentucky",
+      "fixed": "men air co might off hours first is young jean is kill mike rain staff my theme hour keep chinese chief",
+      "entropy": "men air co might off hours first is young jean is kill mike rain staff my theme hour keep chinese chief",
+      "smoothed": "men gay co might off hours first is jean is kill mike rain staff my theme hour keep chinese chief",
+      "ra-hmm": "john air co was housing his jean is kill mike rain set my theme down keep i've chief"
+    },
+    {
+      "id": "common_voice_en_19703987",
+      "ref": "the extent of matilda's education in military matters is debated",
+      "fixed": "they h attend both more their as injuries she did h come hour dies is creek it",
+      "entropy": "they contained both more their as injuries she did h come hour dies is me cut",
+      "smoothed": "they faint both more their as injuries she did h come hour dies indeed first",
+      "ra-hmm": "they h attend both may rare as injuries she did h come hour dies is me it"
+    },
+    {
+      "id": "common_voice_en_19676540",
+      "ref": "for learning purposes the stylus was gradually replaced by a writing slate",
+      "fixed": "the pair greece size zero new were raised air i ki state",
+      "entropy": "pair greece size as george new were raised air i peace state",
+      "smoothed": "pair numerous size as george new were raised air i peace state",
+      "ra-hmm": "the pair greece size zero new were raised air i peace faint"
+    },
+    {
+      "id": "common_voice_en_19676541",
+      "ref": "extremely hilly terrain affords a sense of spatial grandeur and magnificent views",
+      "fixed": "it ferry age re go sources size sir says soon re over am comes song uses",
+      "entropy": "hit ferry age rain sources size says soon re over am comes song uses",
+      "smoothed": "hit ferry age rain sources size says northern may comes song uses",
+      "ra-hmm": "he it ferry age re go sources size sir says soon re over am comes song uses"
+    },
+    {
+      "id": "common_voice_en_19676542",
+      "ref": "the combination of both animal pictures into one figure has developed",
+      "fixed": "though may shall mouse am make choose number sir how through girl high",
+      "entropy": "though may shall mouse am make choose number sir how through girl high",
+      "smoothed": "though may shall mouse am make choose number sir how through girl too",
+      "ra-hmm": "though may shall mouse am make choose number sir how through girl too"
+    },
+    {
+      "id": "common_voice_en_19678470",
+      "ref": "she and gatti casazza separated the following year and then divorced",
+      "fixed": "she am that e as size sent set range cut flow me you're have them buy wall city",
+      "entropy": "she am that e as size sent set range cut flow me you're have them buy wall city",
+      "smoothed": "she am that e as size sent set range cut flow me you're have them buy wall city",
+      "ra-hmm": "she am that e as size sent set range cut flow me you're have them buy wall city"
+    },
+    {
+      "id": "common_voice_en_19678471",
+      "ref": "nobody is interested however",
+      "fixed": "though a my using jewish state highway am out",
+      "entropy": "though a my using jewish state highway am out",
+      "smoothed": "though a my using state robert",
+      "ra-hmm": "then a my views use seat high why got"
+    },
+    {
+      "id": "common_voice_en_19678476",
+      "ref": "he made no sense and it was just gibberish",
+      "fixed": "he eight now sense an west jazz me north ship",
+      "entropy": "he eight now sense an west jazz me north she",
+      "smoothed": "he eight now sense an west jazz me north she",
+      "ra-hmm": "he eight now sense an wise jazz me north either he"
+    },
+    {
+      "id": "common_voice_en_17730605",
+      "ref": "listen to the pot calling the kettle black",
+      "fixed": "the these move poet fall made folk like it",
+      "entropy": "the these move poet called folk like it",
+      "smoothed": "the these move poet called folk like it",
+      "ra-hmm": "these move poet called fly act"
+    },
+    {
+      "id": "common_voice_en_19768089",
+      "ref": "the frame tilts the engine slightly rearward",
+      "fixed": "the frame shows ten you so blue more else",
+      "entropy": "the frame shows edge you so blue more else",
+      "smoothed": "the frame shows edge you so blue more else",
+      "ra-hmm": "the frame shows young jewish swimming dam gray most"
+    }
+  ]
+}

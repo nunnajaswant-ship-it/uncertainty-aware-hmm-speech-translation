@@ -1,0 +1,98 @@
+{
+  "train": {
+    "clips": 480,
+    "sampling": "uniform random within shard, via parquet row groups",
+    "active_fraction": {
+      "p10": 0.5343,
+      "p25": 0.618,
+      "p50": 0.7012,
+      "p75": 0.766,
+      "p90": 0.8164
+    },
+    "mean_dbfs": {
+      "p10": -32.636,
+      "p50": -21.8809,
+      "p90": -17.842
+    },
+    "peak_dbfs_median": -2.8706,
+    "noise_floor_dbfs_median": -65.947,
+    "clipping_frac_mean": 1.2e-05,
+    "clips_with_clipping_gt_1pct": 0,
+    "spectral_flatness_median": 0.0154,
+    "words_per_sec": {
+      "p10": 1.3587,
+      "p50": 1.8402,
+      "p90": 2.5685
+    },
+    "words_per_speech_sec_median": 2.6886,
+    "long_silence_runs_median": 2,
+    "max_silence_run_s_p90": 1.16,
+    "kbps_median": 64.0694,
+    "clips_majority_silence": 40,
+    "clips_majority_silence_pct": 8.33
+  },
+  "validation": {
+    "clips": 480,
+    "sampling": "uniform random within shard, via parquet row groups",
+    "active_fraction": {
+      "p10": 0.5023,
+      "p25": 0.5953,
+      "p50": 0.6922,
+      "p75": 0.7619,
+      "p90": 0.8247
+    },
+    "mean_dbfs": {
+      "p10": -33.1739,
+      "p50": -21.9872,
+      "p90": -17.4369
+    },
+    "peak_dbfs_median": -2.6887,
+    "noise_floor_dbfs_median": -67.996,
+    "clipping_frac_mean": 1e-06,
+    "clips_with_clipping_gt_1pct": 0,
+    "spectral_flatness_median": 0.0137,
+    "words_per_sec": {
+      "p10": 1.1455,
+      "p50": 1.6606,
+      "p90": 2.2894
+    },
+    "words_per_speech_sec_median": 2.4917,
+    "long_silence_runs_median": 2,
+    "max_silence_run_s_p90": 1.35,
+    "kbps_median": 64.061,
+    "clips_majority_silence": 44,
+    "clips_majority_silence_pct": 9.17
+  },
+  "test": {
+    "clips": 480,
+    "sampling": "uniform random within shard, via parquet row groups",
+    "active_fraction": {
+      "p10": 0.3984,
+      "p25": 0.5231,
+      "p50": 0.6625,
+      "p75": 0.7632,
+      "p90": 0.8242
+    },
+    "mean_dbfs": {
+      "p10": -40.5985,
+      "p50": -24.5209,
+      "p90": -17.0606
+    },
+    "peak_dbfs_median": -4.3438,
+    "noise_floor_dbfs_median": -69.8257,
+    "clipping_frac_mean": 0.000128,
+    "clips_with_clipping_gt_1pct": 1,
+    "spectral_flatness_median": 0.0139,
+    "words_per_sec": {
+      "p10": 1.0288,
+      "p50": 1.634,
+      "p90": 2.425
+    },
+    "words_per_speech_sec_median": 2.6082,
+    "long_silence_runs_median": 2,
+    "max_silence_run_s_p90": 1.73,
+    "kbps_median": 64.061,
+    "clips_majority_silence": 104,
+    "clips_majority_silence_pct": 21.67
+  }
+}
