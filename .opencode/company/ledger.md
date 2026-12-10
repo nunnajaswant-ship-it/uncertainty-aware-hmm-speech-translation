@@ -291,3 +291,31 @@ Output: submission/Project_Report_IEEE.docx, 7 pages, 5,391 words, 7 tables,
   TEAM_19_AIE_D.zip is an identical copy.
 - Extracted copy rechecked: report 7 pages/7 tables/8 figures; PPTX 17 slides;
   code compiles, self-test 12/12, WER 1.156, BLEU 7.46, chrF 34.65.
+
+## GitHub repository + friend archives
+
+Remote: https://github.com/nunnajaswant-ship-it/uncertainty-aware-hmm-speech-translation
+Visibility: public. Branch: master. Final commits: 1d820c5, fd2560c, fcaa366.
+
+Repository contents:
+- 151 tracked files: source, tests, scripts, docs, experiments, submission,
+  results, demo, final report/deck, and the 68 MB pretrained model.
+- Excluded by .gitignore: 12.9 GB raw corpus, 1.0 GB feature cache, .venv,
+  caches, unrelated .nii/.odt files.
+- README.md and RESUME.md document setup, data download, reproduction, and the
+  reported configuration. config.reported.yaml records the 6k/2/8/2k run.
+
+Friend archives:
+- dist/TEAM_19_AIE_D_Submission.zip  539,757 bytes (three final files)
+- dist/TEAM_19_AIE_D_Code_Model.zip  25,893,083 bytes (code + model + docs)
+- dist/TEAM_19_AIE_D_Resume.zip      970,778,056 bytes (adds the 1.0 GB feature cache)
+- dist/SHA256SUMS.txt records all three.
+
+Verification:
+- 244 pytest tests pass.
+- Repository LF blob of speech_translation.py compiles, self-test 12/12,
+  WER 1.1560.
+- Extracted code/model zip evaluates WER 1.1560 and BLEU 7.46/chrF 34.65.
+- Extracted full resume zip decodes one utterance exactly and translates one
+  sentence; self-test 12/12.
+- GitHub accepted the 51.38 MB alignment.json with a >50 MB advisory warning.
