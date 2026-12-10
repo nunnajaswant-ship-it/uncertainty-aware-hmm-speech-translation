@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo - Probabilistic Speech Translation</title>
+<style>
+:root {
+  --ink:#0e1319; --ink2:#243040; --muted:#5d6b7a; --line:#e2e7ee;
+  --blue:#1d4ed8; --blue-l:#eef4ff; --red:#b3261e; --red-l:#fdf0ef;
+  --amber:#a45c07; --amber-l:#fdf6ea; --green:#15803d; --green-l:#eef8f1;
+  --mono:Consolas,"SF Mono",Menlo,monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#f3f5f9; color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+       line-height:1.5; }
+.wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+header { background:#0e1319; color:#fff; border-radius:14px; padding:28px 30px; }
+header h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.02em; }
+header p { margin:0; color:#c7d2e0; }
+.pipe { display:flex; gap:6px; align-items:stretch; margin:18px 0 6px; flex-wrap:wrap; }
+.pipe .s { flex:1 1 140px; background:#fff; border:1px solid var(--line); border-radius:9px;
+            padding:9px 11px; }
+.pipe .s b { display:block; font-size:11px; color:var(--blue); text-transform:uppercase;
+              letter-spacing:.08em; }
+.pipe .s span { font-size:12px; color:var(--muted); }
+.pipe .a { align-self:center; color:#8b98a6; font-weight:800; }
+.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:16px 0; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.stat .v { font-size:20px; font-weight:800; letter-spacing:-.02em; }
+.stat .l { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+         margin:18px 0; box-shadow:0 1px 2px rgba(14,19,25,.04); }
+.card-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+.card h2 { margin:2px 0 2px; font-size:19px; }
+.eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:.12em;
+            text-transform:uppercase; color:var(--blue); font-weight:800; }
+.muted { color:var(--muted); font-size:12px; }
+.badges { display:flex; gap:6px; flex-wrap:wrap; }
+.badge { border-radius:999px; padding:4px 9px; font-size:11px; font-weight:800;
+          font-family:var(--mono); }
+.badge.red { background:var(--red-l); color:var(--red); }
+.badge.amber { background:var(--amber-l); color:var(--amber); }
+audio { width:100%; margin:12px 0 8px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+.box { background:#fafbfc; border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.label { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+          color:var(--muted); font-weight:800; margin:8px 0 5px; }
+.text { font-size:14px; }
+.text.bad { color:#6b1512; }
+.mono { font-family:var(--mono); font-size:12px; }
+.strip { display:flex; gap:2px; margin:6px 0 4px; height:22px; }
+.cell { flex:1 1 0; border-radius:2px; min-width:2px; }
+table.de { width:100%; border-collapse:collapse; font-size:13px; }
+table.de th { text-align:left; width:170px; color:var(--muted); font-size:11px;
+               text-transform:uppercase; letter-spacing:.05em; padding:7px 8px;
+               border-bottom:1px solid var(--line); vertical-align:top; }
+table.de td { padding:7px 8px; border-bottom:1px solid var(--line); }
+table.de tr:last-child td, table.de tr:last-child th { border-bottom:none; }
+.chip { display:inline-block; background:var(--green-l); color:var(--green); border-radius:999px;
+         padding:2px 7px; font-family:var(--mono); font-size:10px; font-weight:800; }
+.chip.red { background:var(--red-l); color:var(--red); }
+.phrase { font-family:var(--mono); font-size:11.5px; color:var(--ink2); line-height:1.7; }
+.note { background:var(--amber-l); border-left:4px solid var(--amber); border-radius:8px;
+         padding:12px 14px; font-size:13px; color:#5a3304; }
+footer { color:var(--muted); font-size:11px; margin-top:24px; text-align:center; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr 1fr; }
+  .grid2 { grid-template-columns:1fr; } .pipe { flex-direction:column; } }
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="eyebrow" style="color:#9db8ea">22AIE301 &middot; Probabilistic Reasoning &middot; final review</div>
+  <h1>English audio &rarr; German text, live</h1>
+  <p>Every number below was produced by the real pipeline on this machine. No fake outputs.</p>
+</header>
+
+<div class="pipe">
+  <div class="s"><b>Block 1</b><span>Audio &rarr; 39-dim frames</span></div><div class="a">&rarr;</div>
+  <div class="s"><b>Block 2</b><span>GMM-HMM &rarr; phone states</span></div><div class="a">&rarr;</div>
+  <div class="s"><b>Block 3</b><span>Decoder &rarr; English</span></div><div class="a">&rarr;</div>
+  <div class="s"><b>Block 4</b><span>Alignment table</span></div><div class="a">&rarr;</div>
+  <div class="s"><b>Block 5</b><span>German text</span></div>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="v">40</div><div class="l">phones (SIL + 39)</div></div>
+  <div class="stat"><div class="v">120</div><div class="l">HMM states</div></div>
+  <div class="stat"><div class="v">8</div><div class="l">mixtures per state</div></div>
+  <div class="stat"><div class="v">25,792</div><div class="l">translation table words</div></div>
+  <div class="stat"><div class="v">36,579</div><div class="l">German LM words</div></div>
+</div>
+
+<div class="note">
+  <b>What to watch:</b> the reference English is the truth. The decoded English is the
+  recogniser's guess. The German from gold English shows what the translator can do
+  with perfect input; the German from decoded English shows what survives the cascade.
+  The gap is the recogniser, not the translator.
+</div>
+
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Utterance 1</div>
+      <h2>common_voice_en_18540003</h2>
+      <div class="muted">5.67 s &middot; 567 frames &middot; 39 alignment states</div>
+    </div>
+    <div class="badges">
+      <span class="badge red">WER 185.7%</span>
+      <span class="badge amber">frame acc 16.0%</span>
+    </div>
+  </div>
+  <audio controls preload="none" src="audio/common_voice_en_18540003.wav"></audio>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Reference English</div>
+      <div class="text">When water is scarce, avoid wasting it.</div>
+    </div>
+    <div class="box">
+      <div class="label">Decoded English</div>
+      <div class="text bad">hit foot wing large does hours house way was say days foot met</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="label">Best-state strip (sampled frames; colour = phone, hover for state)</div>
+    <div class="strip"><span class="cell" style="background:hsl(0,72%,83%)" title="frame 0: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 9: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 19: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 28: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 38: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 47: SIL-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 57: DH-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 67: HH-end"></span><span class="cell" style="background:hsl(48,72%,83%)" title="frame 76: NG-end"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 86: ZH-end"></span><span class="cell" style="background:hsl(48,72%,83%)" title="frame 95: NG-end"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 105: S-middle"></span><span class="cell" style="background:hsl(298,72%,83%)" title="frame 115: F-end"></span><span class="cell" style="background:hsl(298,72%,83%)" title="frame 124: F-end"></span><span class="cell" style="background:hsl(1,72%,83%)" title="frame 134: N-start"></span><span class="cell" style="background:hsl(329,72%,83%)" title="frame 143: B-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 153: HH-end"></span><span class="cell" style="background:hsl(298,72%,83%)" title="frame 163: F-end"></span><span class="cell" style="background:hsl(314,72%,83%)" title="frame 172: M-end"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 182: DH-middle"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 191: W-end"></span><span class="cell" style="background:hsl(142,72%,83%)" title="frame 201: OY-middle"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 211: W-start"></span><span class="cell" style="background:hsl(267,72%,83%)" title="frame 220: L-end"></span><span class="cell" style="background:hsl(94,72%,83%)" title="frame 230: AE-middle"></span><span class="cell" style="background:hsl(157,72%,83%)" title="frame 239: EH-middle"></span><span class="cell" style="background:hsl(345,72%,83%)" title="frame 249: G-middle"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 259: S-middle"></span><span class="cell" style="background:hsl(346,72%,83%)" title="frame 268: Z-end"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 278: AO-middle"></span><span class="cell" style="background:hsl(346,72%,83%)" title="frame 287: Z-start"></span><span class="cell" style="background:hsl(329,72%,83%)" title="frame 297: B-middle"></span><span class="cell" style="background:hsl(142,72%,83%)" title="frame 306: OY-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 316: SIL-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 326: HH-end"></span><span class="cell" style="background:hsl(189,72%,83%)" title="frame 335: P-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 345: HH-end"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 354: AO-start"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 364: W-end"></span><span class="cell" style="background:hsl(345,72%,83%)" title="frame 374: G-start"></span><span class="cell" style="background:hsl(345,72%,83%)" title="frame 383: G-end"></span><span class="cell" style="background:hsl(79,72%,83%)" title="frame 393: IH-start"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 402: S-end"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 412: S-end"></span><span class="cell" style="background:hsl(329,72%,83%)" title="frame 422: B-middle"></span><span class="cell" style="background:hsl(251,72%,83%)" title="frame 431: EY-middle"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 441: S-start"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 450: S-start"></span><span class="cell" style="background:hsl(189,72%,83%)" title="frame 460: P-end"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 470: S-end"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 479: ZH-end"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 489: W-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 498: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 508: SIL-middle"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 518: JH-end"></span><span class="cell" style="background:hsl(17,72%,83%)" title="frame 527: T-start"></span><span class="cell" style="background:hsl(111,72%,83%)" title="frame 537: UH-end"></span><span class="cell" style="background:hsl(1,72%,83%)" title="frame 546: N-start"></span><span class="cell" style="background:hsl(157,72%,83%)" title="frame 556: EH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 566: SIL-start"></span></div>
+    <div class="muted mono">SIL-start SIL-start HH-end F-end Z-middle EH-start W-end JH-end UH-end Z-end AH-end ZH-middle Z-middle SH-end ZH-end SIL-middle F-middle SIL-start</div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Features</div>
+      <div class="mono">(567, 39)</div>
+    </div>
+    <div class="box">
+      <div class="label">Acoustic emissions</div>
+      <div class="mono">(567, 120)</div>
+    </div>
+  </div>
+  <div class="label">Phrasebook (Block 4 output)</div>
+  <div class="phrase"><div><b>when</b> &rarr; als (0.50), wenn (0.36), wann (0.12)</div><div><b>water</b> &rarr; wasser (0.89), im (0.05), water (0.03)</div></div>
+  <div class="label">German</div>
+  <table class="de">
+    <tr><th>Reference</th><td>Wenn Wasser knapp ist, verschwenden Sie es nicht.</td></tr>
+    <tr><th>From gold English</th><td>als wasser ist selten eine es <span class="chip">chrF 20.51</span></td></tr>
+    <tr><th>From decoded English</th><td>hit fuß flügel großen macht stunden haus weg war sagen tage fuß traf <span class="chip red">chrF 16.00</span></td></tr>
+  </table>
+</section>
+<section class="card">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Utterance 2</div>
+      <h2>common_voice_en_18540005</h2>
+      <div class="muted">3.63 s &middot; 363 frames &middot; 60 alignment states</div>
+    </div>
+    <div class="badges">
+      <span class="badge red">WER 112.5%</span>
+      <span class="badge amber">frame acc 13.8%</span>
+    </div>
+  </div>
+  <audio controls preload="none" src="audio/common_voice_en_18540005.wav"></audio>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Reference English</div>
+      <div class="text">You will drive with her to her door.</div>
+    </div>
+    <div class="box">
+      <div class="label">Decoded English</div>
+      <div class="text bad">sum each air views half had show he san</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="label">Best-state strip (sampled frames; colour = phone, hover for state)</div>
+    <div class="strip"><span class="cell" style="background:hsl(0,72%,83%)" title="frame 0: SIL-start"></span><span class="cell" style="background:hsl(189,72%,83%)" title="frame 6: P-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 12: SIL-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 18: SIL-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 24: HH-middle"></span><span class="cell" style="background:hsl(205,72%,83%)" title="frame 30: V-middle"></span><span class="cell" style="background:hsl(1,72%,83%)" title="frame 36: N-middle"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 42: DH-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 49: SIL-middle"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 55: JH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 61: SIL-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 67: SIL-start"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 73: Y-start"></span><span class="cell" style="background:hsl(314,72%,83%)" title="frame 79: M-start"></span><span class="cell" style="background:hsl(267,72%,83%)" title="frame 85: L-end"></span><span class="cell" style="background:hsl(126,72%,83%)" title="frame 92: IY-end"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 98: ZH-end"></span><span class="cell" style="background:hsl(251,72%,83%)" title="frame 104: EY-end"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 110: JH-start"></span><span class="cell" style="background:hsl(298,72%,83%)" title="frame 116: F-end"></span><span class="cell" style="background:hsl(94,72%,83%)" title="frame 122: AE-start"></span><span class="cell" style="background:hsl(157,72%,83%)" title="frame 128: EH-start"></span><span class="cell" style="background:hsl(205,72%,83%)" title="frame 134: V-start"></span><span class="cell" style="background:hsl(314,72%,83%)" title="frame 141: M-middle"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 147: Y-start"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 153: Y-middle"></span><span class="cell" style="background:hsl(17,72%,83%)" title="frame 159: T-middle"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 165: S-start"></span><span class="cell" style="background:hsl(158,72%,83%)" title="frame 171: UW-start"></span><span class="cell" style="background:hsl(235,72%,83%)" title="frame 177: AW-start"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 184: ZH-middle"></span><span class="cell" style="background:hsl(330,72%,83%)" title="frame 190: SH-start"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 196: JH-start"></span><span class="cell" style="background:hsl(204,72%,83%)" title="frame 202: ER-middle"></span><span class="cell" style="background:hsl(204,72%,83%)" title="frame 208: ER-start"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 214: HH-end"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 220: HH-start"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 227: JH-start"></span><span class="cell" style="background:hsl(329,72%,83%)" title="frame 233: B-end"></span><span class="cell" style="background:hsl(63,72%,83%)" title="frame 239: D-end"></span><span class="cell" style="background:hsl(142,72%,83%)" title="frame 245: OY-end"></span><span class="cell" style="background:hsl(95,72%,83%)" title="frame 251: OW-middle"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 257: ZH-start"></span><span class="cell" style="background:hsl(267,72%,83%)" title="frame 263: L-start"></span><span class="cell" style="background:hsl(267,72%,83%)" title="frame 269: L-end"></span><span class="cell" style="background:hsl(95,72%,83%)" title="frame 276: OW-end"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 282: AO-middle"></span><span class="cell" style="background:hsl(157,72%,83%)" title="frame 288: EH-start"></span><span class="cell" style="background:hsl(298,72%,83%)" title="frame 294: F-end"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 300: Y-middle"></span><span class="cell" style="background:hsl(283,72%,83%)" title="frame 306: S-start"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 312: W-middle"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 319: AO-middle"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 325: HH-middle"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 331: AO-end"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 337: ZH-start"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 343: HH-start"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 349: Y-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 355: DH-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 362: SIL-start"></span></div>
+    <div class="muted mono">SIL-start DH-end DH-middle F-start L-end S-start EH-start Y-end UH-end AA-end HH-middle B-end AO-end OW-end SIL-end AO-middle T-start SIL-start</div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Features</div>
+      <div class="mono">(363, 39)</div>
+    </div>
+    <div class="box">
+      <div class="label">Acoustic emissions</div>
+      <div class="mono">(363, 120)</div>
+    </div>
+  </div>
+  <div class="label">Phrasebook (Block 4 output)</div>
+  <div class="phrase"><div><b>you</b> &rarr; du (0.42), sie (0.41), dich (0.04)</div><div><b>will</b> &rarr; wird (0.58), werden (0.16), werde (0.07)</div></div>
+  <div class="label">German</div>
+  <table class="de">
+    <tr><th>Reference</th><td>Du fährst mit ihr bis zu ihrer Tür.</td></tr>
+    <tr><th>From gold English</th><td>sie wird drive mit ihr zu ihre tür <span class="chip">chrF 34.62</span></td></tr>
+    <tr><th>From decoded English</th><td>summe jede luft ansichten hälfte hatte show er san <span class="chip red">chrF 11.17</span></td></tr>
+  </table>
+</section>
+<section class="card">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Utterance 3</div>
+      <h2>common_voice_en_18540006</h2>
+      <div class="muted">3.99 s &middot; 399 frames &middot; 15 alignment states</div>
+    </div>
+    <div class="badges">
+      <span class="badge red">WER 250.0%</span>
+      <span class="badge amber">frame acc 19.0%</span>
+    </div>
+  </div>
+  <audio controls preload="none" src="audio/common_voice_en_18540006.wav"></audio>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Reference English</div>
+      <div class="text">Celia shrank back, shivering.</div>
+    </div>
+    <div class="box">
+      <div class="label">Decoded English</div>
+      <div class="text bad">how hit c g shall buy on she earth the</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="label">Best-state strip (sampled frames; colour = phone, hover for state)</div>
+    <div class="strip"><span class="cell" style="background:hsl(0,72%,83%)" title="frame 0: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 6: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 13: SIL-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 20: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 26: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 33: SIL-start"></span><span class="cell" style="background:hsl(188,72%,83%)" title="frame 40: AO-middle"></span><span class="cell" style="background:hsl(204,72%,83%)" title="frame 47: ER-middle"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 53: HH-start"></span><span class="cell" style="background:hsl(111,72%,83%)" title="frame 60: UH-end"></span><span class="cell" style="background:hsl(64,72%,83%)" title="frame 67: TH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 74: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 80: SIL-start"></span><span class="cell" style="background:hsl(32,72%,83%)" title="frame 87: HH-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 94: DH-start"></span><span class="cell" style="background:hsl(252,72%,83%)" title="frame 101: W-middle"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 107: JH-end"></span><span class="cell" style="background:hsl(126,72%,83%)" title="frame 114: IY-start"></span><span class="cell" style="background:hsl(330,72%,83%)" title="frame 121: SH-end"></span><span class="cell" style="background:hsl(126,72%,83%)" title="frame 128: IY-end"></span><span class="cell" style="background:hsl(157,72%,83%)" title="frame 134: EH-middle"></span><span class="cell" style="background:hsl(346,72%,83%)" title="frame 141: Z-middle"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 148: ZH-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 155: DH-end"></span><span class="cell" style="background:hsl(330,72%,83%)" title="frame 161: SH-end"></span><span class="cell" style="background:hsl(282,72%,83%)" title="frame 168: AY-middle"></span><span class="cell" style="background:hsl(345,72%,83%)" title="frame 175: G-start"></span><span class="cell" style="background:hsl(236,72%,83%)" title="frame 182: R-start"></span><span class="cell" style="background:hsl(205,72%,83%)" title="frame 188: V-end"></span><span class="cell" style="background:hsl(94,72%,83%)" title="frame 195: AE-middle"></span><span class="cell" style="background:hsl(235,72%,83%)" title="frame 202: AW-end"></span><span class="cell" style="background:hsl(282,72%,83%)" title="frame 209: AY-start"></span><span class="cell" style="background:hsl(205,72%,83%)" title="frame 215: V-start"></span><span class="cell" style="background:hsl(1,72%,83%)" title="frame 222: N-middle"></span><span class="cell" style="background:hsl(16,72%,83%)" title="frame 229: CH-middle"></span><span class="cell" style="background:hsl(33,72%,83%)" title="frame 236: ZH-end"></span><span class="cell" style="background:hsl(173,72%,83%)" title="frame 242: JH-end"></span><span class="cell" style="background:hsl(158,72%,83%)" title="frame 249: UW-start"></span><span class="cell" style="background:hsl(16,72%,83%)" title="frame 256: CH-end"></span><span class="cell" style="background:hsl(345,72%,83%)" title="frame 263: G-end"></span><span class="cell" style="background:hsl(204,72%,83%)" title="frame 269: ER-middle"></span><span class="cell" style="background:hsl(158,72%,83%)" title="frame 276: UW-middle"></span><span class="cell" style="background:hsl(158,72%,83%)" title="frame 283: UW-end"></span><span class="cell" style="background:hsl(111,72%,83%)" title="frame 290: UH-start"></span><span class="cell" style="background:hsl(16,72%,83%)" title="frame 296: CH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 303: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 310: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 317: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 323: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 330: SIL-start"></span><span class="cell" style="background:hsl(299,72%,83%)" title="frame 337: Y-middle"></span><span class="cell" style="background:hsl(141,72%,83%)" title="frame 344: AH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 350: SIL-start"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 357: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 364: SIL-middle"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 371: SIL-middle"></span><span class="cell" style="background:hsl(189,72%,83%)" title="frame 377: P-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 384: DH-start"></span><span class="cell" style="background:hsl(110,72%,83%)" title="frame 391: DH-end"></span><span class="cell" style="background:hsl(0,72%,83%)" title="frame 398: SIL-start"></span></div>
+    <div class="muted mono">SIL-start V-middle ER-middle CH-end SH-end IY-end SH-start JH-start NG-middle AY-start SH-end CH-end K-middle SIL-start SIL-start SIL-middle T-middle SIL-start</div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <div class="label">Features</div>
+      <div class="mono">(399, 39)</div>
+    </div>
+    <div class="box">
+      <div class="label">Acoustic emissions</div>
+      <div class="mono">(399, 120)</div>
+    </div>
+  </div>
+  <div class="label">Phrasebook (Block 4 output)</div>
+  <div class="phrase"><div><b>celia</b> &rarr; celia (0.89), machte (0.11)</div><div><b>shrank</b> &rarr; als (0.20), eingelaufen (0.20), ist (0.20)</div></div>
+  <div class="label">German</div>
+  <table class="de">
+    <tr><th>Reference</th><td>Celia schreckte zurück und zitterte.</td></tr>
+    <tr><th>From gold English</th><td>celia sie zurück <span class="chip">chrF 31.71</span></td></tr>
+    <tr><th>From decoded English</th><td>wie hit c g werde ein auf sie erde die <span class="chip red">chrF 10.39</span></td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <div class="eyebrow">Aggregate over these utterances</div>
+  <h2>What the pipeline did</h2>
+  <table class="de">
+    <tr><th>Word error rate</th><td><b>168.4%</b>
+      <span class="muted">(S 19 D 0 I 13 / 19 reference words)</span></td></tr>
+    <tr><th>Frame accuracy</th><td><b>16.3%</b>
+      <span class="muted">(chance 0.83%)</span></td></tr>
+    <tr><th>Gold BLEU / chrF</th><td><b>6.77 / 27.97</b></td></tr>
+    <tr><th>Cascade BLEU / chrF</th><td><b>0.00 / 12.97</b></td></tr>
+  </table>
+  <p class="muted">The recogniser is the bottleneck. Perfect English translates better
+  than recognised English. This is the cascade error propagation the project measures.
+  Corpus validation WER for this model is <b>115.6%</b> on 100 utterances;
+  this is a small demo sample, not a replacement for that number.</p>
+</section>
+
+<footer>
+  Generated by <span class="mono">scripts/demo.py</span> &middot;
+  model <span class="mono">data/processed/model</span> &middot;
+  split <span class="mono">validation</span> &middot;
+  2026-12-01 09:48
+</footer>
+</div></body></html>

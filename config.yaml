@@ -9,7 +9,7 @@ data:
 
 subset:
   # Fixed development subset. Tuning happens here; the test split is touched once.
-  train_utts: 24000
+  train_utts: 20000
   dev_utts: 2000
   test_utts: 3000
   align_pairs: 60000
@@ -25,14 +25,14 @@ features:
 
 acoustic:
   states_per_phone: 3
-  n_mixtures: 8
-  em_iterations: 6
+  n_mixtures: 16
+  em_iterations: 4
   var_floor: 0.001
   init_frames: 40000        # frames used for the flat-start statistics
   self_loop: 0.7            # initial self-transition probability
 
 lexicon:
-  vocab_size: 2000          # closed vocabulary for decoding (most frequent train words)
+  vocab_size: 5000          # closed vocabulary for decoding (most frequent train words)
   add_silence: true
 
 decode:

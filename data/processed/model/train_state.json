@@ -1,0 +1,1 @@
+{"train_utts": 6000, "iterations_done": 2, "history": [{"iteration": 1, "loglik": -28524.690922384834, "utterances": 5998}, {"iteration": 2, "loglik": -27477.042421410337, "utterances": 5998}]}

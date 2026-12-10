@@ -1,0 +1,2836 @@
+{
+  "meta": {
+    "script": "scripts/analyze_corpus.py",
+    "generated_utc": "2026-11-15 06:55:28 UTC",
+    "corpus_root": "data/covost2_en_de",
+    "parquet_files": 24,
+    "on_disk_gb": 13.815,
+    "python": "3.12.10",
+    "versions": {
+      "pandas": "3.1.1",
+      "numpy": "2.5.4",
+      "pyarrow": "26.0.1",
+      "soundfile": "0.14.0"
+    },
+    "seed_audio": 13,
+    "row_counts": {
+      "train": 289430,
+      "validation": 15531,
+      "test": 15531
+    },
+    "row_counts_total": 320492,
+    "degenerate_rows_total": 2,
+    "filters_applied": "none: row counts are raw parquet row counts",
+    "elapsed_sec": 95.6
+  },
+  "definitions": {
+    "unit of analysis": "One row = one utterance: a single English transcript segment with its German translation and its MP3 clip. Rows are never aggregated before counting.",
+    "token": "Whitespace token: `text.strip().split()`. Punctuation stays attached to the word (`hello,` is a token distinct from `hello`); no normalisation, no stemming.",
+    "lowercased token": "Token with Python `str.lower()` applied before counting types.",
+    "vocabulary (type count)": "Number of distinct tokens. `cs` = case-sensitive, `lc` = lowercased.",
+    "type/token ratio (TTR)": "distinct types / total tokens, reported per split (not per utterance).",
+    "OOV token rate": "Fraction of validation/test tokens (lowercased) whose lowercase form does not occur in the train `sentence` vocabulary (lowercased).",
+    "OOV sentence rate": "Fraction of validation/test sentences containing at least one OOV token.",
+    "characters": "Number of Unicode code points in the stripped utterance (`len(text.strip())`).",
+    "DE/EN token-length ratio": "Per utterance, DE tokens / EN tokens; undefined when the EN side has zero tokens.",
+    "fully lowercase": "Fraction of utterances where the raw string equals `str.lower()` of itself.",
+    "repeated EN sentence": "An utterance whose `sentence` string also occurs in another row of the same split.",
+    "repeated EN-DE pair": "An utterance whose (sentence, translation) pair also occurs in another row of the same split.",
+    "percentiles": "Linear interpolation (numpy `linear`, Hyndman-Fan type 7) over the relevant unit (utterances for lengths/ratios, clips for durations, speakers for utterances/speaker).",
+    "duration": "Decoded duration in seconds from `soundfile.read` on the parquet MP3 bytes: frames / sample rate. Not the container header duration.",
+    "estimated total hours": "mean decoded duration of the split's audio sample x number of rows in the split / 3600. CI95 = 1.96 x sd / sqrt(n) x rows / 3600 (normal approximation, no finite-population correction).",
+    "duration buckets": "Half-open intervals in seconds: [0,3), [3,6), [6,10), [10,20), [20, inf).",
+    "audio sample": "Row indices drawn uniformly with replacement over the split's concatenated clip stream, so a clip can be drawn more than once; duplicates are counted but not de-duplicated.",
+    "degenerate row": "A row with an empty German `translation` after strip, or an empty English `sentence` after strip. In this corpus both such rows also carry a quote-only placeholder source (the literal `\"\"` in test and the literal `\" \"` in train). Kept in every `all_rows` statistic; removed only in statistics labelled `excl. degenerate`."
+  },
+  "splits": {
+    "train": {
+      "rows": 289430,
+      "unique_ids": 289430,
+      "duplicate_ids": 0,
+      "rows_degenerate": 1,
+      "rows_quote_only_sentence": 1,
+      "rows_excl_degenerate": 289429,
+      "shards": 8,
+      "on_disk_mb": 12358.7,
+      "tokens": {
+        "en_total": 2837005,
+        "de_total": 2813370,
+        "en_total_excl_degenerate": 2837003,
+        "de_total_excl_degenerate": 2813370,
+        "en_mean_per_utterance": 9.802042,
+        "de_mean_per_utterance": 9.720381
+      },
+      "vocab": {
+        "en_case_sensitive": {
+          "all_rows": {
+            "types": 225106,
+            "tokens": 2837005,
+            "type_token_ratio": 0.079346,
+            "hapax_types": 136157
+          },
+          "excl_degenerate": {
+            "types": 225106,
+            "tokens": 2837003,
+            "type_token_ratio": 0.079346
+          }
+        },
+        "en_lowercased": {
+          "all_rows": {
+            "types": 204986,
+            "tokens": 2837005,
+            "type_token_ratio": 0.072254,
+            "hapax_types": 123605
+          },
+          "excl_degenerate": {
+            "types": 204986,
+            "tokens": 2837003,
+            "type_token_ratio": 0.072254
+          }
+        },
+        "de_case_sensitive": {
+          "all_rows": {
+            "types": 290986,
+            "tokens": 2813370,
+            "type_token_ratio": 0.10343,
+            "hapax_types": 190937
+          },
+          "excl_degenerate": {
+            "types": 290986,
+            "tokens": 2813370,
+            "type_token_ratio": 0.10343
+          }
+        },
+        "de_lowercased": {
+          "all_rows": {
+            "types": 283904,
+            "tokens": 2813370,
+            "type_token_ratio": 0.100912,
+            "hapax_types": 186660
+          },
+          "excl_degenerate": {
+            "types": 283904,
+            "tokens": 2813370,
+            "type_token_ratio": 0.100912
+          }
+        }
+      },
+      "speakers": {
+        "unique_client_ids": 10049,
+        "utterances_per_speaker": {
+          "speakers": 10049,
+          "n": 10049,
+          "sum": 289430.0,
+          "mean": 28.801871,
+          "sd": 149.412868,
+          "min": 1.0,
+          "p5": 1.0,
+          "median": 8.0,
+          "p95": 95.0,
+          "max": 6577.0,
+          "speakers_with_1_utterance": 562,
+          "top5_speakers": [
+            [
+              "ab72e9ab22713aec03a3189202a0713e56016ea07569b3041fcd65d77c9eb3f8c692f7ccaec75c16bbc62476d528f434d829193994cf07fcde9e3b1e4a2fa93a",
+              6577
+            ],
+            [
+              "939991dfcf12d8250739f3b4e5ed47e0dc4bf8ffb69810f4ab853aa12872a811941be35b7e91af5df8350d75d3c61d1301aba694c41deb3f38f1414703bc0461",
+              5527
+            ],
+            [
+              "7963691c43c8cc498c58f117527522bf772c76c38530570bc55ef04834f67fb7a9227bd0fa1f13e64e8de1cde6594f3501e172ab86559697c08726cac26f4c6f",
+              5312
+            ],
+            [
+              "b419faab633f2099c6405ff157b4d9fb5675219570f2683a4d08cbadeac4431e9d9b30dfa9b04f79aad9d8e3f75fda964809f3aa72ae9d0a4a025c59417f3dd1",
+              5163
+            ],
+            [
+              "29b8505586cd43382cd695da6b943f401104be710a5b60e814ac5fe7e06b39459cf8fe1701ca83f8154b3ccd749df7c2aef33ff23950bb1a135b1e1c393dbcf6",
+              3385
+            ]
+          ]
+        }
+      },
+      "lengths": {
+        "en_tokens": {
+          "all_rows": {
+            "n": 289430,
+            "sum": 2837005.0,
+            "mean": 9.802042,
+            "sd": 2.98476,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 14.0,
+            "max": 40.0
+          },
+          "excl_degenerate": {
+            "n": 289429,
+            "sum": 2837003.0,
+            "mean": 9.802069,
+            "sd": 2.98473,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 14.0,
+            "max": 40.0
+          }
+        },
+        "de_tokens": {
+          "all_rows": {
+            "n": 289430,
+            "sum": 2813370.0,
+            "mean": 9.720381,
+            "sd": 3.262903,
+            "min": 0.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 15.0,
+            "max": 48.0
+          },
+          "excl_degenerate": {
+            "n": 289429,
+            "sum": 2813370.0,
+            "mean": 9.720415,
+            "sd": 3.262859,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 15.0,
+            "max": 48.0
+          }
+        },
+        "en_chars": {
+          "all_rows": {
+            "n": 289430,
+            "sum": 17040691.0,
+            "mean": 58.876727,
+            "sd": 20.34771,
+            "min": 3.0,
+            "p5": 26.0,
+            "median": 59.0,
+            "p95": 92.0,
+            "max": 210.0
+          },
+          "excl_degenerate": {
+            "n": 289429,
+            "sum": 17040688.0,
+            "mean": 58.87692,
+            "sd": 20.34748,
+            "min": 3.0,
+            "p5": 26.0,
+            "median": 59.0,
+            "p95": 92.0,
+            "max": 210.0
+          }
+        },
+        "de_chars": {
+          "all_rows": {
+            "n": 289430,
+            "sum": 19356393.0,
+            "mean": 66.877632,
+            "sd": 24.352388,
+            "min": 0.0,
+            "p5": 29.0,
+            "median": 66.0,
+            "p95": 108.0,
+            "max": 362.0
+          },
+          "excl_degenerate": {
+            "n": 289429,
+            "sum": 19356393.0,
+            "mean": 66.877863,
+            "sd": 24.352113,
+            "min": 3.0,
+            "p5": 29.0,
+            "median": 66.0,
+            "p95": 108.0,
+            "max": 362.0
+          }
+        }
+      },
+      "ratio_de_en": {
+        "all_rows": {
+          "n": 289430,
+          "sum": 289350.441898,
+          "mean": 0.999725,
+          "sd": 0.1833,
+          "min": 0.0,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 6.0,
+          "utterances_undefined_zero_en_tokens": 0
+        },
+        "excl_degenerate": {
+          "n": 289429,
+          "sum": 289350.441898,
+          "mean": 0.999729,
+          "sd": 0.183291,
+          "min": 0.1,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 6.0,
+          "utterances_undefined_zero_en_tokens": 0
+        }
+      },
+      "casing_punct": {
+        "ends_with_period": 0.781429,
+        "ends_with_exclamation": 0.01012,
+        "ends_with_question": 0.023522,
+        "ends_with_any_terminal_punct": 0.815071,
+        "contains_digit": 0.0,
+        "contains_apostrophe": 0.101472,
+        "fully_lowercase": 0.002947,
+        "en_punctuation": {
+          "total_punctuation_chars": 617608,
+          "distinct_punctuation_chars": 18,
+          "top20": [
+            [
+              ".",
+              271145
+            ],
+            [
+              "\"",
+              171656
+            ],
+            [
+              ",",
+              101459
+            ],
+            [
+              "'",
+              32779
+            ],
+            [
+              "-",
+              24177
+            ],
+            [
+              "?",
+              8779
+            ],
+            [
+              "!",
+              4729
+            ],
+            [
+              ":",
+              1577
+            ],
+            [
+              ";",
+              1093
+            ],
+            [
+              "&",
+              72
+            ],
+            [
+              "(",
+              56
+            ],
+            [
+              ")",
+              56
+            ],
+            [
+              "[",
+              12
+            ],
+            [
+              "]",
+              12
+            ],
+            [
+              "_",
+              2
+            ],
+            [
+              "`",
+              2
+            ],
+            [
+              "%",
+              1
+            ],
+            [
+              "=",
+              1
+            ]
+          ],
+          "counts": {
+            ".": 271145,
+            "\"": 171656,
+            ",": 101459,
+            "'": 32779,
+            "-": 24177,
+            "?": 8779,
+            "!": 4729,
+            ":": 1577,
+            ";": 1093,
+            "&": 72,
+            "(": 56,
+            ")": 56,
+            "[": 12,
+            "]": 12,
+            "_": 2,
+            "`": 2,
+            "%": 1,
+            "=": 1
+          }
+        },
+        "de_punctuation": {
+          "total_punctuation_chars": 453940,
+          "distinct_punctuation_chars": 20,
+          "top20": [
+            [
+              ".",
+              274196
+            ],
+            [
+              ",",
+              118142
+            ],
+            [
+              "-",
+              33983
+            ],
+            [
+              "?",
+              9169
+            ],
+            [
+              "\"",
+              6439
+            ],
+            [
+              "!",
+              4644
+            ],
+            [
+              ":",
+              2337
+            ],
+            [
+              "'",
+              1899
+            ],
+            [
+              ";",
+              829
+            ],
+            [
+              "(",
+              822
+            ],
+            [
+              ")",
+              821
+            ],
+            [
+              "[",
+              244
+            ],
+            [
+              "]",
+              244
+            ],
+            [
+              "&",
+              104
+            ],
+            [
+              "/",
+              46
+            ],
+            [
+              "*",
+              11
+            ],
+            [
+              "%",
+              4
+            ],
+            [
+              "`",
+              3
+            ],
+            [
+              "_",
+              2
+            ],
+            [
+              "=",
+              1
+            ]
+          ],
+          "counts": {
+            ".": 274196,
+            ",": 118142,
+            "-": 33983,
+            "?": 9169,
+            "\"": 6439,
+            "!": 4644,
+            ":": 2337,
+            "'": 1899,
+            ";": 829,
+            "(": 822,
+            ")": 821,
+            "[": 244,
+            "]": 244,
+            "&": 104,
+            "/": 46,
+            "*": 11,
+            "%": 4,
+            "`": 3,
+            "_": 2,
+            "=": 1
+          }
+        }
+      },
+      "duplicates": {
+        "all_rows": {
+          "en_sentences_total": 289430,
+          "en_sentences_distinct": 232975,
+          "en_sentences_repeated_types": 19108,
+          "en_sentences_redundant_rows": 56455,
+          "en_max_repeat_count": 21,
+          "en_top_repeated": [
+            [
+              "On our way to San Francisco, we were listening to reggae music and smoking weed.",
+              21
+            ],
+            [
+              "The USA and many other countries of the world have their independence day in July.",
+              19
+            ],
+            [
+              "What good would that do?",
+              18
+            ],
+            [
+              "The Beta version will be released soon.",
+              18
+            ],
+            [
+              "\"Let's pretend everything is prepped.\"",
+              18
+            ]
+          ],
+          "en_de_pairs_total": 289430,
+          "en_de_pairs_distinct": 232975,
+          "en_de_pairs_repeated_types": 19108,
+          "en_de_pairs_redundant_rows": 56455,
+          "en_de_max_repeat_count": 21,
+          "en_de_top_repeated": [
+            [
+              "On our way to San Francisco, we were listening to reggae music and smoking weed. ||| Auf unserem Weg nach San Francisco hörten wir Reggae-Musik und rauchten Gras.",
+              21
+            ],
+            [
+              "The USA and many other countries of the world have their independence day in July. ||| Die USA und viele andere Länder der Welt feiern ihren Unabhängigkeitstag im Juli.",
+              19
+            ],
+            [
+              "What good would that do? ||| Wofür wäre das denn gutgewesen?",
+              18
+            ],
+            [
+              "The Beta version will be released soon. ||| Die Beta-Version wird bald veröffentlicht.",
+              18
+            ],
+            [
+              "\"Let's pretend everything is prepped.\" ||| Lass uns so tun, als wäre alles vorbereitet.",
+              18
+            ]
+          ]
+        },
+        "excl_degenerate": {
+          "en_sentences_total": 289429,
+          "en_sentences_distinct": 232974,
+          "en_sentences_repeated_types": 19108,
+          "en_sentences_redundant_rows": 56455,
+          "en_max_repeat_count": 21,
+          "en_top_repeated": [
+            [
+              "On our way to San Francisco, we were listening to reggae music and smoking weed.",
+              21
+            ],
+            [
+              "The USA and many other countries of the world have their independence day in July.",
+              19
+            ],
+            [
+              "What good would that do?",
+              18
+            ],
+            [
+              "The Beta version will be released soon.",
+              18
+            ],
+            [
+              "\"Let's pretend everything is prepped.\"",
+              18
+            ]
+          ],
+          "en_de_pairs_total": 289429,
+          "en_de_pairs_distinct": 232974,
+          "en_de_pairs_repeated_types": 19108,
+          "en_de_pairs_redundant_rows": 56455,
+          "en_de_max_repeat_count": 21,
+          "en_de_top_repeated": [
+            [
+              "On our way to San Francisco, we were listening to reggae music and smoking weed. ||| Auf unserem Weg nach San Francisco hörten wir Reggae-Musik und rauchten Gras.",
+              21
+            ],
+            [
+              "The USA and many other countries of the world have their independence day in July. ||| Die USA und viele andere Länder der Welt feiern ihren Unabhängigkeitstag im Juli.",
+              19
+            ],
+            [
+              "What good would that do? ||| Wofür wäre das denn gutgewesen?",
+              18
+            ],
+            [
+              "The Beta version will be released soon. ||| Die Beta-Version wird bald veröffentlicht.",
+              18
+            ],
+            [
+              "\"Let's pretend everything is prepped.\" ||| Lass uns so tun, als wäre alles vorbereitet.",
+              18
+            ]
+          ]
+        }
+      },
+      "umlauts": {
+        "utterances_containing_umlaut_or_eszett": 162900,
+        "fraction_utterances": 0.56283,
+        "char_counts": {
+          "ä": 85694,
+          "ö": 40770,
+          "ü": 93734,
+          "Ä": 1304,
+          "Ö": 927,
+          "Ü": 2344,
+          "ß": 26599
+        },
+        "all_present": true
+      },
+      "oov": null,
+      "top25_en": [
+        [
+          "the",
+          183397
+        ],
+        [
+          "a",
+          80150
+        ],
+        [
+          "of",
+          74518
+        ],
+        [
+          "and",
+          63126
+        ],
+        [
+          "in",
+          60858
+        ],
+        [
+          "is",
+          54649
+        ],
+        [
+          "to",
+          54184
+        ],
+        [
+          "was",
+          41217
+        ],
+        [
+          "he",
+          25521
+        ],
+        [
+          "for",
+          22135
+        ],
+        [
+          "it",
+          21998
+        ],
+        [
+          "are",
+          21261
+        ],
+        [
+          "on",
+          18589
+        ],
+        [
+          "with",
+          17825
+        ],
+        [
+          "his",
+          17024
+        ],
+        [
+          "as",
+          16852
+        ],
+        [
+          "by",
+          16400
+        ],
+        [
+          "this",
+          14817
+        ],
+        [
+          "at",
+          13680
+        ],
+        [
+          "also",
+          13453
+        ],
+        [
+          "i",
+          13168
+        ],
+        [
+          "that",
+          11722
+        ],
+        [
+          "from",
+          11115
+        ],
+        [
+          "an",
+          10830
+        ],
+        [
+          "has",
+          10777
+        ]
+      ],
+      "top25_de": [
+        [
+          "der",
+          85664
+        ],
+        [
+          "die",
+          85199
+        ],
+        [
+          "und",
+          65301
+        ],
+        [
+          "in",
+          58913
+        ],
+        [
+          "von",
+          38260
+        ],
+        [
+          "ist",
+          34793
+        ],
+        [
+          "das",
+          33979
+        ],
+        [
+          "sie",
+          30855
+        ],
+        [
+          "er",
+          29981
+        ],
+        [
+          "ein",
+          29835
+        ],
+        [
+          "es",
+          29060
+        ],
+        [
+          "eine",
+          25760
+        ],
+        [
+          "zu",
+          25441
+        ],
+        [
+          "den",
+          24700
+        ],
+        [
+          "mit",
+          21950
+        ],
+        [
+          "wurde",
+          20312
+        ],
+        [
+          "sich",
+          19963
+        ],
+        [
+          "auf",
+          19936
+        ],
+        [
+          "für",
+          19385
+        ],
+        [
+          "als",
+          19042
+        ],
+        [
+          "war",
+          18925
+        ],
+        [
+          "im",
+          17690
+        ],
+        [
+          "des",
+          17158
+        ],
+        [
+          "ich",
+          16372
+        ],
+        [
+          "dem",
+          14630
+        ]
+      ],
+      "degenerate_examples": [
+        {
+          "id": "common_voice_en_16556180",
+          "client_id": "36670ba0e1c1a501ad3eb68a4dd15260cd5306910e94bde98b52ab5acf7a2705a57bb5bf783b20c3318b8064c87ecbd182db801eff85912ff739cfac23e13f7f",
+          "sentence": "\" \"",
+          "translation": ""
+        }
+      ]
+    },
+    "validation": {
+      "rows": 15531,
+      "unique_ids": 15531,
+      "duplicate_ids": 0,
+      "rows_degenerate": 0,
+      "rows_quote_only_sentence": 0,
+      "rows_excl_degenerate": 15531,
+      "shards": 8,
+      "on_disk_mb": 749.1,
+      "tokens": {
+        "en_total": 153016,
+        "de_total": 152278,
+        "en_total_excl_degenerate": 153016,
+        "de_total_excl_degenerate": 152278,
+        "en_mean_per_utterance": 9.852295,
+        "de_mean_per_utterance": 9.804778
+      },
+      "vocab": {
+        "en_case_sensitive": {
+          "all_rows": {
+            "types": 36178,
+            "tokens": 153016,
+            "type_token_ratio": 0.236433,
+            "hapax_types": 25340
+          },
+          "excl_degenerate": {
+            "types": 36178,
+            "tokens": 153016,
+            "type_token_ratio": 0.236433
+          }
+        },
+        "en_lowercased": {
+          "all_rows": {
+            "types": 33594,
+            "tokens": 153016,
+            "type_token_ratio": 0.219546,
+            "hapax_types": 23186
+          },
+          "excl_degenerate": {
+            "types": 33594,
+            "tokens": 153016,
+            "type_token_ratio": 0.219546
+          }
+        },
+        "de_case_sensitive": {
+          "all_rows": {
+            "types": 40822,
+            "tokens": 152278,
+            "type_token_ratio": 0.268075,
+            "hapax_types": 30293
+          },
+          "excl_degenerate": {
+            "types": 40822,
+            "tokens": 152278,
+            "type_token_ratio": 0.268075
+          }
+        },
+        "de_lowercased": {
+          "all_rows": {
+            "types": 39715,
+            "tokens": 152278,
+            "type_token_ratio": 0.260806,
+            "hapax_types": 29493
+          },
+          "excl_degenerate": {
+            "types": 39715,
+            "tokens": 152278,
+            "type_token_ratio": 0.260806
+          }
+        }
+      },
+      "speakers": {
+        "unique_client_ids": 4373,
+        "utterances_per_speaker": {
+          "speakers": 4373,
+          "n": 4373,
+          "sum": 15531.0,
+          "mean": 3.551566,
+          "sd": 1.259513,
+          "min": 1.0,
+          "p5": 1.0,
+          "median": 4.0,
+          "p95": 5.0,
+          "max": 5.0,
+          "speakers_with_1_utterance": 580,
+          "top5_speakers": [
+            [
+              "001324df11d9102ff7faae0c7b13ce45e5098f72a04306210a95fb379c21109ef514960cbcd5c5b03d6cfde0c0d19a80d79cbd1031298a084a42bea676686a99",
+              5
+            ],
+            [
+              "002378b4a0c9707177387e9407c270a0d93aacd12886dd5280456ca5bc0172318537f9c2d2ff964742bebe97f111cf85688756b95d0c2c27c70f36a2fb532686",
+              5
+            ],
+            [
+              "0025335d676c57a7103e733abf211b9499406be7687ccd8e5746641df3c037f825f45106bd9048a5f7bfeb9ba7f4ad277821d1b22670303fadc1a7d0030a269b",
+              5
+            ],
+            [
+              "003dfa6cb5f8f9dfc1d56d9257d01cf58fe167db46811ce1aee13ec18caab5fca4ac4ab45574d0299715a733bba1cc7cda5aa6758d49f2207d507e042fc1839a",
+              5
+            ],
+            [
+              "0042fe37ba83ce36777e529aa86804bcb408d29e581fbced749f4c9bdf01a73e2745957db879aadf1f4c57a96aa28176f3841bbe8a3ce4961dddd594cd295194",
+              5
+            ]
+          ]
+        }
+      },
+      "lengths": {
+        "en_tokens": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 153016.0,
+            "mean": 9.852295,
+            "sd": 2.936341,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 14.0,
+            "max": 32.0
+          },
+          "excl_degenerate": {
+            "n": 15531,
+            "sum": 153016.0,
+            "mean": 9.852295,
+            "sd": 2.936341,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 14.0,
+            "max": 32.0
+          }
+        },
+        "de_tokens": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 152278.0,
+            "mean": 9.804778,
+            "sd": 3.267413,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 15.0,
+            "max": 28.0
+          },
+          "excl_degenerate": {
+            "n": 15531,
+            "sum": 152278.0,
+            "mean": 9.804778,
+            "sd": 3.267413,
+            "min": 1.0,
+            "p5": 5.0,
+            "median": 10.0,
+            "p95": 15.0,
+            "max": 28.0
+          }
+        },
+        "en_chars": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 928052.0,
+            "mean": 59.754813,
+            "sd": 20.304061,
+            "min": 5.0,
+            "p5": 26.0,
+            "median": 60.0,
+            "p95": 92.0,
+            "max": 169.0
+          },
+          "excl_degenerate": {
+            "n": 15531,
+            "sum": 928052.0,
+            "mean": 59.754813,
+            "sd": 20.304061,
+            "min": 5.0,
+            "p5": 26.0,
+            "median": 60.0,
+            "p95": 92.0,
+            "max": 169.0
+          }
+        },
+        "de_chars": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 1053042.0,
+            "mean": 67.802588,
+            "sd": 24.389046,
+            "min": 5.0,
+            "p5": 29.0,
+            "median": 68.0,
+            "p95": 109.0,
+            "max": 216.0
+          },
+          "excl_degenerate": {
+            "n": 15531,
+            "sum": 1053042.0,
+            "mean": 67.802588,
+            "sd": 24.389046,
+            "min": 5.0,
+            "p5": 29.0,
+            "median": 68.0,
+            "p95": 109.0,
+            "max": 216.0
+          }
+        }
+      },
+      "ratio_de_en": {
+        "all_rows": {
+          "n": 15531,
+          "sum": 15570.500599,
+          "mean": 1.002543,
+          "sd": 0.1876,
+          "min": 0.142857,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 3.2,
+          "utterances_undefined_zero_en_tokens": 0
+        },
+        "excl_degenerate": {
+          "n": 15531,
+          "sum": 15570.500599,
+          "mean": 1.002543,
+          "sd": 0.1876,
+          "min": 0.142857,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 3.2,
+          "utterances_undefined_zero_en_tokens": 0
+        }
+      },
+      "casing_punct": {
+        "ends_with_period": 0.792286,
+        "ends_with_exclamation": 0.009401,
+        "ends_with_question": 0.01893,
+        "ends_with_any_terminal_punct": 0.820617,
+        "contains_digit": 0.0,
+        "contains_apostrophe": 0.105595,
+        "fully_lowercase": 0.00161,
+        "en_punctuation": {
+          "total_punctuation_chars": 34834,
+          "distinct_punctuation_chars": 12,
+          "top20": [
+            [
+              ".",
+              14907
+            ],
+            [
+              "\"",
+              10202
+            ],
+            [
+              ",",
+              5693
+            ],
+            [
+              "'",
+              1808
+            ],
+            [
+              "-",
+              1426
+            ],
+            [
+              "?",
+              389
+            ],
+            [
+              "!",
+              237
+            ],
+            [
+              ":",
+              90
+            ],
+            [
+              ";",
+              77
+            ],
+            [
+              "(",
+              2
+            ],
+            [
+              ")",
+              2
+            ],
+            [
+              "&",
+              1
+            ]
+          ],
+          "counts": {
+            ".": 14907,
+            "\"": 10202,
+            ",": 5693,
+            "'": 1808,
+            "-": 1426,
+            "?": 389,
+            "!": 237,
+            ":": 90,
+            ";": 77,
+            "(": 2,
+            ")": 2,
+            "&": 1
+          }
+        },
+        "de_punctuation": {
+          "total_punctuation_chars": 24622,
+          "distinct_punctuation_chars": 16,
+          "top20": [
+            [
+              ".",
+              15096
+            ],
+            [
+              ",",
+              6343
+            ],
+            [
+              "-",
+              1972
+            ],
+            [
+              "?",
+              392
+            ],
+            [
+              "!",
+              232
+            ],
+            [
+              "\"",
+              147
+            ],
+            [
+              ":",
+              137
+            ],
+            [
+              "'",
+              99
+            ],
+            [
+              "(",
+              56
+            ],
+            [
+              ")",
+              56
+            ],
+            [
+              ";",
+              55
+            ],
+            [
+              "[",
+              13
+            ],
+            [
+              "]",
+              13
+            ],
+            [
+              "&",
+              6
+            ],
+            [
+              "/",
+              3
+            ],
+            [
+              "%",
+              2
+            ]
+          ],
+          "counts": {
+            ".": 15096,
+            ",": 6343,
+            "-": 1972,
+            "?": 392,
+            "!": 232,
+            "\"": 147,
+            ":": 137,
+            "'": 99,
+            "(": 56,
+            ")": 56,
+            ";": 55,
+            "[": 13,
+            "]": 13,
+            "&": 6,
+            "/": 3,
+            "%": 2
+          }
+        }
+      },
+      "duplicates": {
+        "all_rows": {
+          "en_sentences_total": 15531,
+          "en_sentences_distinct": 15531,
+          "en_sentences_repeated_types": 0,
+          "en_sentences_redundant_rows": 0,
+          "en_max_repeat_count": 1,
+          "en_top_repeated": [
+            [
+              "When water is scarce, avoid wasting it.",
+              1
+            ],
+            [
+              "You will drive with her to her door.",
+              1
+            ],
+            [
+              "Celia shrank back, shivering.",
+              1
+            ],
+            [
+              "Have you got a ring?",
+              1
+            ],
+            [
+              "\"I didn't even ask him.\"",
+              1
+            ]
+          ],
+          "en_de_pairs_total": 15531,
+          "en_de_pairs_distinct": 15531,
+          "en_de_pairs_repeated_types": 0,
+          "en_de_pairs_redundant_rows": 0,
+          "en_de_max_repeat_count": 1,
+          "en_de_top_repeated": [
+            [
+              "When water is scarce, avoid wasting it. ||| Wenn Wasser knapp ist, verschwenden Sie es nicht.",
+              1
+            ],
+            [
+              "You will drive with her to her door. ||| Du fährst mit ihr bis zu ihrer Tür.",
+              1
+            ],
+            [
+              "Celia shrank back, shivering. ||| Celia schreckte zurück und zitterte.",
+              1
+            ],
+            [
+              "Have you got a ring? ||| Haben Sie einen Ring?",
+              1
+            ],
+            [
+              "\"I didn't even ask him.\" ||| Ich habe ihn nicht einmal gefragt.",
+              1
+            ]
+          ]
+        },
+        "excl_degenerate": {
+          "en_sentences_total": 15531,
+          "en_sentences_distinct": 15531,
+          "en_sentences_repeated_types": 0,
+          "en_sentences_redundant_rows": 0,
+          "en_max_repeat_count": 1,
+          "en_top_repeated": [
+            [
+              "When water is scarce, avoid wasting it.",
+              1
+            ],
+            [
+              "You will drive with her to her door.",
+              1
+            ],
+            [
+              "Celia shrank back, shivering.",
+              1
+            ],
+            [
+              "Have you got a ring?",
+              1
+            ],
+            [
+              "\"I didn't even ask him.\"",
+              1
+            ]
+          ],
+          "en_de_pairs_total": 15531,
+          "en_de_pairs_distinct": 15531,
+          "en_de_pairs_repeated_types": 0,
+          "en_de_pairs_redundant_rows": 0,
+          "en_de_max_repeat_count": 1,
+          "en_de_top_repeated": [
+            [
+              "When water is scarce, avoid wasting it. ||| Wenn Wasser knapp ist, verschwenden Sie es nicht.",
+              1
+            ],
+            [
+              "You will drive with her to her door. ||| Du fährst mit ihr bis zu ihrer Tür.",
+              1
+            ],
+            [
+              "Celia shrank back, shivering. ||| Celia schreckte zurück und zitterte.",
+              1
+            ],
+            [
+              "Have you got a ring? ||| Haben Sie einen Ring?",
+              1
+            ],
+            [
+              "\"I didn't even ask him.\" ||| Ich habe ihn nicht einmal gefragt.",
+              1
+            ]
+          ]
+        }
+      },
+      "umlauts": {
+        "utterances_containing_umlaut_or_eszett": 8695,
+        "fraction_utterances": 0.559848,
+        "char_counts": {
+          "ä": 4540,
+          "ö": 2245,
+          "ü": 5096,
+          "Ä": 72,
+          "Ö": 59,
+          "Ü": 136,
+          "ß": 1352
+        },
+        "all_present": true
+      },
+      "oov": {
+        "reference_split": "train",
+        "reference_vocab": "lowercased whitespace tokens of the train 'sentence' column, all rows",
+        "reference_vocab_size": 204986,
+        "all_rows": {
+          "tokens_scored": 153016,
+          "oov_tokens": 8666,
+          "oov_token_rate": 0.056635,
+          "sentences_scored": 15531,
+          "oov_sentences": 6118,
+          "oov_sentence_rate": 0.393922,
+          "top10_oov_types": [
+            [
+              "barrymore",
+              3
+            ],
+            [
+              "junta",
+              3
+            ],
+            [
+              "quarrels",
+              3
+            ],
+            [
+              "telephoned",
+              2
+            ],
+            [
+              "huntley",
+              2
+            ],
+            [
+              "rainbow.",
+              2
+            ],
+            [
+              "puritanism",
+              2
+            ],
+            [
+              "\"where'd",
+              2
+            ],
+            [
+              "nuxalk",
+              2
+            ],
+            [
+              "mindless",
+              2
+            ]
+          ]
+        },
+        "excl_degenerate": {
+          "tokens_scored": 153016,
+          "oov_tokens": 8666,
+          "oov_token_rate": 0.056635,
+          "sentences_scored": 15531,
+          "oov_sentences": 6118,
+          "oov_sentence_rate": 0.393922,
+          "top10_oov_types": [
+            [
+              "barrymore",
+              3
+            ],
+            [
+              "junta",
+              3
+            ],
+            [
+              "quarrels",
+              3
+            ],
+            [
+              "telephoned",
+              2
+            ],
+            [
+              "huntley",
+              2
+            ],
+            [
+              "rainbow.",
+              2
+            ],
+            [
+              "puritanism",
+              2
+            ],
+            [
+              "\"where'd",
+              2
+            ],
+            [
+              "nuxalk",
+              2
+            ],
+            [
+              "mindless",
+              2
+            ]
+          ]
+        }
+      },
+      "top25_en": [
+        [
+          "the",
+          10121
+        ],
+        [
+          "of",
+          4184
+        ],
+        [
+          "a",
+          3790
+        ],
+        [
+          "and",
+          3479
+        ],
+        [
+          "in",
+          3192
+        ],
+        [
+          "is",
+          3044
+        ],
+        [
+          "to",
+          2826
+        ],
+        [
+          "was",
+          2368
+        ],
+        [
+          "he",
+          1437
+        ],
+        [
+          "for",
+          1250
+        ],
+        [
+          "it",
+          1232
+        ],
+        [
+          "are",
+          1137
+        ],
+        [
+          "as",
+          1049
+        ],
+        [
+          "his",
+          938
+        ],
+        [
+          "by",
+          928
+        ],
+        [
+          "with",
+          909
+        ],
+        [
+          "on",
+          893
+        ],
+        [
+          "also",
+          800
+        ],
+        [
+          "this",
+          784
+        ],
+        [
+          "at",
+          665
+        ],
+        [
+          "has",
+          619
+        ],
+        [
+          "be",
+          587
+        ],
+        [
+          "that",
+          587
+        ],
+        [
+          "an",
+          583
+        ],
+        [
+          "from",
+          582
+        ]
+      ],
+      "top25_de": [
+        [
+          "die",
+          4773
+        ],
+        [
+          "der",
+          4739
+        ],
+        [
+          "und",
+          3598
+        ],
+        [
+          "in",
+          3054
+        ],
+        [
+          "von",
+          2103
+        ],
+        [
+          "ist",
+          1944
+        ],
+        [
+          "das",
+          1927
+        ],
+        [
+          "er",
+          1717
+        ],
+        [
+          "es",
+          1662
+        ],
+        [
+          "sie",
+          1601
+        ],
+        [
+          "ein",
+          1449
+        ],
+        [
+          "den",
+          1349
+        ],
+        [
+          "zu",
+          1323
+        ],
+        [
+          "eine",
+          1281
+        ],
+        [
+          "als",
+          1168
+        ],
+        [
+          "wurde",
+          1164
+        ],
+        [
+          "mit",
+          1155
+        ],
+        [
+          "war",
+          1105
+        ],
+        [
+          "für",
+          1078
+        ],
+        [
+          "sich",
+          1012
+        ],
+        [
+          "auf",
+          955
+        ],
+        [
+          "des",
+          946
+        ],
+        [
+          "auch",
+          874
+        ],
+        [
+          "dem",
+          835
+        ],
+        [
+          "im",
+          830
+        ]
+      ],
+      "degenerate_examples": []
+    },
+    "test": {
+      "rows": 15531,
+      "unique_ids": 15531,
+      "duplicate_ids": 0,
+      "rows_degenerate": 1,
+      "rows_quote_only_sentence": 1,
+      "rows_excl_degenerate": 15530,
+      "shards": 8,
+      "on_disk_mb": 707.3,
+      "tokens": {
+        "en_total": 141337,
+        "de_total": 140612,
+        "en_total_excl_degenerate": 141336,
+        "de_total_excl_degenerate": 140612,
+        "en_mean_per_utterance": 9.100315,
+        "de_mean_per_utterance": 9.053635
+      },
+      "vocab": {
+        "en_case_sensitive": {
+          "all_rows": {
+            "types": 29598,
+            "tokens": 141337,
+            "type_token_ratio": 0.209414,
+            "hapax_types": 19858
+          },
+          "excl_degenerate": {
+            "types": 29598,
+            "tokens": 141336,
+            "type_token_ratio": 0.209416
+          }
+        },
+        "en_lowercased": {
+          "all_rows": {
+            "types": 27523,
+            "tokens": 141337,
+            "type_token_ratio": 0.194733,
+            "hapax_types": 18172
+          },
+          "excl_degenerate": {
+            "types": 27523,
+            "tokens": 141336,
+            "type_token_ratio": 0.194735
+          }
+        },
+        "de_case_sensitive": {
+          "all_rows": {
+            "types": 34569,
+            "tokens": 140612,
+            "type_token_ratio": 0.245847,
+            "hapax_types": 24809
+          },
+          "excl_degenerate": {
+            "types": 34569,
+            "tokens": 140612,
+            "type_token_ratio": 0.245847
+          }
+        },
+        "de_lowercased": {
+          "all_rows": {
+            "types": 33269,
+            "tokens": 140612,
+            "type_token_ratio": 0.236601,
+            "hapax_types": 23861
+          },
+          "excl_degenerate": {
+            "types": 33269,
+            "tokens": 140612,
+            "type_token_ratio": 0.236601
+          }
+        }
+      },
+      "speakers": {
+        "unique_client_ids": 9472,
+        "utterances_per_speaker": {
+          "speakers": 9472,
+          "n": 9472,
+          "sum": 15531.0,
+          "mean": 1.639675,
+          "sd": 0.746315,
+          "min": 1.0,
+          "p5": 1.0,
+          "median": 1.0,
+          "p95": 3.0,
+          "max": 3.0,
+          "speakers_with_1_utterance": 4959,
+          "top5_speakers": [
+            [
+              "003ad9065c19fc9a056cee28358710cf710b40976981a798ef82019065b10da97e8e9ab7806f2466115ea42a364261228065d244e1adfc6d9c0c6ace38e8158d",
+              3
+            ],
+            [
+              "0064355d892b8d37c6105e71a0e1527ce5409ecef3ee62e8fe393654ceb5d130f25709f8d5fd3244200467e75483be533823f9bdce11b09436b9a63adbe87a21",
+              3
+            ],
+            [
+              "006c4777f5e5e9061f533ba33ff0212cdce8beab7c92ae8a1344c0e51524d6fa4adece16a9b75a99f07a3c698c006594a6331935e44d2a12eb8905a6d13ca597",
+              3
+            ],
+            [
+              "0091e3735855f1975c3e1b998e14b9fd9b5896ded79a577b415d32afe38cc80fcfe994bb6ce1ea87f1cf9f3cfa4f4765283086189b1877bfed11c83b02f3e479",
+              3
+            ],
+            [
+              "00a46a27afb6e089076fa667263a69f97d00e0ad927f4d2cb777da19e73cd6a926c7665ab8a7152b1fab97d3bc4ff6db989ef3b59a274b5f19a76f92760601b1",
+              3
+            ]
+          ]
+        }
+      },
+      "lengths": {
+        "en_tokens": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 141337.0,
+            "mean": 9.100315,
+            "sd": 3.454308,
+            "min": 1.0,
+            "p5": 4.0,
+            "median": 9.0,
+            "p95": 14.0,
+            "max": 34.0
+          },
+          "excl_degenerate": {
+            "n": 15530,
+            "sum": 141336.0,
+            "mean": 9.100837,
+            "sd": 3.453807,
+            "min": 1.0,
+            "p5": 4.0,
+            "median": 9.0,
+            "p95": 14.0,
+            "max": 34.0
+          }
+        },
+        "de_tokens": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 140612.0,
+            "mean": 9.053635,
+            "sd": 3.559288,
+            "min": 0.0,
+            "p5": 4.0,
+            "median": 9.0,
+            "p95": 15.0,
+            "max": 35.0
+          },
+          "excl_degenerate": {
+            "n": 15530,
+            "sum": 140612.0,
+            "mean": 9.054218,
+            "sd": 3.558661,
+            "min": 1.0,
+            "p5": 4.0,
+            "median": 9.0,
+            "p95": 15.0,
+            "max": 35.0
+          }
+        },
+        "en_chars": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 805023.0,
+            "mean": 51.833301,
+            "sd": 21.729531,
+            "min": 2.0,
+            "p5": 20.0,
+            "median": 49.0,
+            "p95": 89.0,
+            "max": 192.0
+          },
+          "excl_degenerate": {
+            "n": 15530,
+            "sum": 805021.0,
+            "mean": 51.83651,
+            "sd": 21.726551,
+            "min": 5.0,
+            "p5": 20.0,
+            "median": 49.0,
+            "p95": 89.0,
+            "max": 192.0
+          }
+        },
+        "de_chars": {
+          "all_rows": {
+            "n": 15531,
+            "sum": 922188.0,
+            "mean": 59.377246,
+            "sd": 25.24036,
+            "min": 0.0,
+            "p5": 23.0,
+            "median": 57.0,
+            "p95": 103.0,
+            "max": 213.0
+          },
+          "excl_degenerate": {
+            "n": 15530,
+            "sum": 922188.0,
+            "mean": 59.381069,
+            "sd": 25.236675,
+            "min": 1.0,
+            "p5": 23.0,
+            "median": 57.0,
+            "p95": 103.0,
+            "max": 213.0
+          }
+        }
+      },
+      "ratio_de_en": {
+        "all_rows": {
+          "n": 15531,
+          "sum": 15677.769357,
+          "mean": 1.00945,
+          "sd": 0.197583,
+          "min": 0.0,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 2.666667,
+          "utterances_undefined_zero_en_tokens": 0
+        },
+        "excl_degenerate": {
+          "n": 15530,
+          "sum": 15677.769357,
+          "mean": 1.009515,
+          "sd": 0.197423,
+          "min": 0.071429,
+          "p5": 0.727273,
+          "median": 1.0,
+          "p95": 1.333333,
+          "max": 2.666667,
+          "utterances_undefined_zero_en_tokens": 0
+        }
+      },
+      "casing_punct": {
+        "ends_with_period": 0.695319,
+        "ends_with_exclamation": 0.018028,
+        "ends_with_question": 0.060138,
+        "ends_with_any_terminal_punct": 0.773485,
+        "contains_digit": 0.0,
+        "contains_apostrophe": 0.15131,
+        "fully_lowercase": 0.005473,
+        "en_punctuation": {
+          "total_punctuation_chars": 33076,
+          "distinct_punctuation_chars": 15,
+          "top20": [
+            [
+              ".",
+              13513
+            ],
+            [
+              "\"",
+              9472
+            ],
+            [
+              ",",
+              4916
+            ],
+            [
+              "'",
+              2631
+            ],
+            [
+              "?",
+              1221
+            ],
+            [
+              "-",
+              769
+            ],
+            [
+              "!",
+              435
+            ],
+            [
+              ":",
+              62
+            ],
+            [
+              ";",
+              45
+            ],
+            [
+              "(",
+              3
+            ],
+            [
+              ")",
+              3
+            ],
+            [
+              "&",
+              2
+            ],
+            [
+              "+",
+              2
+            ],
+            [
+              "/",
+              1
+            ],
+            [
+              "`",
+              1
+            ]
+          ],
+          "counts": {
+            ".": 13513,
+            "\"": 9472,
+            ",": 4916,
+            "'": 2631,
+            "?": 1221,
+            "-": 769,
+            "!": 435,
+            ":": 62,
+            ";": 45,
+            "(": 3,
+            ")": 3,
+            "&": 2,
+            "+": 2,
+            "/": 1,
+            "`": 1
+          }
+        },
+        "de_punctuation": {
+          "total_punctuation_chars": 23569,
+          "distinct_punctuation_chars": 16,
+          "top20": [
+            [
+              ".",
+              13652
+            ],
+            [
+              ",",
+              6770
+            ],
+            [
+              "?",
+              1251
+            ],
+            [
+              "-",
+              1160
+            ],
+            [
+              "!",
+              428
+            ],
+            [
+              ":",
+              100
+            ],
+            [
+              "'",
+              64
+            ],
+            [
+              "\"",
+              56
+            ],
+            [
+              ";",
+              44
+            ],
+            [
+              "(",
+              14
+            ],
+            [
+              ")",
+              14
+            ],
+            [
+              "[",
+              5
+            ],
+            [
+              "]",
+              5
+            ],
+            [
+              "+",
+              3
+            ],
+            [
+              "/",
+              2
+            ],
+            [
+              "&",
+              1
+            ]
+          ],
+          "counts": {
+            ".": 13652,
+            ",": 6770,
+            "?": 1251,
+            "-": 1160,
+            "!": 428,
+            ":": 100,
+            "'": 64,
+            "\"": 56,
+            ";": 44,
+            "(": 14,
+            ")": 14,
+            "[": 5,
+            "]": 5,
+            "+": 3,
+            "/": 2,
+            "&": 1
+          }
+        }
+      },
+      "duplicates": {
+        "all_rows": {
+          "en_sentences_total": 15531,
+          "en_sentences_distinct": 15531,
+          "en_sentences_repeated_types": 0,
+          "en_sentences_redundant_rows": 0,
+          "en_max_repeat_count": 1,
+          "en_top_repeated": [
+            [
+              "\"She'll be all right.\"",
+              1
+            ],
+            [
+              "\"All's well that ends well.\"",
+              1
+            ],
+            [
+              "Do you mean it?",
+              1
+            ],
+            [
+              "The new patch is less invasive than the old one, but still causes regressions.",
+              1
+            ],
+            [
+              "How is Mozilla going to handle ambiguities like queue and cue?",
+              1
+            ]
+          ],
+          "en_de_pairs_total": 15531,
+          "en_de_pairs_distinct": 15531,
+          "en_de_pairs_repeated_types": 0,
+          "en_de_pairs_redundant_rows": 0,
+          "en_de_max_repeat_count": 1,
+          "en_de_top_repeated": [
+            [
+              "\"She'll be all right.\" ||| Sie wird schon in Ordnung sein.",
+              1
+            ],
+            [
+              "\"All's well that ends well.\" ||| Ende gut, alles gut.",
+              1
+            ],
+            [
+              "Do you mean it? ||| Meinst du das wirklich so?",
+              1
+            ],
+            [
+              "The new patch is less invasive than the old one, but still causes regressions. ||| Das neue Pflaster ist weniger invasiv als das alte, führt aber immer noch zu Rückfällen.",
+              1
+            ],
+            [
+              "How is Mozilla going to handle ambiguities like queue and cue? ||| Wie geht Mozilla mit Doppeldeutigkeiten um, wie bei „queue“ und „cue“?",
+              1
+            ]
+          ]
+        },
+        "excl_degenerate": {
+          "en_sentences_total": 15530,
+          "en_sentences_distinct": 15530,
+          "en_sentences_repeated_types": 0,
+          "en_sentences_redundant_rows": 0,
+          "en_max_repeat_count": 1,
+          "en_top_repeated": [
+            [
+              "\"She'll be all right.\"",
+              1
+            ],
+            [
+              "\"All's well that ends well.\"",
+              1
+            ],
+            [
+              "Do you mean it?",
+              1
+            ],
+            [
+              "The new patch is less invasive than the old one, but still causes regressions.",
+              1
+            ],
+            [
+              "How is Mozilla going to handle ambiguities like queue and cue?",
+              1
+            ]
+          ],
+          "en_de_pairs_total": 15530,
+          "en_de_pairs_distinct": 15530,
+          "en_de_pairs_repeated_types": 0,
+          "en_de_pairs_redundant_rows": 0,
+          "en_de_max_repeat_count": 1,
+          "en_de_top_repeated": [
+            [
+              "\"She'll be all right.\" ||| Sie wird schon in Ordnung sein.",
+              1
+            ],
+            [
+              "\"All's well that ends well.\" ||| Ende gut, alles gut.",
+              1
+            ],
+            [
+              "Do you mean it? ||| Meinst du das wirklich so?",
+              1
+            ],
+            [
+              "The new patch is less invasive than the old one, but still causes regressions. ||| Das neue Pflaster ist weniger invasiv als das alte, führt aber immer noch zu Rückfällen.",
+              1
+            ],
+            [
+              "How is Mozilla going to handle ambiguities like queue and cue? ||| Wie geht Mozilla mit Doppeldeutigkeiten um, wie bei „queue“ und „cue“?",
+              1
+            ]
+          ]
+        }
+      },
+      "umlauts": {
+        "utterances_containing_umlaut_or_eszett": 8124,
+        "fraction_utterances": 0.523083,
+        "char_counts": {
+          "ä": 4009,
+          "ö": 1955,
+          "ü": 4569,
+          "Ä": 63,
+          "Ö": 44,
+          "Ü": 110,
+          "ß": 1341
+        },
+        "all_present": true
+      },
+      "oov": {
+        "reference_split": "train",
+        "reference_vocab": "lowercased whitespace tokens of the train 'sentence' column, all rows",
+        "reference_vocab_size": 204986,
+        "all_rows": {
+          "tokens_scored": 141337,
+          "oov_tokens": 6390,
+          "oov_token_rate": 0.045211,
+          "sentences_scored": 15531,
+          "oov_sentences": 4857,
+          "oov_sentence_rate": 0.312729,
+          "top10_oov_types": [
+            [
+              "alchemist.\"",
+              14
+            ],
+            [
+              "omens",
+              11
+            ],
+            [
+              "alchemist,",
+              7
+            ],
+            [
+              "fatima.",
+              6
+            ],
+            [
+              "englishman,",
+              6
+            ],
+            [
+              "destiny,",
+              5
+            ],
+            [
+              "alchemy.",
+              5
+            ],
+            [
+              "\"\"\"where",
+              5
+            ],
+            [
+              "\"she'll",
+              4
+            ],
+            [
+              "feel?",
+              4
+            ]
+          ]
+        },
+        "excl_degenerate": {
+          "tokens_scored": 141336,
+          "oov_tokens": 6390,
+          "oov_token_rate": 0.045211,
+          "sentences_scored": 15530,
+          "oov_sentences": 4857,
+          "oov_sentence_rate": 0.31275,
+          "top10_oov_types": [
+            [
+              "alchemist.\"",
+              14
+            ],
+            [
+              "omens",
+              11
+            ],
+            [
+              "alchemist,",
+              7
+            ],
+            [
+              "fatima.",
+              6
+            ],
+            [
+              "englishman,",
+              6
+            ],
+            [
+              "destiny,",
+              5
+            ],
+            [
+              "alchemy.",
+              5
+            ],
+            [
+              "\"\"\"where",
+              5
+            ],
+            [
+              "\"she'll",
+              4
+            ],
+            [
+              "feel?",
+              4
+            ]
+          ]
+        }
+      },
+      "top25_en": [
+        [
+          "the",
+          9201
+        ],
+        [
+          "a",
+          4457
+        ],
+        [
+          "of",
+          3206
+        ],
+        [
+          "to",
+          3105
+        ],
+        [
+          "and",
+          2782
+        ],
+        [
+          "in",
+          2643
+        ],
+        [
+          "is",
+          2439
+        ],
+        [
+          "was",
+          1790
+        ],
+        [
+          "he",
+          1314
+        ],
+        [
+          "you",
+          1225
+        ],
+        [
+          "i",
+          1153
+        ],
+        [
+          "it",
+          1126
+        ],
+        [
+          "for",
+          1012
+        ],
+        [
+          "on",
+          997
+        ],
+        [
+          "are",
+          947
+        ],
+        [
+          "with",
+          922
+        ],
+        [
+          "that",
+          894
+        ],
+        [
+          "his",
+          836
+        ],
+        [
+          "this",
+          663
+        ],
+        [
+          "at",
+          657
+        ],
+        [
+          "as",
+          657
+        ],
+        [
+          "be",
+          607
+        ],
+        [
+          "have",
+          606
+        ],
+        [
+          "by",
+          586
+        ],
+        [
+          "an",
+          540
+        ]
+      ],
+      "top25_de": [
+        [
+          "der",
+          4065
+        ],
+        [
+          "die",
+          3847
+        ],
+        [
+          "und",
+          2919
+        ],
+        [
+          "in",
+          2446
+        ],
+        [
+          "sie",
+          2114
+        ],
+        [
+          "das",
+          1902
+        ],
+        [
+          "ist",
+          1787
+        ],
+        [
+          "ein",
+          1748
+        ],
+        [
+          "es",
+          1677
+        ],
+        [
+          "ich",
+          1610
+        ],
+        [
+          "von",
+          1499
+        ],
+        [
+          "er",
+          1464
+        ],
+        [
+          "zu",
+          1458
+        ],
+        [
+          "den",
+          1303
+        ],
+        [
+          "eine",
+          1288
+        ],
+        [
+          "mit",
+          1161
+        ],
+        [
+          "auf",
+          1112
+        ],
+        [
+          "sich",
+          978
+        ],
+        [
+          "nicht",
+          913
+        ],
+        [
+          "war",
+          902
+        ],
+        [
+          "als",
+          779
+        ],
+        [
+          "für",
+          763
+        ],
+        [
+          "dem",
+          742
+        ],
+        [
+          "im",
+          722
+        ],
+        [
+          "einem",
+          669
+        ]
+      ],
+      "degenerate_examples": [
+        {
+          "id": "common_voice_en_16759015",
+          "client_id": "2a23c7be6a9665215496be5e793ad9a334721810990672cf2a741ca9baf3cece4c179b03d5139eadb1723c64a7e58811361e863201774851adae23bfa08bb30d",
+          "sentence": "\"\"",
+          "translation": ""
+        }
+      ]
+    }
+  },
+  "samples": {
+    "aligned_pairs": [
+      {
+        "split": "test",
+        "row_index": 2588,
+        "id": "common_voice_en_627876",
+        "en": "Before the sun had reached its high point, five hundred tribesmen appeared on the horizon.",
+        "de": "Bevor die Sonne ihren Zenit erreicht hatte, erschienen am Horizont fünfhundert Stammesleute."
+      },
+      {
+        "split": "test",
+        "row_index": 5177,
+        "id": "common_voice_en_39803",
+        "en": "The decision was already made.",
+        "de": "Die Entscheidung war schon längst gefallen."
+      },
+      {
+        "split": "test",
+        "row_index": 7765,
+        "id": "common_voice_en_596854",
+        "en": "Nobody knows where she got it.",
+        "de": "Niemand weiß, wo sie das bekommen hat."
+      },
+      {
+        "split": "test",
+        "row_index": 10354,
+        "id": "common_voice_en_651204",
+        "en": "Not to break is better than to mend.",
+        "de": "Nicht kaputt zu gehen ist besser als reparieren."
+      },
+      {
+        "split": "test",
+        "row_index": 12942,
+        "id": "common_voice_en_19978306",
+        "en": "These cars need many axles to distribute the weight.",
+        "de": "Diese Autos brauchen mehrere Achsen, um das Gewicht zu verteilen."
+      }
+    ]
+  },
+  "audio": {
+    "method": {
+      "n_total": 3000,
+      "seed": 13,
+      "floor_per_split": 400,
+      "allocation": {
+        "train": 2200,
+        "validation": 400,
+        "test": 400
+      },
+      "draw": "numpy default_rng(13).integers(0, rows_in_split, size=n), with replacement over the clip stream",
+      "decoder": "soundfile.read on the parquet `audio.bytes` field, one full decode per draw",
+      "clips_scored_total": 3000,
+      "decode_errors_total": 0,
+      "pooled_clips": 3000
+    },
+    "allocation": {
+      "train": 2200,
+      "validation": 400,
+      "test": 400
+    },
+    "per_split": {
+      "train": {
+        "clips_requested": 2200,
+        "clips_distinct": 2193,
+        "duplicate_draws": 7,
+        "clips_decoded": 2200,
+        "decode_errors": 0,
+        "decode_error_examples": [],
+        "sample_rates": {
+          "48000": 2200
+        },
+        "channels": {
+          "1": 2200
+        },
+        "duration_sec": {
+          "n": 2200,
+          "sum": 11851.944,
+          "mean": 5.387247,
+          "sd": 1.625798,
+          "min": 1.656,
+          "p5": 2.952,
+          "median": 5.256,
+          "p95": 8.3292,
+          "max": 12.216
+        },
+        "mean_duration_sec": 5.387247,
+        "median_duration_sec": 5.256,
+        "p95_duration_sec": 8.3292,
+        "total_sampled_duration_sec": 11851.944,
+        "mean_duration_ci95_sec": 0.067938,
+        "mp3_bytes": {
+          "mean": 43148.898636,
+          "median": 42093.0,
+          "sd": 13005.782769
+        },
+        "rows_in_split": 289430,
+        "sampled_coverage_of_split": 0.007601,
+        "estimated_total_hours": 433.12,
+        "estimated_total_hours_ci95": 5.462,
+        "duration_histogram": [
+          {
+            "bucket": "0-3 s",
+            "count": 115,
+            "pct": 0.052273
+          },
+          {
+            "bucket": "3-6 s",
+            "count": 1326,
+            "pct": 0.602727
+          },
+          {
+            "bucket": "6-10 s",
+            "count": 747,
+            "pct": 0.339545
+          },
+          {
+            "bucket": "10-20 s",
+            "count": 12,
+            "pct": 0.005455
+          },
+          {
+            "bucket": ">20 s",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "validation": {
+        "clips_requested": 400,
+        "clips_distinct": 396,
+        "duplicate_draws": 4,
+        "clips_decoded": 400,
+        "decode_errors": 0,
+        "decode_error_examples": [],
+        "sample_rates": {
+          "48000": 400
+        },
+        "channels": {
+          "1": 400
+        },
+        "duration_sec": {
+          "n": 400,
+          "sum": 2431.8,
+          "mean": 6.0795,
+          "sd": 1.755244,
+          "min": 1.536,
+          "p5": 3.5004,
+          "median": 6.024,
+          "p95": 9.2172,
+          "max": 10.464
+        },
+        "mean_duration_sec": 6.0795,
+        "median_duration_sec": 6.024,
+        "p95_duration_sec": 9.2172,
+        "total_sampled_duration_sec": 2431.8,
+        "mean_duration_ci95_sec": 0.172014,
+        "mp3_bytes": {
+          "mean": 48686.0825,
+          "median": 48237.0,
+          "sd": 14040.312567
+        },
+        "rows_in_split": 15531,
+        "sampled_coverage_of_split": 0.025755,
+        "estimated_total_hours": 26.228,
+        "estimated_total_hours_ci95": 0.742,
+        "duration_histogram": [
+          {
+            "bucket": "0-3 s",
+            "count": 12,
+            "pct": 0.03
+          },
+          {
+            "bucket": "3-6 s",
+            "count": 185,
+            "pct": 0.4625
+          },
+          {
+            "bucket": "6-10 s",
+            "count": 197,
+            "pct": 0.4925
+          },
+          {
+            "bucket": "10-20 s",
+            "count": 6,
+            "pct": 0.015
+          },
+          {
+            "bucket": ">20 s",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      },
+      "test": {
+        "clips_requested": 400,
+        "clips_distinct": 394,
+        "duplicate_draws": 6,
+        "clips_decoded": 400,
+        "decode_errors": 0,
+        "decode_error_examples": [],
+        "sample_rates": {
+          "48000": 400
+        },
+        "channels": {
+          "1": 400
+        },
+        "duration_sec": {
+          "n": 400,
+          "sum": 2371.608,
+          "mean": 5.92902,
+          "sd": 2.133966,
+          "min": 1.776,
+          "p5": 2.856,
+          "median": 5.784,
+          "p95": 9.7464,
+          "max": 12.696
+        },
+        "mean_duration_sec": 5.92902,
+        "median_duration_sec": 5.784,
+        "p95_duration_sec": 9.7464,
+        "total_sampled_duration_sec": 2371.608,
+        "mean_duration_ci95_sec": 0.209129,
+        "mp3_bytes": {
+          "mean": 47475.5075,
+          "median": 46305.0,
+          "sd": 17071.209363
+        },
+        "rows_in_split": 15531,
+        "sampled_coverage_of_split": 0.025755,
+        "estimated_total_hours": 25.579,
+        "estimated_total_hours_ci95": 0.902,
+        "duration_histogram": [
+          {
+            "bucket": "0-3 s",
+            "count": 25,
+            "pct": 0.0625
+          },
+          {
+            "bucket": "3-6 s",
+            "count": 194,
+            "pct": 0.485
+          },
+          {
+            "bucket": "6-10 s",
+            "count": 165,
+            "pct": 0.4125
+          },
+          {
+            "bucket": "10-20 s",
+            "count": 16,
+            "pct": 0.04
+          },
+          {
+            "bucket": ">20 s",
+            "count": 0,
+            "pct": 0.0
+          }
+        ]
+      }
+    },
+    "pooled_duration_sec": {
+      "n": 3000,
+      "sum": 16655.352,
+      "mean": 5.551784,
+      "sd": 1.74065,
+      "min": 1.536,
+      "p5": 2.976,
+      "median": 5.424,
+      "p95": 8.64,
+      "max": 12.696
+    },
+    "pooled_total_sampled_duration_sec": 16655.352,
+    "histogram_pooled": [
+      {
+        "bucket": "0-3 s",
+        "count": 152,
+        "pct": 0.050667
+      },
+      {
+        "bucket": "3-6 s",
+        "count": 1705,
+        "pct": 0.568333
+      },
+      {
+        "bucket": "6-10 s",
+        "count": 1109,
+        "pct": 0.369667
+      },
+      {
+        "bucket": "10-20 s",
+        "count": 34,
+        "pct": 0.011333
+      },
+      {
+        "bucket": ">20 s",
+        "count": 0,
+        "pct": 0.0
+      }
+    ],
+    "estimated_total_hours": 484.927,
+    "estimated_total_hours_ci95_combined": 5.585
+  }
+}

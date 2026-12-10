@@ -12,7 +12,7 @@
   "chrf": 34.648354773656955,
   "mean_target_len": 8.99,
   "mean_ref_len": 10.3,
-  "wall_seconds": 0.3,
+  "wall_seconds": 0.4,
   "utterances": [
     {
       "id": "common_voice_en_18540003",

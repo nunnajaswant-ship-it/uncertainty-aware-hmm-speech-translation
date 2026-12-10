@@ -1,0 +1,23 @@
+* text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.json text
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.html text
+*.css text
+*.js text
+*.csv text
+
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.npy binary
+*.npz binary
+*.zip binary

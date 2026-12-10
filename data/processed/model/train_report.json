@@ -1,0 +1,19 @@
+{
+  "train_utts": 6000,
+  "vocab": 2000,
+  "iterations": [
+    {
+      "iteration": 1,
+      "loglik": -28524.690922384834,
+      "utterances": 5998
+    },
+    {
+      "iteration": 2,
+      "loglik": -27477.042421410337,
+      "utterances": 5998
+    }
+  ],
+  "wall_seconds": null,
+  "soft_em": false,
+  "note": "iteration 3 stopped deliberately; model used for all reported runs is iteration 2"
+}

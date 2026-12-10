@@ -85,11 +85,15 @@ Run: `.\.venv\Scripts\python.exe -m pytest -q`
 | `train_acoustic.py` | Flat start + re-estimation, **resumable** | ~2 h / iteration |
 | `train_alignment.py` | IBM1 → HMM alignment → table → German LM | ~7 min / 20k pairs |
 | `decode_eval.py` | Decode a split, score WER, save per-utterance hypotheses | ~1.7 s / utt |
+| `frame_accuracy.py` | Forced-alignment frame-state accuracy diagnostic (before/after comparison) | ~1 min / 50 utts |
 | `run_reliability.py` | The four-condition ablation | ~7 min / 60 utts |
 | `translate_eval.py` | German from gold or recognised transcripts | ~10 s / 150 |
 | `run_all.py` | The whole study in dependency order | hours |
 | `make_tables.py` | Regenerates every paper table from `experiments/*.json` | seconds |
-| `build_paper.py` | Markdown → HTML → PDF, no external toolchain | ~5 s |
+| `build_paper.py` | Markdown -> HTML -> PDF, no external toolchain | ~5 s |
+| `build_guide.py` | Builds `docs/project_guide.html` and `.pdf` from the complete guide markdown | ~5 s |
+| `demo.py` | Live 3-utterance pipeline demo; writes `demo/demo_report.html` and audio | ~3 s |
+| `build_pptx.py` | Builds `GreenGhost_Probabilistic_Translation.pptx` from the template | ~2 s |
 
 ---
 

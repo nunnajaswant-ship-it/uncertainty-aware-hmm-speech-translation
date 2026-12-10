@@ -1,0 +1,1821 @@
+{
+  "split": "test",
+  "tag": "v2_final",
+  "n": 300,
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.6,
+    "gamma": 0.0,
+    "beam": 200,
+    "model": "data/processed/model_v2"
+  },
+  "wer": 1.4534588917059037,
+  "sub": 2582,
+  "del": 38,
+  "ins": 1393,
+  "n_ref": 2761,
+  "oov_token_rate": 0.1373,
+  "wall_seconds": 305.0,
+  "utterances": [
+    {
+      "id": "common_voice_en_699711",
+      "client_id": "0013037a1d45cc33460806cc3f8ecee9d536c45639ba4cbbf1564f1c051f53ff3c9f89ef2f1bf04badf55b3a2e7654c086f903681a7b6299616cff6f67598eff",
+      "ref": "she'll be all right",
+      "hyp": "am me fall june u owe roy it"
+    },
+    {
+      "id": "common_voice_en_18132047",
+      "client_id": "001509f4624a7dee75247f6a8b642c4a0d09f8be3eeea6a26940df0a44d686eecfadc060f1baa3e5dca659835fe3d4f37c72a3a35951266aadd40decdb48b8a5",
+      "ref": "all's well that ends well",
+      "hyp": "laws wound then as well law"
+    },
+    {
+      "id": "common_voice_en_17263741",
+      "client_id": "003fb666a99eb3aa3ba05d9c8641c18e55cf7d34d1b981552924235d083d8c62d0ec5d62836e7d17d9c2bad6b49e5bd373ffaf87a3d7888a26a53c787b28dbf8",
+      "ref": "do you mean it",
+      "hyp": "at ann as us host owe thus deals youth foot young need"
+    },
+    {
+      "id": "common_voice_en_17893917",
+      "client_id": "004017ba82a23768d58dff3b91da8e8f951ea5fb6d3cd944a2f1d7988c9f7b9040c7f6bb50b80bb4d09f84130737b17b4586cdd85ed367d7529a4e68d3b4f508",
+      "ref": "the new patch is less invasive than the old one but still causes regressions",
+      "hyp": "mean you're them choose wise in asia due paul all wall out joe cost match she"
+    },
+    {
+      "id": "common_voice_en_17561821",
+      "client_id": "0047f1aea3f39c4c6a9298d84f046c1f84f439f594d8404c47dafdce01374fbbc5aef942f5829236b5ffad3ec5d04632c533b02d8d12cf9cacc9c12fbfef1663",
+      "ref": "how is mozilla going to handle ambiguities like queue and cue",
+      "hyp": "heat bow as ought e leg row on thin add palm e e sees the catch u ann choose her"
+    },
+    {
+      "id": "common_voice_en_59751",
+      "client_id": "00610bda27826b8615139e6a430d43382935f37922dc1c74cd35c13ac0f8d4c2a3fb8c46160d4cf2096781f4d00bec24412080452d95db774c8c7b84a0b755b3",
+      "ref": "i guess you must think i'm kinda batty",
+      "hyp": "wings e him due hot jeff her"
+    },
+    {
+      "id": "common_voice_en_17914141",
+      "client_id": "006fc8590029899815b81e91465b01775c1b7c9ef848e6d4f7d0be7e492649c0b5bbce33dbd1b1856d1334c6179785f825c4d8200d5eaea61d896ddfeff1bc5d",
+      "ref": "no one near the remote machine you could ring",
+      "hyp": "too ho all either room open shave who train fight"
+    },
+    {
+      "id": "common_voice_en_18064497",
+      "client_id": "0070b3451cf99ddf6a4317d705fda09664bdd1a0859da6fa1b69828021a6aaf55f6dd3e660321402aa0df96319109836475f7d87a5fef4be6d436391dff99f6d",
+      "ref": "sauce for the goose is sauce for the gander",
+      "hyp": "owe south sky ki ear east is asset now run heir rhythm owe"
+    },
+    {
+      "id": "common_voice_en_18902772",
+      "client_id": "007762ba618b38ed77739616c7a6ace0341e1e134ac4051d6662cb6925f9631026a3655bb7f3251815af24da52a97a4541c64d22139746b17084eb211154afc3",
+      "ref": "groves started writing songs when she was four years old",
+      "hyp": "the guy hours thus folk of why dance on suit the met shots four users all eat"
+    },
+    {
+      "id": "common_voice_en_18295850",
+      "client_id": "00c3f0e7c691ef30257d1bfa9adc410535b7ba3f48e344faacdace5228b2333848044c47f317281954529eb0c6f7e739577146d35a2fac4d8acf96cbda6335b8",
+      "ref": "the long lived bridge still stands today",
+      "hyp": "they're mouth leave a beaches steve said on sub they e hip"
+    },
+    {
+      "id": "common_voice_en_665631",
+      "client_id": "00c96b6fffbc074a77823fcb19566e1151f25fb50308ca989d195618306df93c1fb8f89939b48a342d6d522cdcec148333253eaf8a6664756f26aa59d9633bc5",
+      "ref": "there was nothing to hold him back except himself",
+      "hyp": "em s math pink june oil them die chat set himself"
+    },
+    {
+      "id": "common_voice_en_18297811",
+      "client_id": "00e39637272a71b9a68a040a0959858e65b58570ad36de46ea70681e91d779670ebebbaf926469915c85c8fdf0d751e7bcf633a47d5642ba4c5780473459b108",
+      "ref": "we spoke often",
+      "hyp": "e which slow owe on moon few e"
+    },
+    {
+      "id": "common_voice_en_456493",
+      "client_id": "0112504d5eaf9f9dbf74b2735e9952d3a3e6caaec3b64a7e90d87c2c34b723851053abc2572b33b018898b005704ed0812bbe2b631b9e6a8bc432d8ac3ff511e",
+      "ref": "the electrician looked puzzled",
+      "hyp": "u you'd thin him u her duke heights"
+    },
+    {
+      "id": "common_voice_en_18179121",
+      "client_id": "012040db3506afcbf7b49356421cd9aff09ce0b8926ddabf3b0091e6c069f50ffe10e844cb68af7d89c84d36ad444bda7cd9b6b8514af12714bd5592de6b3fb9",
+      "ref": "the ladder on the fire truck was not long enough",
+      "hyp": "the she leg in a fair chip cause oak home walk hit"
+    },
+    {
+      "id": "common_voice_en_496376",
+      "client_id": "0120500f2a5dd73d0c9cd8009c5758db2ab6f43e9e076df091b19c989a7bafb04a2d3dc8647181ad7c6a41284d63210f88aee67117a3ad0672ace522d25861a8",
+      "ref": "i will tell her what we decided",
+      "hyp": "snow pack f pi u e u now wood e p circuit the"
+    },
+    {
+      "id": "common_voice_en_18274681",
+      "client_id": "0151a11811829abf7ab52abee9e436e800fcb1e1d07634d2ac166975b0b72218745b0346cb9b5cba0d9aa717482d17853966a8d473702a8cc01b1953c076b709",
+      "ref": "good things come in small packages",
+      "hyp": "though wolf use a bombs wall i'd ages"
+    },
+    {
+      "id": "common_voice_en_20141506",
+      "client_id": "0174dbd5201eb5223705bb5b697693fd26fc1aded7c8d3f6ab7f8510e1777427f97e9d3a27694d1b772f56846cbb537c0ff626657320944da8cdf099dba7b9b1",
+      "ref": "it is a member theater of the union of the theatres of europe",
+      "hyp": "six my am sun e ever owe v union now must e u verse such you're"
+    },
+    {
+      "id": "common_voice_en_572372",
+      "client_id": "0198410edb39cd3dff7176bf195952d144c2a5ee6d21907a8560c5631472f114681e5a8844c9de756dc56b66b017a83d239273614f8c82c50642c6abe2af4030",
+      "ref": "you wanna take this outside",
+      "hyp": "u wet amy it both side the"
+    },
+    {
+      "id": "common_voice_en_19595713",
+      "client_id": "01a71a1759f81ab04262c562ae8e1678abdfbe961daebe0a2323017c203214536d0a0681de6de51bfa09c9e85b71b6b000c04d066db945cacbf2778b12fb2c1f",
+      "ref": "the immersion in hot water also kills the silkworm pupa",
+      "hyp": "e u were she knew u hot were owe a flood e owe this it wound the top"
+    },
+    {
+      "id": "common_voice_en_18125649",
+      "client_id": "01b8478d5d5d5b5a7e81785e2c6f2cdc769c58e4d5e705ed4187bdcc0e7a79f1905acc02bea504b20814c93eb03699c480dcb3f091c7f443a590bad97388e073",
+      "ref": "the attack on our root server overstrained our senior administrator",
+      "hyp": "that e he in all now rope chair per throw hall iron each failure far shave u on fame news fit hope"
+    },
+    {
+      "id": "common_voice_en_346569",
+      "client_id": "01bf1534109f48576c9ac96fd68a0625aa0bfe8c25ad884d4fe9ef95b49a3ba3641310815b08991a9b8f0ab15a1c9e565473cf1bb4c36d0c698ed277020363a4",
+      "ref": "do you want me",
+      "hyp": "hop though u worth who"
+    },
+    {
+      "id": "common_voice_en_15016096",
+      "client_id": "01bf64059b8168f542024a2af5b52fb26379ba64e1935fe7c3a25a79c39a4a8731df2da7fb0a8f6d05e47810f921f3afedd85bdeb40ddbe00054cdda67347368",
+      "ref": "that would be funny if he did",
+      "hyp": "t power beef a may feed tune"
+    },
+    {
+      "id": "common_voice_en_19706560",
+      "client_id": "01da1f1a188870eafd7a09a38aab1d84bdc7294eb6b2449ffd96d1a25e0cb28a05d7892e95c169c3b6bef57af724065c069948a82131057e423c474e82426f87",
+      "ref": "although she had flowers and applause mavis said she was not content",
+      "hyp": "palm owe c yet flowers n pole soft my b safe c bought the law am ten at"
+    },
+    {
+      "id": "common_voice_en_1885769",
+      "client_id": "01fac24656520c9ac9d116adad74a8d86c75854e05c72e0f74cd057edda14b2d5c0d069219156a9106dcc084a3786ec2d3b5b3ac083586e179400f6fc1520a20",
+      "ref": "add the column and put the sum here",
+      "hyp": "it add accounts am gone us a me you're earth"
+    },
+    {
+      "id": "common_voice_en_18891931",
+      "client_id": "023cb8f1e688f31a27e7969c1cc73aa4eeedfc139b08e9e0ab2651a606adee83f7326378dfd653d6996b0212c58eba212c552e2a6c0f1fc53a8b59a39c60ca68",
+      "ref": "alston commented that he felt the cartoonist might have had some racial intent",
+      "hyp": "aisle so mother go on even c folk they cave too may suit why tough hence smooth re show youth inter"
+    },
+    {
+      "id": "common_voice_en_15735183",
+      "client_id": "02528a10a215c545263d5488b65ec48a3caadce3be9732c23fdc95ec29f1ad95efd10be973c9471fb54d97147ddc7842aa6f09569d989dff162d51cde683cfce",
+      "ref": "doing a handstand needs a lot of practice to learn",
+      "hyp": "he pet youth now hughes siege mean use so on pick your act soon eye firm"
+    },
+    {
+      "id": "common_voice_en_12677",
+      "client_id": "0252d0c3cfd2983e21b4d79e35b0741251962252faf9b0e2dff5d05db3e7fbe456ce60bad75f21f97e418ed3b28434e787c5a5b92de570724dba81e2f0c5f82b",
+      "ref": "man in red tshirt and baseball cap viewed from above he is has a pile of posters",
+      "hyp": "man thing map each f can they a poor paths use fall pope bow he use have pi aisle joe thought"
+    },
+    {
+      "id": "common_voice_en_19909115",
+      "client_id": "025ce0842ffc6414863652b7d4b1025870b9fbbad159a1d47b35fe22a4bfcefa8c13d6108f5d307186abc22151d5232a9dae809d365f9a1c772c0529ec766c07",
+      "ref": "the two films were then released within one day of each other",
+      "hyp": "the coup power law era gay if ran a boy nick shall earth"
+    },
+    {
+      "id": "common_voice_en_601141",
+      "client_id": "02b84f9a685d15cd7d064259193305544764adff913ae208514104b14cbbcdc005f51d18cd379481e5165fc342dd86492657cbd3dff5420c44d5c62773ab77a5",
+      "ref": "after experiencing a mind blowing sensual orgy mike was sure he had taken an overdose",
+      "hyp": "as ted have using em i'm name says when ore june mine was each war u ki em n web owe ice"
+    },
+    {
+      "id": "common_voice_en_19688238",
+      "client_id": "02bf1e75c0efdbbf653e96844ad89d74396ab21f16678c235a736e387798633245ee0850af757e355e7b746d96cb1693c9b912c9427f6cd0de74249a5118d901",
+      "ref": "religious festivals include the muslim eids and the christian christmas and easter",
+      "hyp": "though why race s saw look oil ma ma ali eats abbey cars siege dogs ice add east ruler though"
+    },
+    {
+      "id": "common_voice_en_17260286",
+      "client_id": "02bff360a0ec79ba0e259c5c57f5f52d5ed0555e42464bf1bcc3d102163319a5c993b029fcc6f413815e051bfe443c0beacf3f62fe8012bc9a8be3da1e2de4f5",
+      "ref": "what do you advise sir",
+      "hyp": "wei e line bias heir king"
+    },
+    {
+      "id": "common_voice_en_17941982",
+      "client_id": "02c238d51d52260722112ff1974560e769a0df457ed8afb1f934647a875ffa472dc1f820f603aec771be9e565a8f97abc343f3f7a088f46e60a7abdc8284f0ca",
+      "ref": "charles looked on angry that there was nothing he could do",
+      "hyp": "show out both old add age bag math e e gear"
+    },
+    {
+      "id": "common_voice_en_19698345",
+      "client_id": "02d0079bb358984f83f9b9241472382a2eba4f5051dd188f1eb324d31e97ec5b8bdbbb5ba5362c7fb9c2409e746eac9559fb169f64f6f11326a732637b959a1e",
+      "ref": "port de paix is served by port de paix airport",
+      "hyp": "owe worse me aim such my r law in phase a earl tour all of"
+    },
+    {
+      "id": "common_voice_en_18929193",
+      "client_id": "02dc0bd64b6d1a7b364966b27a3abf5b3a338b96f0268f173be05941ea43f7a83e32c7dd72966f432f6911cb9871bc6eae02032a3f75ca2977aaea4ea87bb408",
+      "ref": "it is inhibited by the pneumotaxic center",
+      "hyp": "all is in may end why i'm eat e e we'll have coup kiss em it"
+    },
+    {
+      "id": "common_voice_en_18001366",
+      "client_id": "02dca1d02afdd23fb8e387cc7dcff5ba079c4992db99b8e7232a88fe4164bd991946b2fe66642240e15b2dd93e45c11e74bbfbe92e6299db4bdabd345d76f4f7",
+      "ref": "his wide grin earned many friends",
+      "hyp": "is wise crane ken as men fence"
+    },
+    {
+      "id": "common_voice_en_19740330",
+      "client_id": "031448d00fa849dacf0b1d0d6d06236c82f9973e02ee8fc66f28910cc4e155d09edb861bb06ee984078c0be0e09ce67fc2eaec9e9d26b49eb4fc205114e78ae6",
+      "ref": "it connects sibi with quetta both by road and railway",
+      "hyp": "it a am h she v they track at e ought than law dam role e e the"
+    },
+    {
+      "id": "common_voice_en_193576",
+      "client_id": "032b8287e426a170a5bbc58148d40f737b9f51b6b2d81e78d2adc469775b11a56b6f875da92c8ddc93f8f6fb43f37a4b69d5b212b39236df35e8a4a5e4c022fc",
+      "ref": "in spite of this i still believed that there were men in mars",
+      "hyp": "eats eye bay know saw eat as t you'll t few that's it then warm end k e me why at it"
+    },
+    {
+      "id": "common_voice_en_635431",
+      "client_id": "032dc4bd0aa1d34e6f27d2e338026b4fa26e8a1898ffa2c3a2d79ae348491da2e7738084d799e8d147452305d9e40edd0a6fbb1c7e1cd7afb6ccb88ca0f6faae",
+      "ref": "the land was ruined and i had to find some other way to earn a living",
+      "hyp": "fence is we i'd then fun too peak the wealth a only took tomb we hit won the"
+    },
+    {
+      "id": "common_voice_en_17961589",
+      "client_id": "03367466975f5c0450dbdb8684438a9aa5655f88707f29458afb23fda9b6c22d0fe7a594fa0622e304bf3e36afa59c400419e56b3626a0543954673b6858f9dd",
+      "ref": "footprints of mud and clay were on the floor",
+      "hyp": "thick prince off math met aim were mall map we law"
+    },
+    {
+      "id": "common_voice_en_155041",
+      "client_id": "0338947e8f091151073957fba39c6f35d626d017b93bbf9cbec3d9e9d9ca5fd434cc4f517f31cebcb668c7edb82628cd3a119ba5f165e2e3fc189f677b096e97",
+      "ref": "i pointed out mars a bright dot of light",
+      "hyp": "a map point bowl wash sam wright the out owe mike set"
+    },
+    {
+      "id": "common_voice_en_111075",
+      "client_id": "0360d1fc61a1d78428c26af147802578d9fa5343c76ea6718fbad5a1e14366d5818540fdb349a52ed697bd3841d6df27a5341ea674320cd4a046f08a0f5ad155",
+      "ref": "i know why i want to get back to my flock he thought",
+      "hyp": "put debut why am were peak at chin make too lot she thing"
+    },
+    {
+      "id": "common_voice_en_86584",
+      "client_id": "038b9db5286fc284d4b33a94a6612c9622df300bc2d95ff2534aeb2482c57d18582d802d1592af7f1d8b2a9fe4ab4dcbda3af88c261090d7fbb0375f77bf74e2",
+      "ref": "you should see the other guy specifically how good at fighting he is",
+      "hyp": "e u shows c got then al him each is fish lane put palm west eye ki jeans per"
+    },
+    {
+      "id": "common_voice_en_19479960",
+      "client_id": "038bb51e882a7ab474659b540881e0454b2f2342dcbdf7d172072fc50ff287676240b51fa309c3428e8e1551fe4b7b21b95c5cde3fc9b1bdfa31695c332e6e61",
+      "ref": "he is of african american and italian descent",
+      "hyp": "users victim ruth limb charge chairman"
+    },
+    {
+      "id": "common_voice_en_193520",
+      "client_id": "03953a9526f82e1f194242da21756875f22471a73c5c4c456dd48394459eb14488a6b8b25940a4ba9a2121d45dbf2b64524285ade24ebecc3b700f69c383daaf",
+      "ref": "that's not carson sphinx",
+      "hyp": "pick past u on corps cheers a heir yes the"
+    },
+    {
+      "id": "common_voice_en_18987361",
+      "client_id": "039b311d120b7e10c43bdf42367874e77d804ab921b9e6c8a3afc37010e70e365fb9a6962e1515f80d16cd35c3023b6cde92d5555690326a4da5b5e03d27aeeb",
+      "ref": "lorenz is listed as a swiss heritage site of national significance",
+      "hyp": "per his all whom on jews use chess is heir too sick thus hats re active soft hot a juice the"
+    },
+    {
+      "id": "common_voice_en_18277778",
+      "client_id": "040595ac714a98d21fe0c2f36d9699790008511517506502ba74d3619756addd19778ea957e9e172f7b2b03a41ca258ef46d87947e19896c88daf36c71a561f6",
+      "ref": "we should not take for granted how fortunate we have been",
+      "hyp": "we should mouth t say each already hop law should the hub then"
+    },
+    {
+      "id": "common_voice_en_18319767",
+      "client_id": "041aa3329d920b742f4ccd8f1d2681f0b961058d3aa72621b993193164b7defb4d9db8839be4b031820aaeee63c49924d4dc26b8f5f638a19b636ebbd8f75236",
+      "ref": "the farmer works the soil and produces grain",
+      "hyp": "the former walks they saw oil eye pigs sick late"
+    },
+    {
+      "id": "common_voice_en_17913515",
+      "client_id": "042faa4f98b06a3622fc6f48dc38d4b64c622fa64b522ade9dfa7ac557dd9e13f65fb506543a56f2cec2ffad6bd36de0d0d81022146e75bd3290d3ef725ae0cc",
+      "ref": "since i've gotten a dog the regular visits of the fox have stopped",
+      "hyp": "his hour cloth move show all coup gray e knew views us both fall cause had f per so law choose"
+    },
+    {
+      "id": "common_voice_en_18208645",
+      "client_id": "04382400a0bb45c124e83835d07bb140c742c17f2b7b629126260d75de1615659a0ca0d7dff50d0ed09cbb15e0fa8fe8926c2d7adf0b0d5801750a8c08a8e48d",
+      "ref": "his speech ended with a standing ovation",
+      "hyp": "up at c each then ate once eye may know oil shoot"
+    },
+    {
+      "id": "common_voice_en_159192",
+      "client_id": "0442067945ff65edd69a75c28ed5d45f2d4de5ad5484fce6ee65cc700a443d0778afdfc0f2c3533bf1afde187b0d88fe6091456d98b2a609c9368f66387b2efc",
+      "ref": "the wind told me that you know about love the boy said to the sun",
+      "hyp": "though e knew co full each yellow bach her a few boys sent tunes sir occur"
+    },
+    {
+      "id": "common_voice_en_18339580",
+      "client_id": "048b41ae9c0f75196dc1ad4ce838073fcb904f736d09eb4aa2363c4bfa189f5c193cdac0039e542ade7a5443896e2ea826874cf27ccdd15c388cdb88b1119978",
+      "ref": "the little pink ones are so cute",
+      "hyp": "all they of loss aid she us out"
+    },
+    {
+      "id": "common_voice_en_638672",
+      "client_id": "049de77b67656dd360abc2fc18620a77f99469187417cd3393c4a807e122ee6cbe0e05196a1438370f98729f110b93f1d2b60c3a76677810a7d690f6c3d3b654",
+      "ref": "the students colored with their crayons",
+      "hyp": "owe e hop they so looks guy edge up edge re edge runs caught her a"
+    },
+    {
+      "id": "common_voice_en_217612",
+      "client_id": "049ef0a78305890e5cd840920088598c9e92cb9b8b833cac206c11a4b291c0abb966c1c170f5b24554b58fd222a19f0da443d7afa701a973b4ce6a5df999bb99",
+      "ref": "it seemed to him that it fell to earth about one hundred miles east of here",
+      "hyp": "though they fields shave now i've found jews pay fred a why kong j bar house ill shoot check e"
+    },
+    {
+      "id": "common_voice_en_16327",
+      "client_id": "04a9076ba20997a616bf98eb6d5f87ffaf6b4afd16d2f82118efe6ad3feedb9740282a80a44fb383d9b224efac7b6c3bf11d9e2c4b8cafaf9950e85255656936",
+      "ref": "he took the fourth part and handed it to the monk",
+      "hyp": "he few few u off what hop her am a have u fifth tomb wife got him"
+    },
+    {
+      "id": "common_voice_en_19992991",
+      "client_id": "04a9ce9e64dd972cf42f4e442594635c8dfc3eb374d8a05fa597d8f5a91755bf64b7fa5d9dfc69d871aab0770fc7f8305ea715442731120a13b97c1f6c58be3e",
+      "ref": "he is a right handed batsman and a left arm slow bowler",
+      "hyp": "if if he's owe why give that's mine in the men far so know oil off"
+    },
+    {
+      "id": "common_voice_en_17278289",
+      "client_id": "04bc51f734e6632b0effb73cd533160dd436b90450ee85c717f6341a049ada86529c5115b018ede9a03608de4e3f1cff83f004b0f208898b7c2254983b144899",
+      "ref": "where will you go",
+      "hyp": "wei u wall e you'll go all"
+    },
+    {
+      "id": "common_voice_en_16047883",
+      "client_id": "04f19ac682d6a619bb00b13bb8e8a6edac895d8a9e664161c76ee2b8d9a54af2c99364b6365b3fa4df880a6c7700c0e3c5416d26758610729d442fee295a8c20",
+      "ref": "the owner of the dwelling was not amused",
+      "hyp": "fifth the power owe of well ate wants it young is"
+    },
+    {
+      "id": "common_voice_en_19658862",
+      "client_id": "04f9aaf73e101f162374f357fb85b1882fdfa397742150f4e8aba4314d3d88908fe361b7b125a3cb1c4f23291f8b948a8dbbc8d4d4c63c5238a507eb1b4cdbfb",
+      "ref": "all of this activity in milwaukee was in no way unique",
+      "hyp": "r out if too g women wide these what know aid eat shut"
+    },
+    {
+      "id": "common_voice_en_125399",
+      "client_id": "051427aae19a8edb1ecc7e438a117f63fc3358f1fd9d5ba9e35636bf8dfff88332469860d6c192fb09d67eaf614ca6916b0405adb4becfce54c8f274da1e999c",
+      "ref": "thai dancers happily going through their steps in unison",
+      "hyp": "if but own bow ho how owe while add you'll well all all echo length put wall eve owe off"
+    },
+    {
+      "id": "common_voice_en_571988",
+      "client_id": "0523063a46ad54a44099aca824fc9c3024c7f8c6601458428ca12c6f7e67874e59fa3f84a36bbd3bd1fea0fc0cda20407e9b26bc0cb4d63e44ccad80a06751b1",
+      "ref": "i'm so glad to see you",
+      "hyp": "up heath though pure his these paul mud horse ever pi third us stay u beef hid"
+    },
+    {
+      "id": "common_voice_en_18225037",
+      "client_id": "0546edb91db70fa1f385dba257304afcbbc180c8ebb9e4adb9dcaf4482dc999540af6617293337a1edf783f0b83ff55de2904fcc10d4552d0b8e32623cec7227",
+      "ref": "then she looked up",
+      "hyp": "they're so e both pole u"
+    },
+    {
+      "id": "common_voice_en_587953",
+      "client_id": "056fc0a2f8891f9731a1f910da6288be885ec33684b8c8256c9aefdc6ef3c9741db1ebe79ab8279515a25ca6ee2f49f9b83cfb6405f175819b90d0fdcccaa88b",
+      "ref": "what was he like",
+      "hyp": "on f why water c eye u pick yet"
+    },
+    {
+      "id": "common_voice_en_1738082",
+      "client_id": "0580ec972b5a710a6e313974b95003927a1082b21f484c9b583cf4b6b9e026a8435ce24faa8a097a632f280fa9a4fada473b7034bb917d2608f333d790b1e6b1",
+      "ref": "luckily the dagger couldn't penetrate the bullet proof vest",
+      "hyp": "bath show lee n act begin three a wall full mayor stuck"
+    },
+    {
+      "id": "common_voice_en_19990194",
+      "client_id": "0584fd8dd500fba921971f0c85495fb20d6878d83756cf85c14d621813550655466938bed6eb6e8d1495512ec8fb98c54dc4b6399e13aa86b8ba43217172140d",
+      "ref": "the borough was named for the area's terrain",
+      "hyp": "on my were co earth off e buy u owe forever fear roof too half half fair"
+    },
+    {
+      "id": "common_voice_en_55485",
+      "client_id": "0589865c499a63b54d26a57772f802fb5cc35afad408dddbdcff91d16412967cba4e6ef415b484ec6c87d6cdfb5760593957290ba8673762de00d1e37647cdb9",
+      "ref": "like everybody learns he said",
+      "hyp": "e were u sight u a odd though"
+    },
+    {
+      "id": "common_voice_en_17857149",
+      "client_id": "058b6a2cea9cd39533e230d1c9377d5849fb9959cb332cfbb646f7eeab1cbc27b7ab74299de3014fcdf9036d6f1576325d9b6774646675bf709b5790178f97bf",
+      "ref": "this has become a bit of a cult in romania",
+      "hyp": "of these seek how my v cup loop co theme all view oak"
+    },
+    {
+      "id": "common_voice_en_211811",
+      "client_id": "059913c155f2c19e3c5bfd3778cc2405841ac0fb144956644527d466c1c28b8ce0e0f23c5c0b0609b493dd5a1d1833ae41143469aa8a63dc4ddf6fd6852e574f",
+      "ref": "how often has the train been late",
+      "hyp": "up how all shoot house word china grew young each shut"
+    },
+    {
+      "id": "common_voice_en_18945888",
+      "client_id": "05a2a077d9ed6eeb7b2d3c20138dadc4f0c42f13977c12136d96cb2e48d215429d98a5a28f56efba9728e7c061017ba1f72d65f66e9b2b825255bc413ca0de51",
+      "ref": "he is currently a member of investment bank jefferies global senior advisory board",
+      "hyp": "is fairly owe men were top u s among end f phrase bowl said now pop thus bay eat offer"
+    },
+    {
+      "id": "common_voice_en_17390325",
+      "client_id": "05af075a638eec53366c598fe7f27f2aeeb4102800f85a52540e2d7d101b4199444298d659bdf66875d584307939ff685da04ce5d661b392bebf649ea3801ee8",
+      "ref": "to increase his popularity in public opinion polls the politician started a campaign",
+      "hyp": "half him he we is so come hours show ban parade a loss the wish saw the up"
+    },
+    {
+      "id": "common_voice_en_19691260",
+      "client_id": "05b14f25b61a3c137f4e35a87c7b3e5a5b94b7006a1622a2193e35c9a0eb4486d27da7167edd074d79c818c68cb5b6a157df2723ea0dde3bce0bd491a45ee917",
+      "ref": "unique designs and color combinations have been used to commemorate special competitions",
+      "hyp": "if non own palm u half sense bound homer a firm we hence bow e used hot fish hour owe varies shirt s seek his mud need"
+    },
+    {
+      "id": "common_voice_en_19967535",
+      "client_id": "05ba9bb1a4ac391849fa4461547967768f4d7df8ee52d7c7f307134618ffcc924df76a6a249b3998b0e7e8480b17d1f62fe86306bb313eddb5d17b99de19e895",
+      "ref": "the cemetery is now managed by three trusts",
+      "hyp": "though thus may a raise mouse man age bomb three eve grass what"
+    },
+    {
+      "id": "common_voice_en_346163",
+      "client_id": "05c1ba3830cf21fe29d67555dbec03182b10b56eae86e22f638140a00bc4510554a099d8637c187773794bff013cc5bd49e51d6c8853b52c3f3412c2a6cd3a33",
+      "ref": "where is it then",
+      "hyp": "ways days end the"
+    },
+    {
+      "id": "common_voice_en_118385",
+      "client_id": "05c8b55c651667c51468897088f3cda01c82da7fa52737ebfebb149b18f39220cca86ed1cac9fb695a7653764132eed806a76c127a0de60a580d9429b49f9202",
+      "ref": "always ask an objective question",
+      "hyp": "though onto food a wall boy eyes eyes chat jack is if laws chief too"
+    },
+    {
+      "id": "common_voice_en_216602",
+      "client_id": "05cbdceb1bc10e73ca5fc2a233427371101df6cc09a653eced60c2dd0ca499e323654f95286acf4e6e9b74b7d3aa4ab2918b36007f28eeabf3d301d829a88c82",
+      "ref": "rate the current book two stars",
+      "hyp": "then his hat fresh they firm saw the young south his court who at"
+    },
+    {
+      "id": "common_voice_en_18599794",
+      "client_id": "05db14d86048d83c2c3e954d395db9076c28a8b91dbd124a119693963176687ff2dffbbaef3179d6b41b2086be1837d98eec5c65b79779546e820c0c92d9c2de",
+      "ref": "more discussion is needed on how it will be financed",
+      "hyp": "web is fish j these twin plan car termed green fire non such a"
+    },
+    {
+      "id": "common_voice_en_19758534",
+      "client_id": "05db67c03cc9f7d29500e0e82a8c67e9906f26d5faae6f1f938560f04f6b18faab245241274a961056261f85d0ad68e5738f5ee44277e98219bc51bde2b97a4d",
+      "ref": "the move was made effective immediately",
+      "hyp": "the wolf ice made fat it may e ate e"
+    },
+    {
+      "id": "common_voice_en_173227",
+      "client_id": "05f99e3fbee926a91aad3a1126b32c2f00ab92ea9254ae49e30e68ee9e9b2156de07b961af63a7801b002fe746830a7cde2eae9d6a16288ea943b0cdea6bc80d",
+      "ref": "a soldier wearing a pink scarf peers out of the top of a vehicle",
+      "hyp": "fly it pack suits major reign ki me cut how off he use a oak show view pool put food ate"
+    },
+    {
+      "id": "common_voice_en_19684552",
+      "client_id": "062cc314237df5a1fd7dd3046e16c9b5338be079280ea8c37cd1d47d2b00f1c175bb18b8323d17683180d187b0226bb3b6ce01babd96b5861a13d09362319852",
+      "ref": "bambalio refers to a tendency to stammer",
+      "hyp": "at value were marie shape ten siege a j mouth"
+    },
+    {
+      "id": "common_voice_en_178086",
+      "client_id": "062fd00e5135e1a507b664c2e7ac8288b2a1aa5a195f1e020448337980351dad21b192b6b05484edf4b1e6996dc2097e87471444bf095b52286cc49ba5c3b060",
+      "ref": "i can work for the rest of today the boy answered",
+      "hyp": "tap cab wharf in verse moves they aid the g why pi kong threw it"
+    },
+    {
+      "id": "common_voice_en_17303873",
+      "client_id": "0639cc0805495224d56f951b6003fab63f9e8f27c3986c5a9893541bd72155e070f82ad4f3c748cc0e1a849c0cfdec2b6164cd8e4fc0ed4f1a225b743153a125",
+      "ref": "i'd like to order some cinnamon pretzels please",
+      "hyp": "path r co walk season on perch owe u earth e young"
+    },
+    {
+      "id": "common_voice_en_590018",
+      "client_id": "064201b7eefca4e15c0f3f60a4d6b10c41a9c795930cb4e3fe6d1cc62dc43173d8e77bec51cdf80085ee003d2e71cfd78529451b8e38c436bfdc3f6181110eac",
+      "ref": "the boy was also saddened his friend was in pursuit of his destiny",
+      "hyp": "at eye a his u from few sole draw walls loss eye em ways his cell loss knew co saw worse quick used with as threw he em cock add"
+    },
+    {
+      "id": "common_voice_en_17147389",
+      "client_id": "06546553aed17027b4e638d4afb56f39b216026088cf4048ce8dc0b81e4dc211f5b5edbd1d78c5c63394d844db1f0a361ca8a9ed79f2fb2d8dd4a50fedea7fa4",
+      "ref": "women form less than half of the group",
+      "hyp": "owe may form lie said how book boot"
+    },
+    {
+      "id": "common_voice_en_605985",
+      "client_id": "0654f5c74c4205a154ebb1251f96a8cb1cfff35a7e2077ff91881bebb416e305b213a71c8e45b5c121bb8b0002926abd2bb0fea67d9c527667fa9fcab5824025",
+      "ref": "men play football as a crowd watches",
+      "hyp": "at city men's up they four while let high asia god on we chest"
+    },
+    {
+      "id": "common_voice_en_1384",
+      "client_id": "06581c837c981b8084d8331d4aea50afdccf34e3f84262253b2a62f84a3caa11eeaad0f3b9ba42ddbbaf56cb4e771d456a1fe82c9437a16221f41355403a5f21",
+      "ref": "how about once more around the park",
+      "hyp": "is aisle pull joins your low could buy pat"
+    },
+    {
+      "id": "common_voice_en_17249708",
+      "client_id": "069d7217779915f1503b0f91de2107b22103a24ac5b7835e9731bae0dfbd1f51421d39dc3a301d74418fd46993a110b85d4c3aec6690b5284baeec62533e0497",
+      "ref": "a song a girl a maid",
+      "hyp": "lives south e guy ore date"
+    },
+    {
+      "id": "common_voice_en_19670349",
+      "client_id": "06e895fa6a85d04034e8bbc657e900903daad2f01a18d54b8f6b924c12e9e051f82cd8d3bf649dd0726261575a65549321e3ed33306d7a2c27466e1304915b3f",
+      "ref": "the line appears today on the tube map as an orange stripe",
+      "hyp": "at the am on matthew coup grew rome suit won't mouth at high as bomb the much such"
+    },
+    {
+      "id": "common_voice_en_148006",
+      "client_id": "06ff1f899b76d658c55d891bbb3c801b327f9fb1558a7376772b8aa83af939a509286db1a3498a5cd2f093f2740277f7494c06cebe683ee32076a63474947f14",
+      "ref": "what kind of a proof is that",
+      "hyp": "road us heat eat cock walk han owe push e keys a eye at tennis eye"
+    },
+    {
+      "id": "common_voice_en_18954059",
+      "client_id": "07176f3e9ffc75ee0873da1afe69193ea117abc12e47c94a8b624bab661997c5a062dda0ad8a9f0a0df90774a15e036579be9a4f89b1476629cbc466c0ddcceb",
+      "ref": "that application was rejected",
+      "hyp": "he has had oak from all jim in earth ki g"
+    },
+    {
+      "id": "common_voice_en_496804",
+      "client_id": "071dd2d01c3f6fe19899a099388720bb8087558a2ceeff2a026930d1ddf459f8be1d69240f08edef8e0e4fde03dc8d768e9f8cd0a5d03556a077322f9521f1fc",
+      "ref": "they had a lot to divulge",
+      "hyp": "these n n launch too old g wall h g"
+    },
+    {
+      "id": "common_voice_en_188461",
+      "client_id": "074b11e191aabaf50025d471fd01c7dcaf719ab46494bf473b825580966ba27d475b1071af44790a704cd26bb74f3d30f08fc7087b6a3f0b4d6d60a5ecab3494",
+      "ref": "every day was there to be lived or to mark one's departure from this world",
+      "hyp": "note owe in aid use edge view aim odd a were was of archer palm sole honor"
+    },
+    {
+      "id": "common_voice_en_18330830",
+      "client_id": "077047af213dec5d7c87f1ff21431edab5c4aecc40c4df1d5685da41e90f22369939c5219583155198dfe8fc9caf720ef11078d7b92af287bba99181e974bd74",
+      "ref": "potato crisps are thinly sliced fried potatoes eaten as a snack",
+      "hyp": "a rare up gets eye hop tv size sky ate gray al saw e then pass said car"
+    },
+    {
+      "id": "common_voice_en_18580493",
+      "client_id": "0792ac043451ce49fe4255b1f518ac74d4eaf8475fd133a6600c6d227cc06405cb14aa32a42813f3e2e61315ea127aa86e124465413651bf39d7a050fe29a3b0",
+      "ref": "we are giving them no rest",
+      "hyp": "few now edge youth june low gas soft"
+    },
+    {
+      "id": "common_voice_en_78672",
+      "client_id": "07b79107c59eecfd722bd8294d29880519a1ce1e83d792cf362d48bb4e90f72f270f2e1cbf48611933d3bcb396eaf346e213ec810914d21fd3fd191924808621",
+      "ref": "throughout the entire day we will be on the lookout for our enemies",
+      "hyp": "arrow wound eye now i've ate ear a b now em up town five men me year she am"
+    },
+    {
+      "id": "common_voice_en_534327",
+      "client_id": "07df65e4465dbe1499668503f5f4446042b86e0403ede1defe56196a7cd4ba6893af79881a15b481384338c24e5e9dc5f3ab0f1ab8e9c5416cc1ecd6f910c58b",
+      "ref": "plastic surgery has become more popular",
+      "hyp": "that the r a eats heir g oak has buck am ma own now you'll get"
+    },
+    {
+      "id": "common_voice_en_18257271",
+      "client_id": "07e60bd8a6e90c6e7767fbc6838297c43348a1582077bd46884c4579ec553295461216ca91e2c70a50dcb88fa23fa2b0625618dc095581898c853a1543d3f2bb",
+      "ref": "the tracking reference did not work",
+      "hyp": "she that jack care f am in unit weight"
+    },
+    {
+      "id": "common_voice_en_17881653",
+      "client_id": "07eb9e52f1b3194e512d94b8871d770ae74455ddc6f6b68ef6ce3224c796bb4a3e154c0a2555a583d5498391f86e8508ba53331c9beff35020b0e60784121fe8",
+      "ref": "but you are joking",
+      "hyp": "at u why edge how ki owned"
+    },
+    {
+      "id": "common_voice_en_19087733",
+      "client_id": "07f2f454207d4e223a350e6e01b0e914bb6220d707b63978d4573dbb4cf3332518aa68ffe226885a33d579dd4f1516a71ff988bd0a6bba75f2a3955957132c3f",
+      "ref": "with no weapons the only attack option open to him was aerial ramming",
+      "hyp": "the the let eyes hour won u pack owe up lies lay my c used lay e says"
+    },
+    {
+      "id": "common_voice_en_590694",
+      "client_id": "081c21b9d4dd155fa013e9917ac0a9b9fcc12b915f594a45066305f460abbf044c344dfc720fefe01feac15f013ba78836e6dc9912b7a2bcd6d5f51d0816365e",
+      "ref": "touchscreens do not provide haptic feedback",
+      "hyp": "as raise chamber pi cat p feed then"
+    },
+    {
+      "id": "common_voice_en_592975",
+      "client_id": "081fa4c512cdef0fc428079172dc8790b08d7c08c530b3d85947358e855a2e40604457ce3f91bc5f75758cf2cec9019d1d8bb31a5e0ce6df03b698e3b6b1c519",
+      "ref": "it was a tent like many at the oasis",
+      "hyp": "know half a was us hat helped money happy we saw"
+    },
+    {
+      "id": "common_voice_en_18165213",
+      "client_id": "083656dfc3eb78512c419edac1a9ff4bd4f88a427b957c8cf7e354d704a2554f40d6aece32f516efb69bc6bf21c2c6cc9edf8ea3d5c6f2506e16bca1962474e3",
+      "ref": "this blurry tomography doesn't help me a lot with the diagnosis",
+      "hyp": "al this we're god ma hurry s in lee was died s v"
+    },
+    {
+      "id": "common_voice_en_18127728",
+      "client_id": "0838a82655be5a61349c2d2d86b60c22b5b84fea9826cb3c29b189543f5c87d1f28dabaf7c483aa08602af6f5ef84e20c003c445f50677a985f86ab96075d41d",
+      "ref": "sunburn can be avoided by applying sunscreen or by staying in the shadows",
+      "hyp": "san bond any avoid ate my act a eyes n three eve on ice k e in ash edge wars"
+    },
+    {
+      "id": "common_voice_en_19704043",
+      "client_id": "084a56f3db780460b6ebfd005258ba42ca94c08741c2adafdb1688dfcd80f6de6441ebcd10bfa17453cf00bda6f82775f2912f559ba3beaf644fb1924e3672c2",
+      "ref": "since leaving office he has also attended a number of other events of significance",
+      "hyp": "sees few u now ways c s the they then now bowl pop buy yale saw a c e cat news"
+    },
+    {
+      "id": "common_voice_en_696829",
+      "client_id": "084c1533ad4845e79265975f026d40526865647723c23be92c1c3da119db953343b6561aa21111915426f7590052497d1cc172149e96852a360fa302362ddefe",
+      "ref": "fatima the girl said averting her eyes",
+      "hyp": "if p ma palm go loss check up a working get ice"
+    },
+    {
+      "id": "common_voice_en_20115558",
+      "client_id": "08979b185cf9503b193715c289628acd417c344cb97033f9452bc82f2d5588792865e036093e25064532451f9ee57069ef591a9dd70f5fba4bd0ec0fad856124",
+      "ref": "she also taught journalism at the university of california at berkeley",
+      "hyp": "other her list g joy football jack a is gene add ain't as choose a s four attack am bought look all"
+    },
+    {
+      "id": "common_voice_en_17850951",
+      "client_id": "0899979e8d43a9faf448ddb5f4fc9a38a0fb4c120eaf340324bae07741ccf9ddd0e8e6db7aa872bf806c85cbbc7f4503f1b76a067bdbac6a52c2bb567b6019af",
+      "ref": "still waters run deep",
+      "hyp": "cut too law r shirt day"
+    },
+    {
+      "id": "common_voice_en_19261373",
+      "client_id": "08bad5448472739fb34696649fe6fbc018dd4228297c49d7e97218bf65d188bc03f1942d16d83420721a1515b316e553a18dd0780346d74a0e87fde67739a0c7",
+      "ref": "the university is a member of several organizations of colleges and universities",
+      "hyp": "of it they u virtue say as em member path set row forms nations pop hole cheese than younger chin us"
+    },
+    {
+      "id": "common_voice_en_17853794",
+      "client_id": "08c99b615f03216b3b89a451dd670ac44163a3c55944df564c2a6253f1c485dfff368ff400d68f7ab39faf2ec770df63a8415ffb372fd534681bd1cec00ef0f6",
+      "ref": "these chimes have a mellow sound",
+      "hyp": "these charles a am how low show"
+    },
+    {
+      "id": "common_voice_en_17793561",
+      "client_id": "08d284da06746788170ccae59c6a268a137ab69fd06f0e13d5c7927f9a2c0fe33151229251ca8ed6ba0c41b73c105ca91724eb9a396356f93f8384e2a89de256",
+      "ref": "no one has ever done it before",
+      "hyp": "at hit eats they owe always f deck got off ought side"
+    },
+    {
+      "id": "common_voice_en_459460",
+      "client_id": "08d5df578ef5c27af11465120a91b016ad09e4d6f9bfb01860f65c16b125349755b03a995e9cbe07e1cf5bfdd69da45249368a2b4653350591b2f24153b12d41",
+      "ref": "what game do you want to play",
+      "hyp": "him was g me wood bay"
+    },
+    {
+      "id": "common_voice_en_19624013",
+      "client_id": "08d91632de3c6f3a10d2e83b4e98e732754b43958b82e8fdad3bd93052bf36d4b30bedfdc7caa4ddb0a331cb496f40ea2318d0eb73fd7326824bd083c53cf07a",
+      "ref": "the completed chartering contract is known as a charter party",
+      "hyp": "we am bay neck joe eye u guy nick e so wood as sit server pi appeal"
+    },
+    {
+      "id": "common_voice_en_642929",
+      "client_id": "08dd4ddb06ee7bd3f7c1c581f5973b8e5cef64a9394eb9b51d23833e5dd38219fb076966ed7555bb55c788e33dc54f84ccdb653942451ad2e81c537397d4635c",
+      "ref": "maybe the church with the sycamore growing from within had been haunted",
+      "hyp": "none n fun jump the shoot edge church were were girl per head u her ted guy eat pop"
+    },
+    {
+      "id": "common_voice_en_636332",
+      "client_id": "0907468e8565acd8b30c9951ac706f14dc3312757e82309da525b02a6c6c92b81484f6b5ed7502aa828ba5c1eb6a3fe8c42278e93b3737739034ba11fd110af5",
+      "ref": "i'll go right after it",
+      "hyp": "c a bow ruth full roy turn fertile"
+    },
+    {
+      "id": "common_voice_en_19735704",
+      "client_id": "09094c2b3a78742cd6ae5711957347e8c7f32c09280be0c45a4fe99c9f917c6d19afcad8bec1df49e4506a9119d2bb3ae8df801fb9adaf3c476318021ff510b8",
+      "ref": "with the change in ownership the company ceased most of its book publishing efforts",
+      "hyp": "wood a any ma my she the palm on sees come speak small palm issue f on sun"
+    },
+    {
+      "id": "common_voice_en_561715",
+      "client_id": "090ca97c7547fc129844dd129214784367eae397617e77f69261bf1d08f3ad9b4af712aebd6cb267237712897c76b9230687b660136309d3f81312a5e44eb3db",
+      "ref": "you will need to know to build your own custom environment",
+      "hyp": "yale me joe boat a ben you've law mouse a he my met dutch"
+    },
+    {
+      "id": "common_voice_en_130023",
+      "client_id": "09223eae220aff60db5e5b256e5bfdee5274bb9fdb071329e48fcf2e53bb91bb83bbfb5c890b5aae85b93b525f2def7a6bc2b9123e32ec5f4f3b9d0b05b6a876",
+      "ref": "an awesome picture of a young woman jumping in the air",
+      "hyp": "house farm picked show oil glad goal wall arthur them me act"
+    },
+    {
+      "id": "common_voice_en_101720",
+      "client_id": "0923ee2450b86221a422b4141c6ca3582d08dd2dc2ef3f0406fa85854284659499e5eeeab9ebaa21fe4ab73235b39157719f7913b5a593963662353cb9be53d4",
+      "ref": "sure see you there",
+      "hyp": "v shirt thing u b heir"
+    },
+    {
+      "id": "common_voice_en_19683021",
+      "client_id": "094ed008b0e68e86117b1c43d313632e9b0fc7b7ecfa698a8d1e0120da0d1a23a29ecfd899fce6b05b2002c3b484c11e13e31f46f64645b92a22c571a15097ca",
+      "ref": "some concurrent programming models include coprocesses and deterministic concurrency",
+      "hyp": "smooth a knee good me allow me eve due us him eat deep though false sit they're who use he bomb province eat"
+    },
+    {
+      "id": "common_voice_en_656853",
+      "client_id": "096271990ad2b1f4af836825b6bd0525aacd94cc2fd4d40b5e9e529639e8e9e93126a785b7e15f4bfbde571eb0ce63fb55c909e6d1c55ada6551a69a54a65163",
+      "ref": "some storms are worth the wreckage",
+      "hyp": "his on song so law earth tim tape"
+    },
+    {
+      "id": "common_voice_en_31573",
+      "client_id": "0984c8e3e0850c184dfc297875f7dc6267522f718d02c3006a014baee3efa82c1f57efd798f5c1ac5754c518159bbfba4692a174a5ad3d7acfebbd0f6216a968",
+      "ref": "this convention is a natural",
+      "hyp": "the pure yellow u yet"
+    },
+    {
+      "id": "common_voice_en_18741815",
+      "client_id": "09aa5e688504b4a4436b1a8cea667e328d76bb2bda78cd7c3126508275cee6d574ae001d67aef53c628ec69df7bad676c70fc85d701dcecd5e32906930553c7b",
+      "ref": "the final medal tally was led by host vietnam followed by thailand and indonesia",
+      "hyp": "ma fight a murder f u was lay coup buy cross tomb years mouth four bike aisle nine game she oak oil foot owe"
+    },
+    {
+      "id": "common_voice_en_265829",
+      "client_id": "09aa82e1d326297ee6426370a6f868bc9fb60bbce3e4f02f5e78385f4323318ab2a17da00b66d8a3b439f5dc16a2ea13909f9e17ba608cd1dad42353e05204d5",
+      "ref": "the tea was a little bit too hot",
+      "hyp": "t it she owe they foot gain she you've watch"
+    },
+    {
+      "id": "common_voice_en_19599411",
+      "client_id": "09b32619b75389553844feefbbc0b590a173e76bfde5b83916afa9f95fcb3bdbbd90a6874f37c04189a108d640ae2b43123f830239987c03f0ee9ec6d1a38403",
+      "ref": "sisters kimberly and tiffany and brother ryan",
+      "hyp": "after stuff come lane chin they edge throw ride and"
+    },
+    {
+      "id": "common_voice_en_18095472",
+      "client_id": "09c4cc0de14c2b2fe6e6b32edffbbeff28055c16b1cb5f03a035831ff219f3c46da3d0c6c02c6f51608484f775136af8c20f3eaae07a31db059692565cd08bb8",
+      "ref": "clams are small round soft and tasty",
+      "hyp": "p nouns hours ma nouns south pi days eat"
+    },
+    {
+      "id": "common_voice_en_580095",
+      "client_id": "09f0bffa8db2b7254ee914b6645b622817ca9dc33f91493b85d12c74d58f9114dddc880d2d28d659635b5e8bc15a3b9027dc8a009c88b1ab1ce629a3fbf720eb",
+      "ref": "her mom took her to the judo class at four o'clock",
+      "hyp": "ma than till glad at jeff was a toys mount"
+    },
+    {
+      "id": "common_voice_en_89735",
+      "client_id": "09f284f96c5904c6e5bdc10e39fafa1091bd2821dbe1383a4af510c486c709e236477a640c885cd2141056b366a6c401c9c9fd082fe38eae804f650da9077096",
+      "ref": "thailand turned out to be a very satisfying holiday",
+      "hyp": "i'm add due earl of j here's the fine on bed"
+    },
+    {
+      "id": "common_voice_en_587409",
+      "client_id": "0a4c2f52a7da9a292dde5bbc0a7788faf4b0f4d3bd464a179ecac3f8e0663dbf0f4f57b981506b72ed252290111238446ca0204c3db914db1749649813bf692c",
+      "ref": "like an old fire horse",
+      "hyp": "tom hope why case ann goal h eye on austin"
+    },
+    {
+      "id": "common_voice_en_19445993",
+      "client_id": "0a81bd8691d0e948ce403c9f1e6d043e38abd31126b6f68d84281309f3f7a5f6a3504d22146cbef8f61d43d2e0ece275735a6b83a1b4b0b3aa1747a7ca7a975d",
+      "ref": "originally the finale for the sixth season was promoted as a cliff hanger",
+      "hyp": "boy s married happen bar if a bought the per eve voice not u they're pet yet heir the"
+    },
+    {
+      "id": "common_voice_en_649220",
+      "client_id": "0a87b31ff7128c7466cdd7570bb7d7b0007326e5effe7e6449d52a60e2f390d108312a8871cca8083b9ff1ef9920a66ed1dcae95526e16663ebb31cff0e4ae4c",
+      "ref": "i notice you still remember it",
+      "hyp": "half pick am off t her moon he moon moon fifth"
+    },
+    {
+      "id": "common_voice_en_18842868",
+      "client_id": "0a92c34bb36485acf9ccfa1c9d2a139c814903406daaebac30932824f486b2537b9631dc878dfc02e2e8ef8e65dd53ef341b76527b24e6919afc052e9aa3727a",
+      "ref": "at these dimensions it is large enough to be seen from space",
+      "hyp": "math h get say sit is wire j not youth seek palm spread is"
+    },
+    {
+      "id": "common_voice_en_18019655",
+      "client_id": "0a9a55afdba46abacef5bbf9b2f24a377633e542f0bbebd5cbe5a3800da23a1cc9f3aca8ef4789e5a299101d9a305fad48283a3b0a67ce262f33faf4a7c48b48",
+      "ref": "the internet is built upon many protocols which complement each other perfectly",
+      "hyp": "a is jump chain as the cup high may e perch co search how mark each refer super g"
+    },
+    {
+      "id": "common_voice_en_101919",
+      "client_id": "0a9e2e1ec16353b1d1864292c7e46547040b3b670744a8920dbf41b297cadae5c3de7156570f8d16fbdb604cca6380cbd4c4a5e1e5df813f6aee41d2f62c507f",
+      "ref": "wait for the end of the war",
+      "hyp": "white fine v ma power"
+    },
+    {
+      "id": "common_voice_en_19518910",
+      "client_id": "0aa58ca61a5f450654eaa407d8059c9493762474a64a1cfe612f636e7a4cac8e54a3c0d28ee2f643fe0e7b6d5c55fb43b3190de821b614e87fc210867bee613a",
+      "ref": "finally the beatles began playing at the jac on occasions",
+      "hyp": "of pi aim em aim poem game a free n crane over check calm loud issued fat"
+    },
+    {
+      "id": "common_voice_en_17249849",
+      "client_id": "0abdb32492e74ef79af92f4c432b5e63f9994e69bbf772d3235e13a700bafc59aeb2417e2d17a06164fd59113669b36e60bb988f6329ea07609ad7ed57b3cc42",
+      "ref": "pencils down time is over",
+      "hyp": "they e team the out my how alley ho off the"
+    },
+    {
+      "id": "common_voice_en_660756",
+      "client_id": "0b0c3895f7677c0e9458aa811faf9c66bedf66489ef9878da4f23bf56ab6ee5ee6b6c071175423efb8ca58691e6677d40c82ac99ce80181076089f4ba9a5bc63",
+      "ref": "this desert was once a sea he said",
+      "hyp": "hall the ash a calm is dirt her walk wise seeing he said with"
+    },
+    {
+      "id": "common_voice_en_16570737",
+      "client_id": "0b2bf8564423a4c2a58e787f4f5d3c0021f58857043c1d1040c4ad75c3a5b8e1dfd8a385983c31994eab59c389fb6febd6fd3d66f4cf2d1c0d2fbd432b63b186",
+      "ref": "a handsome shoe often pinches the foot",
+      "hyp": "it aid has me she owe why hour fan bench is the flow ought"
+    },
+    {
+      "id": "common_voice_en_18071552",
+      "client_id": "0b2e75a7b585ed41f0f93144f2cfbc91681cc9bc54276fa43cec4be5d07acb89e576f1a530383b9801f98505ee7a041e214d4499fffd7ef293d5ac4e350a3bcd",
+      "ref": "he voyaged on a ship called the beagle",
+      "hyp": "is he boy age tom shape called a bay old out us"
+    },
+    {
+      "id": "common_voice_en_17556043",
+      "client_id": "0b328c541a69c458766f307b8d7a80b75eeee11096db3c8cef8dc37d27a93499313f664f92f677c44d958e82b1f39562e663348aaee69a63bbdd2f4bec0ebe65",
+      "ref": "i can reassure you that we won't retreat until the oil until the peace is secured",
+      "hyp": "a high candy ash ring what at e wall per t come a owe e joe oil hub told keys if thick hair at"
+    },
+    {
+      "id": "common_voice_en_18352349",
+      "client_id": "0b5ce6cec90657832d706bbdfafdcf933d2d531734246319b8c02d5274e08d1137417c36ec50ab0d46ec13ff680f9c81313dbe79104b74c7244209f490e15aba",
+      "ref": "and the big persian knew of his existence before he did of hers",
+      "hyp": "han up take parish end me u run needs sense path firm she day death her days saw"
+    },
+    {
+      "id": "common_voice_en_19966423",
+      "client_id": "0b76fb4d26788c39aae3f36154a41c1d4d71ed42f00b7d2a006e19da4237b545ec95cb6feb11836225763398fbc31f2517314b62408c60371757500d88944624",
+      "ref": "but after musial injured his pitching arm his career was in serious jeopardy",
+      "hyp": "ash of use hour aim juice which she iron square loss c h ever cape"
+    },
+    {
+      "id": "common_voice_en_17902010",
+      "client_id": "0b83e9be76ca6a8bb93b1ed00a67c525667e32004495846f2a34050273b3e8c4be9f9d4280f70764eebef28ac7e4bb32be44fb7544c9eef836a2a0c0c9784929",
+      "ref": "toby said he's gonna sue his ex wife",
+      "hyp": "am such a shoot washing shut"
+    },
+    {
+      "id": "common_voice_en_18084611",
+      "client_id": "0b89315419cf514c97afda606bc48fd245d989e52a1a84e8282233ee204edf74b95e606c3031de5de9d77689aa6e81bafaf14fa3c221ece7c4aff8fc095317af",
+      "ref": "i can reassure you that we won't retreat until the peace is secured",
+      "hyp": "bay area show oil u but the gay all over chain pi bow sold cheese j out is"
+    },
+    {
+      "id": "common_voice_en_557642",
+      "client_id": "0b89cb5256f53b6331a7e1b609d6fe2748c53d53ac5f69ac1f9c9d2f09789b058556ee6f8e276c2675624ba5be6c6c5f9684cdc12ce09145a45050829f4a015b",
+      "ref": "i don't blame you",
+      "hyp": "i'm what high them wings u fat with"
+    },
+    {
+      "id": "common_voice_en_18136544",
+      "client_id": "0b8aca3212f064072e01ac4bf85a9dcd1b13124d437d5aabe6b498bdb53615827f001ec77341e336d650a66928e8b49a56ee9f81704d39dfebfd6ae5a6fdfb23",
+      "ref": "he jumped up and turned quickly to face the imagined terror screaming get back",
+      "hyp": "size heath small book on edge on who p view phase aim eyes in s c made e f pack"
+    },
+    {
+      "id": "common_voice_en_18639792",
+      "client_id": "0b8b7ddc226fa57113610cb19ae9d10760b79a3f89391f73236bfd0cf9be25f7df82c92cb0fd0a94d3846705e95355af1f8af6380597fe9932b3a8e2c349dc2b",
+      "ref": "he is reserved and serious which is a further mark of respectability",
+      "hyp": "it he's choose era it dance e re uses which is far em rock of as at they'll knee per the"
+    },
+    {
+      "id": "common_voice_en_19627437",
+      "client_id": "0b8eda1a3ae43dfcf4339bd3cf2c2190aa95510c04c22c1d4e84493523b5fc1bf06cab2adeca940a21398470a609c5bdabb8bda8e0a97ccf8475124f6b10118f",
+      "ref": "it is a member of the plastocyanin family of copper binding proteins",
+      "hyp": "we go men bow edge on the lie out of my keys in me wounded though l meyer may duo is aid"
+    },
+    {
+      "id": "common_voice_en_18983015",
+      "client_id": "0b94c7977d8b2c53bf5b2875e179291f9e8605e0d4c130f50ecad0c925401183b4430dfe12e4ed8e3c183a23f66bd2b811a84824f4a8f1f6217fa420e31f8b36",
+      "ref": "my dad is a republican",
+      "hyp": "owe up the bell is girl how age youth"
+    },
+    {
+      "id": "common_voice_en_18311835",
+      "client_id": "0b98b183d66f3f8b40edc3d7c099255aece6e66c81e165c663fe9b5b3546d32939edfaee4cefcecc82ee114ed25f661fcf562e311e34cb22db70bc71ce6db455",
+      "ref": "red eye never committed a more outrageous deed",
+      "hyp": "when eye never come age more hour wei age c e per"
+    },
+    {
+      "id": "common_voice_en_6237759",
+      "client_id": "0b9b86c5b318f82f1ffa86aa529f0a789973ae82650e385438cba97d738d9b0d38130c216a006804222ad6b94317d83732440f72a4db9b6fc21f3abb6502b003",
+      "ref": "good playgrounds have much more to offer than swings and slides",
+      "hyp": "e watch per the age mouth how power wood u warm ban cheap loose eye a white a"
+    },
+    {
+      "id": "common_voice_en_19737934",
+      "client_id": "0bd025cdf75642010426c5921366969f9d00b0a2c4b235b4e6b577cac3bcd19fccff169d8885d17a312d3dfb612031f243ee789c1decef92b70e9e53b3f22719",
+      "ref": "the massacre site was later visited by the interior minister mostefa bensamour",
+      "hyp": "owe owe the my super sight was ate girls in turn bring g you've may such a di his us choose five bass mouth the us"
+    },
+    {
+      "id": "common_voice_en_17256107",
+      "client_id": "0bf367f4f309c223dd6cd735a2420ad951df7c3ff2ce8eb7b42e7b23eea949924ba91e2007ef67b4edf67f75635fed6e4a5e6147eb0a7de202a1ab5ed2d18216",
+      "ref": "sorry the test period expired",
+      "hyp": "were u a your earth earth stuck"
+    },
+    {
+      "id": "common_voice_en_486727",
+      "client_id": "0c53f3c21ade95b83d110d593bdccbc61d0e60d42fa0be8c588b395ec2c894522f205d7460c0ef8ee8185da9faa355793c6f1f145c4d2a09e92acbc78493639c",
+      "ref": "the forest burned for thirteen days",
+      "hyp": "the force arm he fall far earth e aid eggs"
+    },
+    {
+      "id": "common_voice_en_17365657",
+      "client_id": "0c5e957b130a12a4c592b0d5fadface08dbfadabfad71d1be53ad768b30313526b1ec2b172f5b3b71461a3668cf4fef326ddd1176954dfa9f77a6087469b2b86",
+      "ref": "he kept driving at full speed totally unfazed by the flap flap flap of the burst tyre",
+      "hyp": "if she each aim it of knife e a youth mouse list map how him his smart s men's purse dawn verse hat author"
+    },
+    {
+      "id": "common_voice_en_125709",
+      "client_id": "0c795cae6b3b74d20035fa15fafd01396f4dcec26f806d85a4f8d2ca98feb8fcc3d2ed4aedd888a6c650424571828dedc90807bd3dd9eaaa21b1ae8bf42c306b",
+      "ref": "i accuse this man of being a faker",
+      "hyp": "high eye yet yet yet who"
+    },
+    {
+      "id": "common_voice_en_666797",
+      "client_id": "0c7b35f35166c29183fdd148cbcd312288a5143ff65d25b5d3a69603fe61597d420baf3e8e583b576975e587d7a94aa26ba23a092d437d25fe199cec825f551d",
+      "ref": "there was a loud shriek from a woman standing behind us",
+      "hyp": "thus worth the pope won they're wall co now own the faith call all nerve sun any tim high in house high"
+    },
+    {
+      "id": "common_voice_en_19288096",
+      "client_id": "0c9856b07aa5908e168bbbefcc00e27d0b19f2f8e2e47e22f6c377c7e7363afc7f8b777cb8e70aac78dd590fe5fef97fa2bb9f990639ef1fa70e2959ad71bc4a",
+      "ref": "it's not dylan",
+      "hyp": "not his now young earth a"
+    },
+    {
+      "id": "common_voice_en_17761046",
+      "client_id": "0c9f08351d89b5bc06fe11c1636bcf569754850fc4eefe94fc97a0969f738af41432374b9d375f00580c5bce5901d98388aba08b7e19db4ab512faf657b02826",
+      "ref": "home is where the heart is",
+      "hyp": "fred foot flow ear sir web down add is said i'd full"
+    },
+    {
+      "id": "common_voice_en_655589",
+      "client_id": "0cb44219a01ba9bedc0ed881e00c2c090c31878f521ee6d17b52922445cf6d461e459245a090bd5f4e2c4a25947fe32e05c805cc88249d0d70f4241ceb42ea80",
+      "ref": "his hands began to tremble and the woman sensed it",
+      "hyp": "hughes em t end the palm am all a pool me fence put"
+    },
+    {
+      "id": "common_voice_en_17915682",
+      "client_id": "0cd469f6675bc4dd2d23c730004449f6c2987636fddd39f902d056e26100ac1b006f3374e148163fbf5ceb0afbb0633660face8a780030f20b123bfd5d18c7cd",
+      "ref": "you might hear font families more than typefaces even though they could mean the same thing",
+      "hyp": "at e my ate youth father them we di were moved made u tomb owe loop they me too too the tech"
+    },
+    {
+      "id": "common_voice_en_38499",
+      "client_id": "0cd6f3ab4430f538d8eb85496ed906b0432f7863ea130452f72480a2de5cd0f3a12a4ad68a3e9267160d185c0fbde05379b8a0c7d93038907be2815051a35f97",
+      "ref": "a man with a white beard is writing in a book while two women look on",
+      "hyp": "am many wave they're oil tap pair keys saw roy coup v june pope white owe we wing though crowd"
+    },
+    {
+      "id": "common_voice_en_17787575",
+      "client_id": "0d66f40ed820105459db5d65c95a3bbdbdd97d1ba60b0a78c8041be6b1a16d840d7c97747131b63207b6e4dcaef7191502c4989332b7f30675eaf179308b2892",
+      "ref": "i wrote my bachelor thesis with latex",
+      "hyp": "pair joke my of muscle as case tube faith caused"
+    },
+    {
+      "id": "common_voice_en_525496",
+      "client_id": "0d697920bf4db3f941037c40bc994181143f32bba085ce40c8c708b3904a8bcd192ad617a4bbda78f9be4ef988dc6da190470a577179fd57c2f6c3ed2a558ed9",
+      "ref": "i've stuck it back together",
+      "hyp": "pi worked u mid met yard my"
+    },
+    {
+      "id": "common_voice_en_140702",
+      "client_id": "0d76afed4e7530c0fa822f14883c590ece465ab9285b54e83c1d5a09afd5945fddd0aca7277070be7012f39d2a6f6ba6e7e1e8dee6ceacba6e0906ff8414d37d",
+      "ref": "it is the most valuable stamp in the world",
+      "hyp": "is u as l goes have then war oak in"
+    },
+    {
+      "id": "common_voice_en_19594622",
+      "client_id": "0daefae3dc174077d11f46e904dbcba5687fe2fb9486ff92fc6e86902232c10c3cd43e9508f0e22942faad1a23be45ec4dc69df7fb930b3c4e58e14c409e03d8",
+      "ref": "further there is no mention of the comet in chinese literature of the time",
+      "hyp": "fifth further the there's know my bush mud how mike him chinese me rich read the four f pop"
+    },
+    {
+      "id": "common_voice_en_19690862",
+      "client_id": "0db3a48fa793a6d37f4d67295459829bfa4db55c11d93ebc847b5f12f153d5c3286690bf4f80532f3067288be8280dfb1a64ef0f0a659fde25323151fbf21cb3",
+      "ref": "norfolk was the son of the poet henry howard earl of surrey",
+      "hyp": "though run off wound he sam hot fire p her book a owe oil power old per rod it e"
+    },
+    {
+      "id": "common_voice_en_18166798",
+      "client_id": "0db77d6c4f55b564bd629a65b328fd1e31f8354456c59ca7a3ffc0742ecc43394babd0eecce1104b4535956315090f3e8a9fc101a0b0d8d16bbe4fe24c39c9ab",
+      "ref": "a friend is easier lost than found",
+      "hyp": "saw friends easy joe los tomb a so owned stuck her"
+    },
+    {
+      "id": "common_voice_en_175039",
+      "client_id": "0dc46ae015fc768929778031d4d905607303d299bff7d2d830a57da8c9c19c130fef4e22b803e88bca20fd330c79c89b60846f8c1fe3673b07a85af19f64d0e3",
+      "ref": "the quickening of time",
+      "hyp": "at fat in worth wood wei less this i'm j"
+    },
+    {
+      "id": "common_voice_en_638542",
+      "client_id": "0dc81753f238a97cd63fa976cf151d1a933e36d457c5036aaf1e740fc1f9186123dec0794683aebcf4236d505a14624562faa476e13f077f47b9993b4fa505b1",
+      "ref": "four hundred and fifty dollars",
+      "hyp": "this ever have talked groove push the"
+    },
+    {
+      "id": "common_voice_en_657912",
+      "client_id": "0ddbf8247c0ed48dad7ece2dd8e52e34df2daacb485d666f98f162c726828b40de40c195f6f6bba2776bfd3ef15cdad3668b0c3adcfd1f4e54e0c438b039e547",
+      "ref": "we've got to walk up to the tower",
+      "hyp": "worn co shook it sorry arises"
+    },
+    {
+      "id": "common_voice_en_592258",
+      "client_id": "0df57603e594237c3bd7a3d06cbd08798fc36a13e770eee5f90b199219e5cb52d9dd3d459ce7f6fc581b1b6e14d0cadef10940c1fc9c1491db62e5d4261a93a5",
+      "ref": "the plastic barrier shattered",
+      "hyp": "a team half off up west j shadow re rich ever fifth keys hip he heath us these"
+    },
+    {
+      "id": "common_voice_en_208041",
+      "client_id": "0e097f640d2ff6e96a1532ab8758be84f23e5e809f09199b9455b4b4b56a377038a5744ba29ecb0df9a29bb1f8e0c87ad497400b2d71279faa4da1a5d459f564",
+      "ref": "it was seen early in the morning rushing over eastward",
+      "hyp": "he pro c county king u wharf rock sheep owe peace"
+    },
+    {
+      "id": "common_voice_en_18989065",
+      "client_id": "0e121d8340a1305b555a551312509d101ea79ffc4a799c133ad09a6063cfb29b462da5b31061bdae5da6c576f2f28d31888a45c341077851452340d68e714fe1",
+      "ref": "it is found in the indian subcontinent china and southeast asia",
+      "hyp": "it is founding e young g end south punk took a high ain't owned south e siege out"
+    },
+    {
+      "id": "common_voice_en_19822582",
+      "client_id": "0e14abeb42edbe9c75f9ad761c8a7faa5bff8094bac1a91a12b0eba9dae8d05f10732af50e45249657e638570281479d2df9deda50bdcb90f8c34d8eb308cdc6",
+      "ref": "getting to play someone as unrestricted as a vampire is a thrill she says",
+      "hyp": "they thing the phase am wei men's ends such motor now eyes em buy does sick huge she's scenes sum"
+    },
+    {
+      "id": "common_voice_en_567708",
+      "client_id": "0e228952e5533f58250fbccfa24bb49877d671862b1a8a552ab64b75e158e341d92c35d8123f8130b2046a5914caaccd0b73f8175233db0073973df4d866f93c",
+      "ref": "a man holding a newborn baby in a blue pink and white blanket",
+      "hyp": "is am may ann paul may u u boy me ki mud a youth he chin oil question"
+    },
+    {
+      "id": "common_voice_en_42504",
+      "client_id": "0e46b298f52534b0bfaac83b44277152a5441c37e862c5e9b8804afe5cb1f1e2bae3f7ac88658f7f1ba70b21d3fb974805442245a23034b0f5b8387dcac6b632",
+      "ref": "an huge hole had been made by the impact of the projectile",
+      "hyp": "though ever crew which wall r i've he neighbor due hats ash s off if a jack jack though the in"
+    },
+    {
+      "id": "common_voice_en_18486657",
+      "client_id": "0e4f5ee23cc138cfdef1eb445a1383d21550ffac4152fc93e9901c5ba8f847572f4115c4bca0ce6219a7c3ccdfa0af84845651f45b7eb3f4fdf1f813449692e3",
+      "ref": "she must have noted your lack of appetite",
+      "hyp": "she off how mouth a bay log mike bow light they cup"
+    },
+    {
+      "id": "common_voice_en_683344",
+      "client_id": "0e4fa26c6cacb9488a6f1c6a8115a3bc45028f24ea80d4b78fc6d9b833ef3df9f6456b3a3cad8fa747f163fb59f5d2b1e879c84479f7c32ad300cd924ad61943",
+      "ref": "lemme have the desk",
+      "hyp": "a the age day address"
+    },
+    {
+      "id": "common_voice_en_18214894",
+      "client_id": "0e6a90b033f039f60a7fb8c9e2c06ae3058773631530f84633d1e551976ea0f3f717588750435495a09be9c6150b218d6269df531e4fd6caf8e9379b907534a0",
+      "ref": "wisdom is the wealth of the wise",
+      "hyp": "the voice joe he this too was a though why ages"
+    },
+    {
+      "id": "common_voice_en_671672",
+      "client_id": "0e80e1600f83b87ae833aba4761878c02cb2a68e617e18b5a4de0b34a1f441768ccb99ef362bdf5a3f3de08514d6bace077203085586b02d4aaaeda815afcd9d",
+      "ref": "the old man said nothing",
+      "hyp": "the you'd law men as up match the"
+    },
+    {
+      "id": "common_voice_en_19696223",
+      "client_id": "0eb7190d10ff574acbea6a7fa1c57ccecaf83c4552c0eb797f1168cfa93eda4cae4b52c8169cfde7c0d78f16bfed98d9642f79011e9de9e1a61052ffd57d9db6",
+      "ref": "you do it",
+      "hyp": "yet per up"
+    },
+    {
+      "id": "common_voice_en_19713216",
+      "client_id": "0ec29b24e5b23d386c8b5452b15086003ce78a1424cc7720466e91f84a975950a84439f1e1990b6a74815edc42f97676baa3ec3f405ec685cd9ebf0701dc18fd",
+      "ref": "he was interred in his hometown cloppenburg",
+      "hyp": "a put too good scene g age she's what song em sharing know oak hip"
+    },
+    {
+      "id": "common_voice_en_15733852",
+      "client_id": "0eca28bbd842a50e7a2771690933c185da1db77f5b96979952c4df0867eb4590f37e9d9e00029b2665c8521d79b3211c5d42fa2fccbac07c1c5142f4479b8afc",
+      "ref": "the quick fox jumped on the sleeping cat",
+      "hyp": "it the go bus jim a bow owe must make too dan a"
+    },
+    {
+      "id": "common_voice_en_17990756",
+      "client_id": "0f258a7ba3402f85b47523652f620ac91c1a082b327cb995998b356de60e84ff100a958c2738069121242e409c2dd20e9fab978112535d6b7afc8f08543becf7",
+      "ref": "this swallow is twittering without internet connection and has a swarm of followers",
+      "hyp": "if me this lose sir aim the twin now on tune come ash shave ann as so were ma eye low ore choose"
+    },
+    {
+      "id": "common_voice_en_568320",
+      "client_id": "0f8e38baadd29a4de90ac9bebe789ac1d2bd16c3ada18f44bd89b37dcde4527b3e14c5d54b7f156935d2524e3516e53c553625e0099fd47b4bac8aa317074a2c",
+      "ref": "it drew a droplet of blood",
+      "hyp": "these too men found with a full bought"
+    },
+    {
+      "id": "common_voice_en_595215",
+      "client_id": "0f9494c84599c51db751353dc7043dc7545b7acd139387fc60d6e5aaa20f86bcc8cc6d6d0b1a56607c7ec8cbce1fe61b24bb854043fcb9b59d510640fcca4d3e",
+      "ref": "bill decided that management should know about this incident",
+      "hyp": "how the b they side depth ash may she now both he's is c been up"
+    },
+    {
+      "id": "common_voice_en_18884705",
+      "client_id": "0fd19d19f13c8bfb6ada14326c648ab435dad446335b02fed116e1c8b4f78bd59191ce7aafd0fe7d7ee11dfdc6501327c9b493e7ed8b37549cb58386ae926173",
+      "ref": "he was a member of the world economic forum in davos",
+      "hyp": "e was em ma bob e we can make fought maine a lose"
+    },
+    {
+      "id": "common_voice_en_202757",
+      "client_id": "0fe88d4b27d117c6a5c2337735fd924d01a5b306d439ca3c732974e6801d555468de5036eb30b63bdb684e0ffe54472b4b5b19f6d8b893db97ff93dd9bf7be84",
+      "ref": "we lit the lantern and walked over to his house",
+      "hyp": "is growth owe when journey walk who over choose hours"
+    },
+    {
+      "id": "common_voice_en_17296199",
+      "client_id": "1008535ff0253ca24079cc52151a737b55cfc116201926f96f5e1ef94f24c2a3c573f0636e301c08ce3b2729b1bc2dc99c5a76155c41877b53bfd242ca997ebb",
+      "ref": "where did you come from",
+      "hyp": "wet u coach hours"
+    },
+    {
+      "id": "common_voice_en_308727",
+      "client_id": "100e8f0b0d0467a24ef0be0100c9420c09f7e0704daba9b888724be3da06c989b0624ba641eb129ce49d89638ddd63fe481a91c7b2425f17eb529d30cf122d37",
+      "ref": "to err is human to forgive divine",
+      "hyp": "tear semi a owe may gas u now i'm us"
+    },
+    {
+      "id": "common_voice_en_484139",
+      "client_id": "1011abb768f68bfb8866195cc49f6bebd07dfdbd6988f264cf877cfc9c7f3e11d68f7d2eb10fa34991388109bee66a4ee04de9b9eb8a36ce3a89561777620905",
+      "ref": "a bird in hand is worth two in the bush",
+      "hyp": "owe get the ted though all g low a took he a"
+    },
+    {
+      "id": "common_voice_en_534977",
+      "client_id": "105f7af5acbffed9af8d5ee9173f1b90c937d919b685152c6cc1a78f0a91c7947c2e7a49651783931203b329aef05267e64a635dfccf1becae026d7f6201024a",
+      "ref": "i think they perceived that nothing was to be done at the moment",
+      "hyp": "pi fish may purse depth below zone ben spit"
+    },
+    {
+      "id": "common_voice_en_19377032",
+      "client_id": "10b35aaa485d43ba9b4e12c78b640f25f00eee4b400487ede2ebafb5fec6355a16e80951a45459e92b0175008b5596b379206ba73c735d8bdabbd9ce552847d6",
+      "ref": "pran nath was born into a wealthy family in lahore in present day pakistan",
+      "hyp": "ramp we boy u g long e sam u ma lord this sick acts set"
+    },
+    {
+      "id": "common_voice_en_553899",
+      "client_id": "10c4f2f6da20cf0196ab427f346b9d6d816e892ae70b4964ce3f301bf7b42478dee9597e04ae4c28dee6ceb98575a58e5429274eda55c5d7f158e57dbcc1661b",
+      "ref": "we dont want him",
+      "hyp": "wei town back wise you've owe"
+    },
+    {
+      "id": "common_voice_en_101193",
+      "client_id": "10d8388bd1855dee572fcf275cbef61b1e3cb42bddb4e305e975dd8c39c80bfeecfb2303ca5dcce142e03a5cee9c707676d00df064b8ed879e38e9738b76295e",
+      "ref": "but they were not there",
+      "hyp": "bob shirt club keen"
+    },
+    {
+      "id": "common_voice_en_640979",
+      "client_id": "10ec9da68b7e99d14509b040e8608ede48ef0aacf5024dc0dbdd4c7db26543fdf661a41ae5cfc7abf813c9d7c9c754215950abc70f97db450d8cb0a24b2b212e",
+      "ref": "but that was simply because my eye was tired",
+      "hyp": "but then set they pigs bow paths"
+    },
+    {
+      "id": "common_voice_en_627877",
+      "client_id": "11104222f8dde79abaeed18456fa9446c7f3bc3b88c57833ff9f5ba45df928db7ed8de9be3d4dac585de297819872073d0cf02012db237d789e9318a60d88a06",
+      "ref": "good bye said the boy",
+      "hyp": "the hip offers good wise chair due ore hit"
+    },
+    {
+      "id": "common_voice_en_17283104",
+      "client_id": "111daebe2db80e535f0f7c7c7701b67b439713ee508c3f4953ac6c65efb2fdb43af07ee884c14ed46cb4164c2559d873ead5eab439e6bbb4102f2eaa6e114f6d",
+      "ref": "what would you say is the difference between a language and a dialect",
+      "hyp": "watts lawyers they tube if men's day now live wood am am eye choose"
+    },
+    {
+      "id": "common_voice_en_567974",
+      "client_id": "112b31c8e714b4e7dde22dfce85927555c8d1a895152a4d61851eb646f8494b54e64a58194fe1593b0f79408d8b1bce7db8681dc112590dc2caa7b92f8db54cb",
+      "ref": "i would have won the junior olympics if not for those medaling kids",
+      "hyp": "u guy he shirt four men shoes you'll knee thus ear though wolf were votes they too he as it you'd"
+    },
+    {
+      "id": "common_voice_en_17645826",
+      "client_id": "114c00b1270bedd66686c30c121b98d69190d70a5c401761fa557a07e48a485e3a2e4e4049b2b7841a4ca635f29db4934755db740b4e2b712416627cf2581371",
+      "ref": "no but it is nice to meet you",
+      "hyp": "they're ways rice j lake young"
+    },
+    {
+      "id": "common_voice_en_19641863",
+      "client_id": "114f974bb0fb0de9b8ea3f06020329d14c893512fa656b12c9aaf914fce59a19744642df8883f9ae3a8df17b59689339b1aba5b2ea7c0bb257acef38cebda808",
+      "ref": "due to the expense of production it is not being used for this purpose",
+      "hyp": "face the folk play e me with hair had the at five age when film use than firm hats the vote"
+    },
+    {
+      "id": "common_voice_en_19610056",
+      "client_id": "116970211a6c6a2abc89a2d0275cd0f4f87ab76b6048e3efeb859a5ba668d875d0427b5af206fc369704ac0c75a29f46943893dcefc9e2d8a9593475559bbb07",
+      "ref": "philip then tells his parents that he was suspended for singing the national anthem",
+      "hyp": "left edge the food check a n south shoes care at these shoes end church saying cash lay am both the put"
+    },
+    {
+      "id": "common_voice_en_673134",
+      "client_id": "118799a08c1e3efa3116f2fe144aadbcebaa7ca468aea1aaefe52382cfc913e5a7921b9ae32c7c39f5769f2ba51db98a589b0502a8b10739d777c46b4fc90995",
+      "ref": "the sea has lived on in this shell because that's its destiny",
+      "hyp": "they pi tech g c housing u them up in g show e goes that sees it's smooth put pat"
+    },
+    {
+      "id": "common_voice_en_71190",
+      "client_id": "1190f2e852cf0a275f13e20b23b5328444788a2a6ebcddd1474ae67f13e5f57d88d57b8b334763e7bebd72d0e502b50e95f15f46b298590d316e8a5a2b862a42",
+      "ref": "mostly just the hearts of those who are trying to realize their destinies",
+      "hyp": "they was in age is the ho eyes earth those watch fired joe lie said cab series"
+    },
+    {
+      "id": "common_voice_en_479944",
+      "client_id": "11a2771567473fa4ca53806d5af52a24e9d0d822883f46fe4eb561eb8ec8bba8b44014be2c8e22f7c8aeb137fa71fc80dd9c13e8ae07efbef6dbf0c4a9c27ca6",
+      "ref": "but instead of being saddened he was happy",
+      "hyp": "and away and half of of fifth the author youth come half onto the ill other hull enough flood tough"
+    },
+    {
+      "id": "common_voice_en_18907918",
+      "client_id": "12003aa023d320da4b2eb9f3d3c54f5f62d94e7ad1631b85a75ea3fe3b17978f14c7c59272b327e47ad211d0f8ad6458206a30ed2631410718e4c4ef67ed7cf3",
+      "ref": "he was arrested within days placed on trial and found guilty",
+      "hyp": "who were ash ken they king base measure ago grain have phone who fifth the"
+    },
+    {
+      "id": "common_voice_en_604840",
+      "client_id": "121702a6400b6873eecf1ebee14bfd1eed51e2e71f2a2853fa53b9fc42eabfd37bd1ab4ad7ecc3e7f76470c6897a3be811324ea4a125c06ee913a1b42623c104",
+      "ref": "every search begins with beginner's luck",
+      "hyp": "they're so free news skin jews south"
+    },
+    {
+      "id": "common_voice_en_19617198",
+      "client_id": "12423fbd12af9e9e48ce252b2ae571660a0571c06a98948c459c4dfaa11f4871ecfab2485364aac06891f87d445109e0b38748edca20b7f5b3819a3198deddf3",
+      "ref": "it was later revealed that the letter was a prank concocted by the exile",
+      "hyp": "if voice play ever re uses then go leg walk pine act bomb four vice the e ash side owe all is"
+    },
+    {
+      "id": "common_voice_en_171538",
+      "client_id": "125b32285c26e097824551555dd0f98e9c1bacaf6175d68e14b666a54e16af2e76d0c929f1f8a389d8070dcbd5c7a197dbb4615117506a958ec3973b1334f51d",
+      "ref": "the alchemist followed as the boy's horse ran for almost half an hour",
+      "hyp": "the power yale if phone things ways were room fan full must how her now bridge"
+    },
+    {
+      "id": "common_voice_en_17298294",
+      "client_id": "12756a16a60f03be46ecd34c84ae5260fb1072d5d041eba39aee2a7ad86bbb450b71beea98e0d856c96faa543bcae406aee3663588e97cf1cfd05d1af7dce053",
+      "ref": "where are the others",
+      "hyp": "at wet wear r we u e we"
+    },
+    {
+      "id": "common_voice_en_17387483",
+      "client_id": "1280682de6d0b78942e9aa5955a77ff97d6a41df3885f46e22d8acb24a8320ecae7cc27e34c17242d6b9c00167122921faeb9e4c41175a00101c7fa0f3038d9d",
+      "ref": "he postulated a dispersion theory before his coworker made his discovery and announcement",
+      "hyp": "e house show i'd the session third balls a were may is is of reign nouns man"
+    },
+    {
+      "id": "common_voice_en_551664",
+      "client_id": "12867d2895b18fb1dbed921307bc8724fe52d8b2b441bb744d906ee2391678832143e3d8902b0fed1a5d5c3331a4fcb2c0b12051f1ae62143d0df8eacf845f68",
+      "ref": "sylvester needed to meditate to clear his mind",
+      "hyp": "it sum soon u aid a may gate term his wide"
+    },
+    {
+      "id": "common_voice_en_276175",
+      "client_id": "1296e2179753245265075dea05e4c4256b0a9e4d2c3c49bad5dce6d08281e2f0e55ce3d8cbeed2d013256e6e20bc92e344e905b181acd30c2096dbb9c82eea35",
+      "ref": "olivia have you seen my keys",
+      "hyp": "load yard yet ki it up with"
+    },
+    {
+      "id": "common_voice_en_608320",
+      "client_id": "12c2a94268f4774f71e26794b535aa5608d346b97ce1bf7e2c4c93e6e66235ebebb4e1de77bf2d2f53e9cdfea35ff43783b9e628fc2259c6bbc5249116b603ab",
+      "ref": "if you know your heart well it will never be able to do that to you",
+      "hyp": "non her fat jerk lawyer hughes know me u per ought though both eat will at a loop they e per me that e u might"
+    },
+    {
+      "id": "common_voice_en_19749785",
+      "client_id": "12e35f50d7985c943cf63d769ea2da1ded6765db8a859528fb16c743cdc44e8206a78167d590e7b30904c10a7a630ac59e17dc129abbe6f26fd6e735367abc75",
+      "ref": "he learned to play the harmonica from his father",
+      "hyp": "few mode as had on tough da hall s r vote the soft"
+    },
+    {
+      "id": "common_voice_en_17384575",
+      "client_id": "12f25f697acddc7de290fb41206e68ae835bb52286d7e5cdf75d38dba7dba15b7db6b45005ca3b87895f7472da7266bb58639de11a71c8ae7f9b4a6e05a0bffe",
+      "ref": "although everything should be under the state's control there is a lot of violence in prisons",
+      "hyp": "hop owe ever fish too year marry his face walk fought there's so vote owe buy bus up keys"
+    },
+    {
+      "id": "common_voice_en_18332492",
+      "client_id": "12f26bc12e82d950cb35ae5b095c23ae81d6800c44f60b3db7d09e7d27c60288071ee901e7f95f441a81b1fa7a0585e1fd2c155985e0cf98f6b7fe215d1cc4ab",
+      "ref": "that's the sub foreman explained thorpe",
+      "hyp": "the past so sound fell mile ted playing pop lake hot"
+    },
+    {
+      "id": "common_voice_en_19994829",
+      "client_id": "1316b39cb1e53099dbaf17b4ebe5774c3e71d3154d6181712d10e25414228d3ea825d4f4a1b598dee304d1ecfd4784280778f6a8a1ec5802c985a16edf6fbfe5",
+      "ref": "the southern part of the island is a bird lover's paradise",
+      "hyp": "jobs scott polish joe guy loud is so pair you're owe were chair dies a is"
+    },
+    {
+      "id": "common_voice_en_20062145",
+      "client_id": "13419f03c5dfecf1a61ccd230d0889639c1a1d15e5376b6d31c8223775ff11ac03a31319224f1f7b1dc4975ce6ca6e0471c37e5b5aec6cdfff41afeaad46ad9a",
+      "ref": "at least forty one protesters were killed in the ensuing engagement",
+      "hyp": "they're coffee four he won bow s tap pierre in a neil saying fame beam own fat"
+    },
+    {
+      "id": "common_voice_en_568491",
+      "client_id": "13537a54135c5687b2f3b37e3f62c3053177ae2ee9bb465c041085a284e899f96aa26985f0ed013be50b530ab0e06df898b5661e0b015dcb23dbfb48e3566891",
+      "ref": "it was my fear of failure that first kept me from attempting the master work",
+      "hyp": "it was my ain't e ever both they u bed cost every me rob as dam team them worse was oak"
+    },
+    {
+      "id": "common_voice_en_112873",
+      "client_id": "13628bb253fff24cb2e96dc9248fe7707f496799f9b450b6fb1ac0271ba61a7c81d09a00b52d233d8241c612ee8d0bf597e17e59748489461bb8abe0974209cf",
+      "ref": "he just got a new kite for his birthday",
+      "hyp": "cheese get falls wood eve that pi corps they"
+    },
+    {
+      "id": "common_voice_en_19601218",
+      "client_id": "13a2ed539811c831e2f78f2cf7242681550ddf5d15bb0e7808a397ddab7d8014fc1f11a9b56069d8798f07767b2cb34ec3e0ff27bf294e585c496bece4d0a913",
+      "ref": "while a simple cards made by her sold only for five cents",
+      "hyp": "at why a loss a book lot may pine mass old age fly sense"
+    },
+    {
+      "id": "common_voice_en_18202611",
+      "client_id": "13df04e09c36bcbb2ba5d670cd2e832dce631d47a068106758c5eae243d8e6ceb82a408c9edf9592a647a10796d3f631f470a042ef4e5d4c697b6f3290b54450",
+      "ref": "the wound healed faster than anyone expected",
+      "hyp": "the were huge jazz reign n ann waves adding died"
+    },
+    {
+      "id": "common_voice_en_57895",
+      "client_id": "1440471e3e322b2147f24b05541fb139ef4f27649264dc68ad3a0fba1913ca42648004523bf342b5319ca8f3233f03298c2c4fee7c5222127890a29737a4bd2f",
+      "ref": "how do i feel",
+      "hyp": "e mall few power why fish you've die band"
+    },
+    {
+      "id": "common_voice_en_17798535",
+      "client_id": "14408dda4b3e26c4f8e21ec0d5aa4c5317b3201cd37e9b580e51a20144108b794c11e425fb42624e6f424b5d7aa5fb3a1838c3c0c785c3e39a943af062c1fac3",
+      "ref": "you cannot eat the cake and have it to",
+      "hyp": "u you'd am ali beauty path pay can head n coup own"
+    },
+    {
+      "id": "common_voice_en_18607767",
+      "client_id": "144ab0c7e87a366fe0ba6dd6fe1f2ca9f86d2d61ec2e234f7371fd0aca69dcb581b51f21b7240616840958e9ace28d3c5a290bf8ccb13f50e0d1c2e3f67a4744",
+      "ref": "in times of despair look out for the helpers and you will find hope",
+      "hyp": "food paul us though luck wood all know own this won commune you've han fifth"
+    },
+    {
+      "id": "common_voice_en_17387435",
+      "client_id": "147258211a0bf3b6e0084c329366b10afc226228c0081dbbde10d9ed159f960f2756aa2d5ae791eee285ed832c63b074cd553f53186746450c107e34739be5de",
+      "ref": "did you know that harry got a new job",
+      "hyp": "all the high h g now map heir car view joe as"
+    },
+    {
+      "id": "common_voice_en_16556814",
+      "client_id": "147833a46d6229e4bbda0ddb0e983c77151b03cbd09a17004d09fcd0ce028fd832f29d656ae46599d6aa7445f98d4b5346c8d5de84a7e337a5d2649ef45d7763",
+      "ref": "i hope you are well",
+      "hyp": "staff fire owe yard we eat"
+    },
+    {
+      "id": "common_voice_en_113271",
+      "client_id": "1495789695dd91892f2a7a8e11d0c7de9623bdf4d47c490496107e6bc9b105f73a1a399f0da96a38132e58ca00c3dcccd9b46c26f8a5e855fe5dd122fe36bb20",
+      "ref": "i've never seen her before",
+      "hyp": "at at s senior view fall"
+    },
+    {
+      "id": "common_voice_en_19956819",
+      "client_id": "1499e64154083f2ee523f8a71fa37d08d7067dff5c54d9e6bcc4c11472585caab27a2cd0e65d90c9ce06afc28384afe6f7b942ed00f2c085a5b76cfd78743b41",
+      "ref": "the club is the first non government owned professional basketball club in china",
+      "hyp": "tie fine eye phil coup lack it is part the bow i've age wound bay own birth a f show bay is ball law out did jerk"
+    },
+    {
+      "id": "common_voice_en_75022",
+      "client_id": "14a2bb4b15b88504fc5203a544c5a937b2349082a9414a7d57e45b6e4be8aa6559021bc928fc538488bb5b23c4d0760ba110550225b6392a5aa986b926f608e2",
+      "ref": "to stuff into their own pockets",
+      "hyp": "it who's is than u big low lakes at"
+    },
+    {
+      "id": "common_voice_en_18170949",
+      "client_id": "14bc302a435ec139f5b04a7f975a3d7a707fbdc883beed1d2d7f63dea052493f818af97c4425a427b1594f9a9aead3c3ab4ed6eb3e70996ee54602a0dddaed72",
+      "ref": "silence is golden",
+      "hyp": "us al hours both loved"
+    },
+    {
+      "id": "common_voice_en_569070",
+      "client_id": "14becdf4a9188806b90d1f00ee96fb8d7db2a2247cd0fdd0e70161bf8d489207d22ba3fa014677d6159f1c3e635f0db48576bdc58c2e5258a420c1aff12fcf39",
+      "ref": "somebody threw him off a train",
+      "hyp": "map fought if sam eye e too we ma fat re ear could he"
+    },
+    {
+      "id": "common_voice_en_19677136",
+      "client_id": "14c38b337fbf162de7d6f41d08f1194bdc1c719249d4396ded7f569db2bf8b50fb2c1cb279c2eaa0773b0bad44fd007b0bafed671da7484bd3b5c31641644983",
+      "ref": "he held a large number of business appointments",
+      "hyp": "judge e hour hour eyes town ma pop if east pi eye end mean"
+    },
+    {
+      "id": "common_voice_en_17756336",
+      "client_id": "14cf2cf2f50f931bbea0b927bd59382a54518674ee776fdf7db85604d661c07f67e5c9a1d2206c4f8764a5194d05d03b926b81b4208b3fec7ca68c8ca9038599",
+      "ref": "cut your coat according to the cloth",
+      "hyp": "high check fall put ore e suit zones"
+    },
+    {
+      "id": "common_voice_en_651126",
+      "client_id": "14dcab755eef85df0e67e94f5ab3fa0d3d707356f0b99449855b1793241c478b1872afe1c283743bb3d1815affbaf300b96e08d43dc0e18cf03ba8e23dbc727a",
+      "ref": "a little token of appreciation",
+      "hyp": "hull meat owe give off coup huge the hit youth"
+    },
+    {
+      "id": "common_voice_en_522004",
+      "client_id": "14e8bd06996dca69e8298452c3a7e656b276de17c86fbecbd61b523b8bc9e3f1c02f0ae97362e586eacf90e473ed49b2fede23c4e5592fede04d1df0c0d44234",
+      "ref": "the girl dropped the container and the water spilled",
+      "hyp": "then at shall duke coup same her though west road"
+    },
+    {
+      "id": "common_voice_en_19951339",
+      "client_id": "1536833200f032d09e59e09914bbdf32b86826724f398c313860b6f648e617f642b7a27ca352d78b281663f1df33f59ad7d8a2e87cbdd783c2a1ada1306e151a",
+      "ref": "the town was named after the spanish term for lumber",
+      "hyp": "the eat bow old off yield a the does man h town were on a mike at"
+    },
+    {
+      "id": "common_voice_en_17287930",
+      "client_id": "1587748240bfe735bc5879b63a43418d311a1d5482a30393245c68798b747c6fc9b7aa7e7c42cd4a2946954dcb76ed76e920d4a6df1035addc459816c37ca03c",
+      "ref": "for better physical understanding let's first recap where the pivot point is",
+      "hyp": "fall van in in each members sam made k add us falls age each end mud pi bill all mid east"
+    },
+    {
+      "id": "common_voice_en_17742845",
+      "client_id": "158b9cada182c5969e0e82b9aedbdc6b21af317e77c9c915272a8bf86ed2a595db77f9022ff005c146fe3b23dfd767113e2dddc4a0ced6926cf7c6144aa76e1c",
+      "ref": "marc would you please give me the fly swatter",
+      "hyp": "jump york part which cheese it age off ice walker"
+    },
+    {
+      "id": "common_voice_en_103112",
+      "client_id": "159a51541efb1e50125a76858545ee6d0554e84ad1e607c62b79b93eeff2008234579e1e55181d6ed42c3f30bc7cadfddfbc0ca651614eed016ce4e479081be7",
+      "ref": "he and his family went up north to the arctic circle to meet santa claus in finland",
+      "hyp": "too he yet shoes fairly wide cap mall off who's out co so cook of use of the load"
+    },
+    {
+      "id": "common_voice_en_637782",
+      "client_id": "15b77c88bf8e077e2d3ce3dc1486b69ed004fdd87b9b08f2d4f1e107178cbbc840acbbca89d7c71fce192003b12f7c1e72f93957b4154d60c9ace7b12bf2e53a",
+      "ref": "the empty flask stood on the tin tray",
+      "hyp": "owe the ever good first sorry coup wall wood in grew"
+    },
+    {
+      "id": "common_voice_en_19306956",
+      "client_id": "15cb828120f014341e64436bad4332b2ae632e85844eed68492446ca87ab45c0bd488e9591dc60cfc48735908bbff27d0806487f7b7205b57051ec29d9902f9c",
+      "ref": "the launch was flawless all systems were go except for doctor wang's experiment",
+      "hyp": "steam they ma show small verse eye hong us sees jones we port ate suit flew know though buy as it at fit"
+    },
+    {
+      "id": "common_voice_en_18423240",
+      "client_id": "15dd80e92b11ca8fcbd956e7c05517dcb2d83d8afef95cdef6bea2a95468433dee05b028d9e754adcc4c70526966c287dffdf37441e8c348f21cc5ae4045bfd8",
+      "ref": "the author is a blogger and social media phenomenon",
+      "hyp": "is joe heads a oil now has so shoot youth animal costs"
+    },
+    {
+      "id": "common_voice_en_664630",
+      "client_id": "15ec27386d1d7fe187769f6639b951a79daf83037c1bc412f8ea2daacdf2ab789f84cfe910881ee8f0822d8fa5d8ea5371220f3ccaa4965ebdbe7924e9df7577",
+      "ref": "maybe because that wasn't really his dream",
+      "hyp": "all we make gay a back ma so on why at young age all u move"
+    },
+    {
+      "id": "common_voice_en_17492946",
+      "client_id": "15f1e0c06a2feafb8bf5a926df059a3c371de2e4726e9fb86129aa23b577c8e79ad776893b8b6f8693a90d1f25c9828fd252b4b0124acf16dfd6c8d6d5e44716",
+      "ref": "real schools secondary schools giving a general practical education",
+      "hyp": "j me u crosses it skin views zones june my heat john own at coal of check asian who"
+    },
+    {
+      "id": "common_voice_en_639786",
+      "client_id": "160bf6f6f4e2ac36aa3e709484c056b1076ddecaec466a4316f4ac97a78b3820a85cf53053c353df934b1d8eb9f8970a1c189ee7dae4d4514e3224a7545a7e3b",
+      "ref": "cats whiskers are very sensitive",
+      "hyp": "chance was others car varies says it"
+    },
+    {
+      "id": "common_voice_en_18192481",
+      "client_id": "1631b13da14f23afdf0978314c0bd6f35a2bd0f1c0def87f9f58ada82b23acd3e17e27abc37cf4bf207c766689059ac22caa27aed7527bf18b3d33dd204edcee",
+      "ref": "the closet door stuck a little as he pulled it open revealing a bare wooden floor covered on one side by a stack of old shoes boxes",
+      "hyp": "it has beer spoke wise e paul king things ill give pair were forth far man once five bass fox all shoes bow hughes"
+    },
+    {
+      "id": "common_voice_en_19649328",
+      "client_id": "16665e565c5791946469611937377358164c98efb4f690b202de9f5bb9e68ae9e0e662b2b13f5a1579f43fec44e2a6b419d4d8f4c99821a38312dae180e443aa",
+      "ref": "for centuries after her death welshmen cried out revenge for gwenllian when engaging in battle",
+      "hyp": "g china soon chief at genera f west ship frank they bench firm well ann made u g g young bad out"
+    },
+    {
+      "id": "common_voice_en_574616",
+      "client_id": "167a3b6a1582380dc87c8f0f5f321dd6bca93ad8f1f79df80e7397db94e860a9b791e7816d8a0ac9c42167d89aa8fc49b6a0ff5bb1f6ba52eaa186ab4da1dff1",
+      "ref": "fall seven times stand up eight",
+      "hyp": "high was you're eye knew sing l case food high us"
+    },
+    {
+      "id": "common_voice_en_54384",
+      "client_id": "169b23e66495fb7620e55c21b30fc4b148bd9469d2c755945ea4037f67258ca3a4dbd0f52c329f3ab92cbf14547e8deb15f2c1f2957f4fd8e8828c46fcef5ecf",
+      "ref": "undefined",
+      "hyp": "who easy ann how mirror sir her it ate ki aid is joe rome call were among eye news"
+    },
+    {
+      "id": "common_voice_en_220415",
+      "client_id": "16b81d919df51951eb6be76885a8def7d1c8bc285b779b8e687e5180dccdd5133bd7042ffc4ab3a0c2412dc0469ce600e677af0c06f97f97d8ecf206ccfac2f2",
+      "ref": "i wouldn't take that too seriously",
+      "hyp": "buy l aid chain at cheese ear is late"
+    },
+    {
+      "id": "common_voice_en_17366960",
+      "client_id": "16dc356611e898c4c1438d827125f68b6788f47a458347dd6d1c035e563475dc77a0f9699c1b639091f09af22890379028424ed3adfbc7faff3a5c12289139a5",
+      "ref": "words are in my not so humble opinion our most inexhaustible source of magic",
+      "hyp": "why the eye t my eye ate pop show bow bare they meter bow which e e us r too of bought bow magic"
+    },
+    {
+      "id": "common_voice_en_19652891",
+      "client_id": "16dc7b00644f094c4eba56899b86474587281ccb8c0f25cbb338571f324973901b4f1e3705e6d86931d5b64fbd611d3cb63bb0f867da35b32c6b5607f4eb46ea",
+      "ref": "it is also used to emulate sounds generated by obsolete electronic equipment",
+      "hyp": "this is owe los flew use too owe em lakes snow j racing bay close ways it can eye freight pick pink does"
+    },
+    {
+      "id": "common_voice_en_19808035",
+      "client_id": "16fc18a7d09d0b3fd4846275b5d447d93106afa4af108436eb57c6004f0d6b62117a0c53eb02724951abf5e1e59541288fbfb58c777621aa8d10c7b94707a84e",
+      "ref": "this interpretation is not objective",
+      "hyp": "these soon such editions my hour jack judge"
+    },
+    {
+      "id": "common_voice_en_18176386",
+      "client_id": "170c661605663735174d3c55372b4c7a233b24faf31b2692fe3451b2e533021ea1dec10715fc92d2c5d60b77ab363a93a7cbcd95b2cadfcad00b7cab35bd44b6",
+      "ref": "the motorcycle made a loud noise",
+      "hyp": "e won a eyes eye clay allow malaysia tough"
+    },
+    {
+      "id": "common_voice_en_509774",
+      "client_id": "170e48c1018b6fbe49a6a0b6b1c5d55fe8444d98d0616abd8106bc892d7487a6a5beedd36b449bcd430ffe7579580037b35a8d2dcd873be194b3ea083284b5cb",
+      "ref": "you're just the one i wanted to see",
+      "hyp": "per worked too the that ill these up"
+    },
+    {
+      "id": "common_voice_en_696182",
+      "client_id": "1718e9fc00262c46bfd097b80e43ba3df68f7ec380b3766a1115a03171b566002f7b80ddaf3b2a6b1e7e3013f54ce37e5d59b8e96e92563461d452f4de6253f8",
+      "ref": "the boy wanted to believe that his friend had simply become separated from him by accident",
+      "hyp": "though draw oil all took per need the leap further true u the found of live it all eat they mike it's a e"
+    },
+    {
+      "id": "common_voice_en_672564",
+      "client_id": "171ed5be7d390d0f42d4aa108d3973068b53a433bdd1ace422b5e16775d818f32443245e9452b0ebd6abbe6d31eec83be7a687fbf431598034bd4724faa2be8b",
+      "ref": "have you ever heard the national anthem of south korea",
+      "hyp": "a p foot give e f ever they nation owe eggs so both south creek"
+    },
+    {
+      "id": "common_voice_en_18887305",
+      "client_id": "172e2d486602a168501316bf710b37f9944e8dcbecf59fbe8e0b9b41f236d4b463bd9410501e460bc7c7becb4b6f6c94bfd8990d7055d11ba2c9fc2ea3135b69",
+      "ref": "lemon said that none of the teams were profitable",
+      "hyp": "why ate use the edge mouth they visit off hour cap"
+    },
+    {
+      "id": "common_voice_en_18579362",
+      "client_id": "175669c77db7a3435d1fbce206105a989f46696cbea48ba38577795d66c3aa615b34eaade1bfd8532d86dd4fdf9e699e91a183cbaf4e150a928a0d9b112b1c3b",
+      "ref": "so i would be the next to go",
+      "hyp": "too loud wall b e e make up own ball up"
+    },
+    {
+      "id": "common_voice_en_18933160",
+      "client_id": "1768260de2324241bd0915ec917d61a4b07b49edccae1e5ef88af3f8f4ae7fc5cb604b3d8b640ab12ff1377140624b5b86f42918d075601684d8ea5c61468973",
+      "ref": "the servant sends leonardo away and the guests begin arriving for the wedding",
+      "hyp": "jersey this van sense genre r wei e e turning ann in as e dean from a full we eve"
+    },
+    {
+      "id": "common_voice_en_581056",
+      "client_id": "1770bfe52e6b5659a519401154d029dcb85d96f4048078f1f730223edf32a2727ca557b1f69eb3d00d7f592855014ce32b90fcaab847cec8d6821425e6579001",
+      "ref": "when i returned to the common the sun was setting",
+      "hyp": "bag youth firm owe bow all em e bus mall southern who who food her off earl get the"
+    },
+    {
+      "id": "common_voice_en_49865",
+      "client_id": "17871dfb1cf92010d8060b31beb90b0377105409a11f25ac97c1b347f1ec3362e5a657d37f3c9c7b86033141ca72914f30efb728fc7b05ce3d329e0992fe0913",
+      "ref": "a child with a helmet on his head rides a bike",
+      "hyp": "per pitch honors the low mill meat wise it the act writes e god pop"
+    },
+    {
+      "id": "common_voice_en_75152",
+      "client_id": "179f4e4cf1b7b4ea463d5a8788c9a3e269c4b78281188e88cb06012655a933d73428da9285512afe977da912e07664486f67c8c5a0b56eb55ffa8773d96fc165",
+      "ref": "i locked eyes with a fish in the tank",
+      "hyp": "kite as work i'd wife use wish use yet ki why that"
+    },
+    {
+      "id": "common_voice_en_18176372",
+      "client_id": "17ddfd086e111d17687766a58ae6f6e6c150b455316b1662078de26af7f1345bc626928acfc7c7540ac8bbfd57a58a8501cf5b5bf5d9903b4014884ebf228928",
+      "ref": "i need a pacifier for my baby",
+      "hyp": "a us al lay year pass fire form bow baby peak"
+    },
+    {
+      "id": "common_voice_en_19351145",
+      "client_id": "180bd28947c8fdf835a308e94ab5ca2ed269f2a15e1ae9130e262b01430031b3d92d3b7358ff876346187e864a6d27694b583525e09df1e4d7ca8544a0581d7f",
+      "ref": "it doesn't look good",
+      "hyp": "low u esther eye quote"
+    },
+    {
+      "id": "common_voice_en_18355427",
+      "client_id": "180d168890c778f81f4ffaa99b0918f405bb7e417d3963e395160cc82b69071a6b922b6368155b6aa57b9e3f51d65671f757c2e784d75652a7808aed51a6893e",
+      "ref": "peace be unto you and grace before the lord",
+      "hyp": "it keys c a chain u own link raise c fall ore cut"
+    },
+    {
+      "id": "common_voice_en_98558",
+      "client_id": "1822f455bbc52d1802f8425cdcb371d82ff8fdac972a3b12fd39d77a508854ac054891e74ebcd269d72bec3010eda81fe34490d08996735111546cc3ba3c71ed",
+      "ref": "if you have to wait until the war is over then wait",
+      "hyp": "if e hell too lay can choose wars laura in weight"
+    },
+    {
+      "id": "common_voice_en_584541",
+      "client_id": "18722605446dff9b82472166a1bec49d3e6408472a8de64f5b768883c010bcfe777af03def621de93e0834d5166cb5a288856d333f36155ecf39ebf0f6f4182f",
+      "ref": "let's do this in chronological order",
+      "hyp": "j west users curve walk u could lawyer per eat the"
+    },
+    {
+      "id": "common_voice_en_643560",
+      "client_id": "18763a449ba289e967a137caf2d566ab18ce834c22f06d3f043fc8c302d8d37f9147714a3fa86ade2d2010e56584592556b6c9c25ac1196c72e4f7f2615b87fd",
+      "ref": "what good will that do",
+      "hyp": "all coup robot eighth"
+    },
+    {
+      "id": "common_voice_en_555316",
+      "client_id": "1878faa5ab9ca81d3448751f0d51dcc8176b9ede04a21bf212319ccfe730b166a953fd3684d18c8438d238938a026bce185642e3f1ba38d700d6d0afe5d34737",
+      "ref": "but not for long",
+      "hyp": "the math wood am walk pool"
+    },
+    {
+      "id": "common_voice_en_598493",
+      "client_id": "18acaa6bb69b01551c86078b31a2ee209ad2b3698a185c1a6b419ff55a35c9bc86694e0a18f557054c0522c31623dae7408067a45e4fef1dbbdc535ab3a53aaa",
+      "ref": "it must have fallen while i was sitting over there",
+      "hyp": "eat move paul me why e a pi out were c e owe with it"
+    },
+    {
+      "id": "common_voice_en_18198686",
+      "client_id": "18bf0baeb744679a2d23feba533b7acc37bc06e364e95fe7df2079691206061634fdc8edbd477d452291b04f9dd4f2185bed541ebad0a2d8877b8e13105d6f29",
+      "ref": "in nineteen sixty nine the first man set foot on the moon's surface",
+      "hyp": "in eye ate he sees in eye aid thus ice mines sit us come moist others c"
+    },
+    {
+      "id": "common_voice_en_211831",
+      "client_id": "18e456210af218b44e6d30aef1c72640ff97b82ec5772336d7acb1fec8cceb779ef2fceb2f0e115a0e96a2aa8488db7120314c458ddc35e758a691defd3ba013",
+      "ref": "he's been crying for five minutes",
+      "hyp": "she beam buy e know died the use he"
+    },
+    {
+      "id": "common_voice_en_1100186",
+      "client_id": "1904bb73c8637df5ff6b0ebd6f2cbc701ce84546bfe8a4770599930c39da2e3b8a578f7d26d17de44ce4bc8e1d0c3686ac7a3580c7feb445335d330b94a60566",
+      "ref": "a friend to everybody is a friend to nobody",
+      "hyp": "them too fred knew give were yield june him in it met boy team"
+    },
+    {
+      "id": "common_voice_en_159275",
+      "client_id": "191944e551068ac109998d1cf00cc41f8b6bf3987950d8937be30124927550cdf2c8fce790ac0a7a204082b1fbee07d21b6067a9f712558eb784ed3a6ec3617d",
+      "ref": "you haven't got your wings yet",
+      "hyp": "as few ann own ash wave engine how em is seat da"
+    },
+    {
+      "id": "common_voice_en_15904536",
+      "client_id": "195e1544c54d2db91abebcdecf7c0c7cfd993b045e75f780f058a479dd9b070866a7bd36f7e384f8b2362b348787804b8285ce4c6cdda8f52be1193b3c2fea24",
+      "ref": "like a fish out of water",
+      "hyp": "it wake issue she hot owe why too oak"
+    },
+    {
+      "id": "common_voice_en_18241022",
+      "client_id": "199d9ee8217ef255234d9a1c09b1bae5970529f1a3ae5c6dcbbc823861af64088c1377fd570d46446aa798169ac93deffec0b1a50f2cd4e8a88fb6b2a556a8e8",
+      "ref": "you can't have your cake and eat it too",
+      "hyp": "each ann heir youth is am e f due now"
+    },
+    {
+      "id": "common_voice_en_542562",
+      "client_id": "19b63098d6c439764b5c413ebbc08e421c21135414fe2efa589e166d6a0386e28bbdd983bca211b45de399d5bd8a9042e1e25caafaa1595912b3694853bc7b44",
+      "ref": "and the sand and gravel had been flung violently in every direction",
+      "hyp": "am as eye aid like hour high prove moon far re dean as we guy hour"
+    },
+    {
+      "id": "common_voice_en_19647962",
+      "client_id": "19e65819a7d4211da02aa1349d01f5910c5539c14f304986f3734dbcd877ed73b5ad3c46445f1943e949342d4ba90a972c6f30f422498110a26cd181480134dd",
+      "ref": "a realisation hits and he exclaims i see",
+      "hyp": "van owe that hair dirt go real eyes saw e share she's deck feed my it a trains pi seat at palm em"
+    },
+    {
+      "id": "common_voice_en_505384",
+      "client_id": "19eea22a2f985875efcbca5df3172caf6c2bced4c193febe8bb79f43fe9c96c7824bf2192326bd50389d64aea5b2c2fd3a4f36cb5d8be227c18602669f5fc772",
+      "ref": "select between line x and line y",
+      "hyp": "this too f team he on the lane yale this than mine white few"
+    },
+    {
+      "id": "common_voice_en_607920",
+      "client_id": "19f16c8e31941a436d2c91870d4da8b3762b89f7ba2a4a1f35bfa33849aa469fe81eb49267f9fc403b79fbf3ceb0571409e917d4ab9b1a9b9d63e5a1b951a8d9",
+      "ref": "and i'm certain you'll find it the alchemist said",
+      "hyp": "am has sang yoga i'd youth these i've comes same"
+    },
+    {
+      "id": "common_voice_en_18304023",
+      "client_id": "19fb27444eddb6f5883355148f15d37fc957f474202fd3d2e91bf6a30de30636c35effc1de90ae6e509f75a1f66b6957661c51858a931cf60be17a4abfe82481",
+      "ref": "please consult your physician if you experience any side effects",
+      "hyp": "they if south tough is show e kick series throws f act as"
+    },
+    {
+      "id": "common_voice_en_454129",
+      "client_id": "1a15168a51f2e6c8df1f8a94c8c3e2328f8e652868ceec78094e7da620979a90864810af5635b64a4417c19466d22a93f57978bee5bb5ff68fd06b60badf9894",
+      "ref": "experts of geology agree yesterday's tsunami was just a herald of the imminent apocalypse",
+      "hyp": "a if purse view mouth she knew word cut is luck high used us how hair via bed in deep pole does"
+    },
+    {
+      "id": "common_voice_en_18302201",
+      "client_id": "1a307981163f74a64e2e57dfdc15fda40ae5e54493e4a251b43a027b273299cdb6711b63fb5307bc5f97e33ababe83e1b878618ca206f523b5c1effff5240674",
+      "ref": "antarctica is cold at this time of year",
+      "hyp": "ann out nice boy ex r off she earned"
+    },
+    {
+      "id": "common_voice_en_532861",
+      "client_id": "1a327f7fb29b2b952256abf45b0da7f271f30e30a5b6797dc20142966d910e9cf7108a2f1ca679be5402fac6a9d5898364f2eb2d611618eebe13add09aa08d8b",
+      "ref": "a man stands with on foot elevated onto a step in front of a small fire",
+      "hyp": "is ann men's a then earth stay owe foods low asia calm says said young follows small fine a"
+    },
+    {
+      "id": "common_voice_en_17258243",
+      "client_id": "1a366826e06b77ab46d11a23bf57a2cddc86dce35a7e2f7237ceb0efc3e9b09e1f65e9ed3271c72fe021a98b4542f58a96f6af2498c0f0f1e50fd5a8a0183852",
+      "ref": "the pin number is three seven two six",
+      "hyp": "the name em is cheap sam go much under sick is"
+    },
+    {
+      "id": "common_voice_en_602296",
+      "client_id": "1a3f15f6c6972273f668b00016af39196f5a07648e845e1751263b6001b2d0a6103cb28b70282b672b25dfdffbd119bebf480e3746394d8a785bd4c6fc14ea79",
+      "ref": "to do that successfully i must have no fear of failure",
+      "hyp": "a won't e book fit the path me too ear max s free pi life can now of at any act wall load"
+    },
+    {
+      "id": "common_voice_en_96065",
+      "client_id": "1a5aebd8028f335c50e1d9d3de2a6c07fd0e2886be535d35841a1ade41ac9dd081e529b97f101f76b824e84af8285e2cbb219afa66ede63e32a4c666c20a61a8",
+      "ref": "the thought was so dreadful to him that he forgot about the heat and went forward",
+      "hyp": "the fell purse a judge food later p watch p he soon wine a all it"
+    },
+    {
+      "id": "common_voice_en_19961022",
+      "client_id": "1a63cb9cc3519b2fe6cd11a73b79a87233dfcb7b56830c0620dce172c40616f8bb778766351e6afa3031fb7c8f29cd9d70e89bb54512373c513b3dc74cfcbb74",
+      "ref": "at least six de winton locomotives have been preserved",
+      "hyp": "fly eddie fish h is ki wayne smoke march us happy dogs off a"
+    },
+    {
+      "id": "common_voice_en_19766327",
+      "client_id": "1a85858665af330f9bf326eaa522fe4a7ba84db808d5b201154f549c3b0b6f2649abc9d73249a8598d9e20fefa290febc6999b3a87aa4575396e6b63cf32c5ee",
+      "ref": "system b however does not depend explicitly on t so it is time invariant",
+      "hyp": "this who team bow were there's get keep the rid he east wing either win suits yet five will why you'd"
+    },
+    {
+      "id": "common_voice_en_653565",
+      "client_id": "1a9447039103b9e76c9bf83757cce9d49c708ea5daa9df1cc36a576cc88c28c22bf5bcf78ca509e446d0c9296be52d4b315d860e5fbef8b62e67a3c154f1a676",
+      "ref": "i don't want anything for myself",
+      "hyp": "at re owe di walk em pitch use fans f hip shape half"
+    },
+    {
+      "id": "common_voice_en_19132782",
+      "client_id": "1aa598cd9798278e94cabf6104411b73b4636b6ca1e7084ac6c65136d41c9942f2202f51cf138f578d99b50057c2a94b2bb9e9ef947fe8a0518626d6544a78c2",
+      "ref": "japan is a society awash in information",
+      "hyp": "f joe back e so say ki washing per wei show"
+    },
+    {
+      "id": "common_voice_en_19041621",
+      "client_id": "1ab96a042a2f3863990f19a34b92c4ea950fb36dbd8ed5e8e7c51a91f4b51efcc4154e6bdff4fb68ed91dbd01342007384bb0af0c996a093a34f8367493a0094",
+      "ref": "beachley narrates the seven network factual series beach cops",
+      "hyp": "it they chain race of s tear map walk fire choose all soon used each bow laws"
+    },
+    {
+      "id": "common_voice_en_18693016",
+      "client_id": "1ace14d1fdc1f126081cf526b5bbbe7c2be694235bda20d5cdaa25542089f9f91b637607d5e253f043b93a0c65181c688f333bcb876f1e1e16bb4384cb8d6bce",
+      "ref": "william howard was born at hinesburg vermont",
+      "hyp": "food f when ho on was laura add in eat bird bomb and"
+    },
+    {
+      "id": "common_voice_en_185022",
+      "client_id": "1b0108d1e0ea9ddfba16e92f02f3520292842f7fefe892be25cc087ebf59fc3a442dc221bfe3f616d71ef676d6796f2f01fec60f80601bcb847f74f3107dab66",
+      "ref": "they looked for the fallen mass but found nothing",
+      "hyp": "wei aim is far of i'm s as owe boys per far math in"
+    },
+    {
+      "id": "common_voice_en_19036306",
+      "client_id": "1b04c391c9ecaf6e8de70a27071c0ba5008cdd142fe628aa40763914b099f6ea8427b6b3d9e85d6797196238021a5386546833d4bb6fa74a53697a67e07ff1be",
+      "ref": "it was so small and undeveloped",
+      "hyp": "in why says fall pen han it boat"
+    },
+    {
+      "id": "common_voice_en_19598617",
+      "client_id": "1b3e1fe606be744c52e2b972beaa47f56bc6525e64beb566f9ee5ffcecf996fc8d21cfd868c80f8b26aa6e7e68da7971458a89792f9adae2ccb348632cd4f324",
+      "ref": "ibrahim caramel brought his yellow eye rakishly into play",
+      "hyp": "who they're em bow all game why my why asia u boot ate fun tough"
+    },
+    {
+      "id": "common_voice_en_141680",
+      "client_id": "1b44a42b84ef5dfbf8ad868afb1b06deafd73f5c90a2129a7c9a764b9429990688347feecc30bfc3faa1ec90ce4069aae70b3defe6e60e5f9931166caaf48d8b",
+      "ref": "it seems old and wise",
+      "hyp": "dirt pi kick she inner eye boy owe ago why days"
+    },
+    {
+      "id": "common_voice_en_32932",
+      "client_id": "1b5be1d1bd7199ebd635ab0299364b430c34a66890b4b685b036cf974b62c41a31499bdaaba66a4b8d4ee09c4e52132a4e7370122979e23627e42bd53747af52",
+      "ref": "a part of me is also trying to come to terms with the fact that i won't be able to travel as much anymore",
+      "hyp": "how bar out we u option i'm folk how own go couch fit e fight that die wall e u why good how matthew watch any mall odd ash"
+    },
+    {
+      "id": "common_voice_en_17281812",
+      "client_id": "1b8921c63b0a7b122650df9cdf1866e7dc97975485982036720103a4093afd399331aab54afaa339106fb175c1fcf23a4f38c408023ba9ba88f1eeffd6c30b36",
+      "ref": "can you imagine something more beautiful than a plastic bag swooping and floating in a breeze",
+      "hyp": "it gave eve math ate south e mall into paul ban pig sing tax wall him than clay thing pole gay east"
+    }
+  ]
+}

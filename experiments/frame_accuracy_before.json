@@ -1,0 +1,316 @@
+{
+  "split": "train",
+  "tag": "before",
+  "model": "data/processed/model",
+  "n": 50,
+  "skipped": 0,
+  "frames": 32025,
+  "frame_accuracy": 0.2442,
+  "chance": 0.0083,
+  "n_states": 120,
+  "mean_emission_loglik": -43.0112,
+  "mean_margin_nats": 2.628,
+  "wall_seconds": 18.2,
+  "utterances": [
+    {
+      "id": "common_voice_en_19664034",
+      "frames": 665,
+      "correct": 120,
+      "accuracy": 0.1805
+    },
+    {
+      "id": "common_voice_en_19664035",
+      "frames": 533,
+      "correct": 124,
+      "accuracy": 0.2326
+    },
+    {
+      "id": "common_voice_en_19664037",
+      "frames": 550,
+      "correct": 76,
+      "accuracy": 0.1382
+    },
+    {
+      "id": "common_voice_en_19664038",
+      "frames": 533,
+      "correct": 109,
+      "accuracy": 0.2045
+    },
+    {
+      "id": "common_voice_en_19664040",
+      "frames": 466,
+      "correct": 90,
+      "accuracy": 0.1931
+    },
+    {
+      "id": "common_voice_en_19742944",
+      "frames": 1030,
+      "correct": 270,
+      "accuracy": 0.2621
+    },
+    {
+      "id": "common_voice_en_19742945",
+      "frames": 778,
+      "correct": 129,
+      "accuracy": 0.1658
+    },
+    {
+      "id": "common_voice_en_19742948",
+      "frames": 773,
+      "correct": 175,
+      "accuracy": 0.2264
+    },
+    {
+      "id": "common_voice_en_19742950",
+      "frames": 805,
+      "correct": 170,
+      "accuracy": 0.2112
+    },
+    {
+      "id": "common_voice_en_19742952",
+      "frames": 845,
+      "correct": 165,
+      "accuracy": 0.1953
+    },
+    {
+      "id": "common_voice_en_589230",
+      "frames": 459,
+      "correct": 107,
+      "accuracy": 0.2331
+    },
+    {
+      "id": "common_voice_en_589234",
+      "frames": 596,
+      "correct": 137,
+      "accuracy": 0.2299
+    },
+    {
+      "id": "common_voice_en_19645594",
+      "frames": 598,
+      "correct": 106,
+      "accuracy": 0.1773
+    },
+    {
+      "id": "common_voice_en_19645595",
+      "frames": 677,
+      "correct": 73,
+      "accuracy": 0.1078
+    },
+    {
+      "id": "common_voice_en_19645596",
+      "frames": 843,
+      "correct": 152,
+      "accuracy": 0.1803
+    },
+    {
+      "id": "common_voice_en_19645597",
+      "frames": 670,
+      "correct": 119,
+      "accuracy": 0.1776
+    },
+    {
+      "id": "common_voice_en_19645598",
+      "frames": 838,
+      "correct": 148,
+      "accuracy": 0.1766
+    },
+    {
+      "id": "common_voice_en_19632902",
+      "frames": 668,
+      "correct": 188,
+      "accuracy": 0.2814
+    },
+    {
+      "id": "common_voice_en_19632903",
+      "frames": 761,
+      "correct": 149,
+      "accuracy": 0.1958
+    },
+    {
+      "id": "common_voice_en_19632905",
+      "frames": 670,
+      "correct": 146,
+      "accuracy": 0.2179
+    },
+    {
+      "id": "common_voice_en_19632907",
+      "frames": 536,
+      "correct": 151,
+      "accuracy": 0.2817
+    },
+    {
+      "id": "common_voice_en_19632908",
+      "frames": 608,
+      "correct": 147,
+      "accuracy": 0.2418
+    },
+    {
+      "id": "common_voice_en_19705534",
+      "frames": 941,
+      "correct": 287,
+      "accuracy": 0.305
+    },
+    {
+      "id": "common_voice_en_19705537",
+      "frames": 663,
+      "correct": 237,
+      "accuracy": 0.3575
+    },
+    {
+      "id": "common_voice_en_19705539",
+      "frames": 982,
+      "correct": 215,
+      "accuracy": 0.2189
+    },
+    {
+      "id": "common_voice_en_19705541",
+      "frames": 807,
+      "correct": 141,
+      "accuracy": 0.1747
+    },
+    {
+      "id": "common_voice_en_19705542",
+      "frames": 745,
+      "correct": 169,
+      "accuracy": 0.2268
+    },
+    {
+      "id": "common_voice_en_181711",
+      "frames": 445,
+      "correct": 66,
+      "accuracy": 0.1483
+    },
+    {
+      "id": "common_voice_en_181712",
+      "frames": 591,
+      "correct": 105,
+      "accuracy": 0.1777
+    },
+    {
+      "id": "common_voice_en_181713",
+      "frames": 291,
+      "correct": 38,
+      "accuracy": 0.1306
+    },
+    {
+      "id": "common_voice_en_181715",
+      "frames": 392,
+      "correct": 89,
+      "accuracy": 0.227
+    },
+    {
+      "id": "common_voice_en_181716",
+      "frames": 769,
+      "correct": 94,
+      "accuracy": 0.1222
+    },
+    {
+      "id": "common_voice_en_19707834",
+      "frames": 793,
+      "correct": 428,
+      "accuracy": 0.5397
+    },
+    {
+      "id": "common_voice_en_19707835",
+      "frames": 596,
+      "correct": 279,
+      "accuracy": 0.4681
+    },
+    {
+      "id": "common_voice_en_19707836",
+      "frames": 656,
+      "correct": 325,
+      "accuracy": 0.4954
+    },
+    {
+      "id": "common_voice_en_19707838",
+      "frames": 375,
+      "correct": 164,
+      "accuracy": 0.4373
+    },
+    {
+      "id": "common_voice_en_19707839",
+      "frames": 752,
+      "correct": 340,
+      "accuracy": 0.4521
+    },
+    {
+      "id": "common_voice_en_19945796",
+      "frames": 553,
+      "correct": 203,
+      "accuracy": 0.3671
+    },
+    {
+      "id": "common_voice_en_19945797",
+      "frames": 502,
+      "correct": 134,
+      "accuracy": 0.2669
+    },
+    {
+      "id": "common_voice_en_19945798",
+      "frames": 533,
+      "correct": 146,
+      "accuracy": 0.2739
+    },
+    {
+      "id": "common_voice_en_19945799",
+      "frames": 440,
+      "correct": 90,
+      "accuracy": 0.2045
+    },
+    {
+      "id": "common_voice_en_19945800",
+      "frames": 610,
+      "correct": 133,
+      "accuracy": 0.218
+    },
+    {
+      "id": "common_voice_en_19643733",
+      "frames": 855,
+      "correct": 163,
+      "accuracy": 0.1906
+    },
+    {
+      "id": "common_voice_en_19643734",
+      "frames": 577,
+      "correct": 100,
+      "accuracy": 0.1733
+    },
+    {
+      "id": "common_voice_en_19643735",
+      "frames": 581,
+      "correct": 150,
+      "accuracy": 0.2582
+    },
+    {
+      "id": "common_voice_en_19643736",
+      "frames": 313,
+      "correct": 76,
+      "accuracy": 0.2428
+    },
+    {
+      "id": "common_voice_en_19643737",
+      "frames": 509,
+      "correct": 113,
+      "accuracy": 0.222
+    },
+    {
+      "id": "common_voice_en_19332301",
+      "frames": 555,
+      "correct": 196,
+      "accuracy": 0.3532
+    },
+    {
+      "id": "common_voice_en_19332302",
+      "frames": 838,
+      "correct": 168,
+      "accuracy": 0.2005
+    },
+    {
+      "id": "common_voice_en_19332303",
+      "frames": 459,
+      "correct": 122,
+      "accuracy": 0.2658
+    }
+  ]
+}
