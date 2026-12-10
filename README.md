@@ -134,9 +134,15 @@ python scripts\build_features.py --split train --limit 6000
 The pretrained model (`data/processed/model`, about 68 MB) is tracked so the reported
 results can be inspected without retraining. Feature files are ignored by `.gitignore`.
 
-If you received `TEAM_19_AIE_D_Resume.zip`, it contains the code, the pretrained model,
-the feature cache, experiments, docs, and the final submission. It does not contain the
-raw parquet corpus.
+If you received `TEAM_19_AIE_D_Resume.zip`, it contains the code, the pretrained
+model, the feature cache, experiments, docs, and the final submission. It does not
+contain the raw parquet corpus.
+
+If you received `TEAM_19_AIE_D_Code_Model.zip`, it contains the same source,
+model, experiments, docs, and submission, but not the feature cache. Download the
+corpus and rebuild the features with the commands above before decoding.
+
+Both archives are generated locally and are not tracked in Git.
 
 ## Reported configuration
 

@@ -4,7 +4,12 @@ This file is for anyone continuing the project after the semester.
 
 ## If you received the resume zip
 
-1. Unzip `TEAM_19_AIE_D_Resume.zip`.
+There may be two archives:
+
+- `TEAM_19_AIE_D_Resume.zip` - full archive with the 1.0 GB feature cache.
+- `TEAM_19_AIE_D_Code_Model.zip` - smaller archive without the feature cache.
+
+1. Unzip the archive you received.
 2. Open a terminal in the unzipped folder.
 3. Create and activate a Python 3.12 environment:
 

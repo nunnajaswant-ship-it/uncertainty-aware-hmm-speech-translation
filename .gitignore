@@ -26,8 +26,9 @@ data/processed/*
 *.npy
 *.npz
 
-# Large friend-resume archive; generated locally, not part of the repo
+# Large friend-resume archives; generated locally, not part of the repo
 dist/TEAM_19_AIE_D_Resume.zip
+dist/TEAM_19_AIE_D_Code_Model.zip
 
 # Unrelated local files that happen to live in this directory
 *.nii
